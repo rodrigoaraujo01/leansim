@@ -1,0 +1,16 @@
+device	run	seconds	mib	processes	sim_cpu_pct
+stock	1	90	9000	207	1
+stock	1	180	9039	208	0
+stock	1	300	9103	211	96
+stock	2	90	9383	211	0
+stock	2	180	9409	212	0
+stock	2	300	9408	212	0
+aggressive	1	90	3850	93	143
+aggressive	1	180	3889	93	173
+aggressive	1	300	4295	99	369
+aggressive	2	90	4001	97	163
+aggressive	2	180	4031	98	165
+aggressive	2	300	4266	102	283
+lean-clone	1	90	9249	211	0
+lean-clone	1	180	9148	207	1
+lean-clone	1	300	9149	208	60

@@ -1,0 +1,3362 @@
+{
+  "base" : "BAA60EEC-7E4F-4A87-8C86-0C9F8031D933",
+  "candidates" : [
+    "com.apple.FamilyControlsAgent",
+    "com.apple.GameController.gamecontrollerd",
+    "com.apple.ManagedSettingsAgent",
+    "com.apple.SafariBookmarksSyncAgent",
+    "com.apple.ScreenTimeAgent",
+    "com.apple.ScreenTimeSettingsAgent",
+    "com.apple.UsageTrackingAgent",
+    "com.apple.WebBookmarks.webbookmarksd",
+    "com.apple.amsengagementd",
+    "com.apple.ap.adprivacyd",
+    "com.apple.ap.promotedcontentd",
+    "com.apple.assistant_cdmd",
+    "com.apple.assistantd",
+    "com.apple.avatarsd",
+    "com.apple.carkitd",
+    "com.apple.cdpd",
+    "com.apple.communicationtrustd",
+    "com.apple.corespeechd",
+    "com.apple.dataaccess.dataaccessd",
+    "com.apple.diagnosticextensionsd",
+    "com.apple.email.maild",
+    "com.apple.financed",
+    "com.apple.findmy.findmylocated",
+    "com.apple.fitnesscoachingd",
+    "com.apple.fitnessintelligenced",
+    "com.apple.followupd",
+    "com.apple.gamed",
+    "com.apple.generativeexperiencesd",
+    "com.apple.healthd",
+    "com.apple.homed",
+    "com.apple.homeeventsd",
+    "com.apple.icloudmailagent",
+    "com.apple.intelligencecontextd",
+    "com.apple.intelligenceflowd",
+    "com.apple.itunescloudd",
+    "com.apple.jetpackassetd",
+    "com.apple.mediaanalysisd",
+    "com.apple.modelcatalogd",
+    "com.apple.modelmanagerd",
+    "com.apple.nanoprefsyncd.2",
+    "com.apple.nanoregistryd",
+    "com.apple.navd",
+    "com.apple.parsecd",
+    "com.apple.photoanalysisd",
+    "com.apple.rapportd",
+    "com.apple.remindd",
+    "com.apple.searchd",
+    "com.apple.siriinferenced",
+    "com.apple.siriknowledged",
+    "com.apple.sirittsd",
+    "com.apple.sleepd",
+    "com.apple.sociallayerd",
+    "com.apple.spotlightknowledged.updater",
+    "com.apple.suggestd",
+    "com.apple.syncdefaultsd",
+    "com.apple.telephonyutilities.callservicesd",
+    "com.apple.textunderstandingd",
+    "com.apple.triald",
+    "com.apple.voicebankingd",
+    "com.apple.wcd",
+    "com.apple.weatherd",
+    "com.apple.DeviceConfigurationAgent",
+    "com.apple.FileProvider",
+    "com.apple.akd",
+    "com.apple.appleaccountd",
+    "com.apple.appprotectiond",
+    "com.apple.assetsubscriptiond",
+    "com.apple.biomed",
+    "com.apple.biomesyncd",
+    "com.apple.calaccessd",
+    "com.apple.cloudd",
+    "com.apple.deviceaccessd",
+    "com.apple.devicecheckd",
+    "com.apple.dmd",
+    "com.apple.donotdisturbd",
+    "com.apple.eligibilityd",
+    "com.apple.familycircled",
+    "com.apple.featureaccessd",
+    "com.apple.fileindexerd",
+    "com.apple.identityservicesd",
+    "com.apple.ind",
+    "com.apple.managedassetsd",
+    "com.apple.medialibraryd",
+    "com.apple.mobiletimerd",
+    "com.apple.passd",
+    "com.apple.peopled",
+    "com.apple.replicatord",
+    "com.apple.sharingd",
+    "com.apple.siriactionsd"
+  ],
+  "memoryAfterBytes" : 7076719616,
+  "memoryBeforeBytes" : 12869125120,
+  "runtime" : "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+  "search" : {
+    "absent" : [
+      "com.apple.FileProvider.sync",
+      "com.apple.akd.sync",
+      "com.apple.cloudd.sync",
+      "com.apple.deviceconfigurationd",
+      "com.apple.syncdefaultsd.sync"
+    ],
+    "accepted" : [
+      "com.apple.FamilyControlsAgent",
+      "com.apple.GameController.gamecontrollerd",
+      "com.apple.ManagedSettingsAgent",
+      "com.apple.SafariBookmarksSyncAgent",
+      "com.apple.ScreenTimeAgent",
+      "com.apple.ScreenTimeSettingsAgent",
+      "com.apple.UsageTrackingAgent",
+      "com.apple.WebBookmarks.webbookmarksd",
+      "com.apple.amsengagementd",
+      "com.apple.ap.adprivacyd",
+      "com.apple.ap.promotedcontentd",
+      "com.apple.assistant_cdmd",
+      "com.apple.assistantd",
+      "com.apple.avatarsd",
+      "com.apple.carkitd",
+      "com.apple.cdpd",
+      "com.apple.communicationtrustd",
+      "com.apple.corespeechd",
+      "com.apple.dataaccess.dataaccessd",
+      "com.apple.diagnosticextensionsd",
+      "com.apple.email.maild",
+      "com.apple.financed",
+      "com.apple.findmy.findmylocated",
+      "com.apple.fitnesscoachingd",
+      "com.apple.fitnessintelligenced",
+      "com.apple.followupd",
+      "com.apple.gamed",
+      "com.apple.generativeexperiencesd",
+      "com.apple.healthd",
+      "com.apple.homed",
+      "com.apple.homeeventsd",
+      "com.apple.icloudmailagent",
+      "com.apple.intelligencecontextd",
+      "com.apple.intelligenceflowd",
+      "com.apple.itunescloudd",
+      "com.apple.jetpackassetd",
+      "com.apple.mediaanalysisd",
+      "com.apple.modelcatalogd",
+      "com.apple.modelmanagerd",
+      "com.apple.nanoprefsyncd.2",
+      "com.apple.navd",
+      "com.apple.parsecd",
+      "com.apple.photoanalysisd",
+      "com.apple.rapportd",
+      "com.apple.remindd",
+      "com.apple.searchd",
+      "com.apple.siriinferenced",
+      "com.apple.siriknowledged",
+      "com.apple.sirittsd",
+      "com.apple.sleepd",
+      "com.apple.sociallayerd",
+      "com.apple.spotlightknowledged.updater",
+      "com.apple.suggestd",
+      "com.apple.syncdefaultsd",
+      "com.apple.telephonyutilities.callservicesd",
+      "com.apple.textunderstandingd",
+      "com.apple.triald",
+      "com.apple.voicebankingd",
+      "com.apple.wcd",
+      "com.apple.weatherd",
+      "com.apple.DeviceConfigurationAgent",
+      "com.apple.FileProvider",
+      "com.apple.akd",
+      "com.apple.appleaccountd",
+      "com.apple.appprotectiond",
+      "com.apple.assetsubscriptiond",
+      "com.apple.biomed",
+      "com.apple.biomesyncd",
+      "com.apple.calaccessd",
+      "com.apple.cloudd",
+      "com.apple.deviceaccessd",
+      "com.apple.devicecheckd",
+      "com.apple.dmd",
+      "com.apple.donotdisturbd",
+      "com.apple.eligibilityd",
+      "com.apple.familycircled",
+      "com.apple.featureaccessd",
+      "com.apple.fileindexerd",
+      "com.apple.identityservicesd",
+      "com.apple.ind",
+      "com.apple.managedassetsd",
+      "com.apple.medialibraryd",
+      "com.apple.mobiletimerd",
+      "com.apple.passd",
+      "com.apple.peopled",
+      "com.apple.replicatord",
+      "com.apple.sharingd",
+      "com.apple.siriactionsd"
+    ],
+    "pending" : [
+
+    ],
+    "rejected" : {
+      "com.apple.nanoregistryd" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      }
+    }
+  },
+  "trials" : [
+    {
+      "bytes" : 12869125120,
+      "labels" : [
+
+      ],
+      "processCount" : 254,
+      "seconds" : 160.0015552083496,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 38979, Home Screen icons present.",
+            "seconds" : 3.39874491665978
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 38979 stable for 20s.",
+            "seconds" : 20.283558291674126
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.31454487500013784
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.347779083298519
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.054585666686762
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.887935875041876
+          }
+        ],
+        "seconds" : 138.80885137501173
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider",
+        "com.apple.FileProvider.sync",
+        "com.apple.akd",
+        "com.apple.akd.sync",
+        "com.apple.appleaccountd",
+        "com.apple.appprotectiond",
+        "com.apple.assetsubscriptiond",
+        "com.apple.biomed",
+        "com.apple.biomesyncd",
+        "com.apple.calaccessd",
+        "com.apple.cloudd",
+        "com.apple.cloudd.sync",
+        "com.apple.deviceaccessd",
+        "com.apple.devicecheckd",
+        "com.apple.deviceconfigurationd",
+        "com.apple.dmd",
+        "com.apple.donotdisturbd",
+        "com.apple.eligibilityd",
+        "com.apple.familycircled",
+        "com.apple.featureaccessd",
+        "com.apple.fileindexerd",
+        "com.apple.identityservicesd",
+        "com.apple.ind",
+        "com.apple.managedassetsd",
+        "com.apple.medialibraryd",
+        "com.apple.mobiletimerd",
+        "com.apple.passd",
+        "com.apple.peopled",
+        "com.apple.replicatord",
+        "com.apple.sharingd",
+        "com.apple.siriactionsd"
+      ],
+      "seconds" : 314.5304978750064,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 41874, Home Screen icons present.",
+            "seconds" : 3.322809750039596
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 41874 stable for 20s.",
+            "seconds" : 20.27119208330987
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.6211958333733492
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.01214479166083
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.01268479163991
+          }
+        ],
+        "seconds" : 235.55485324998153
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd"
+      ],
+      "seconds" : 292.3812467500102,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 43803, Home Screen icons present.",
+            "seconds" : 2.5107862083241343
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 43803 stable for 20s.",
+            "seconds" : 20.02264899999136
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.2920755000086501
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.01211849995889
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.014843208307866
+          }
+        ],
+        "seconds" : 234.62726316665066
+      }
+    },
+    {
+      "bytes" : 9774056448,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated"
+      ],
+      "processCount" : 200,
+      "seconds" : 177.03063537500566,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 45264, Home Screen icons present.",
+            "seconds" : 2.932519374997355
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 45264 stable for 20s.",
+            "seconds" : 20.282296833291184
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.29285379161592573
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.635915583348833
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.572544208320323
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.018965458322782
+          }
+        ],
+        "seconds" : 136.8193697500392
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd"
+      ],
+      "seconds" : 294.95445941662183,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 47493, Home Screen icons present.",
+            "seconds" : 2.2749122916720808
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 47493 stable for 20s.",
+            "seconds" : 20.203297125000972
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.3122702499968
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.012232958339155
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.01278991671279
+          }
+        ],
+        "seconds" : 234.5083390416694
+      }
+    },
+    {
+      "bytes" : 9366586368,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd"
+      ],
+      "processCount" : 188,
+      "seconds" : 191.45030404167483,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 49308, Home Screen icons present.",
+            "seconds" : 2.787722916691564
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 49308 stable for 20s.",
+            "seconds" : 20.21362683334155
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.31813220836920664
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.905138458358124
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.372336083324626
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 5.671328708354849
+          }
+        ],
+        "seconds" : 136.53804083331488
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd"
+      ],
+      "seconds" : 292.45286195835797,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 51657, Home Screen icons present.",
+            "seconds" : 2.283660708286334
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 51657 stable for 20s.",
+            "seconds" : 20.079127791628707
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.3162700833636336
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.01235241664108
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.00460825004848
+          }
+        ],
+        "seconds" : 234.25224325002637
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd"
+      ],
+      "seconds" : 295.3274557083496,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 53492, Home Screen icons present.",
+            "seconds" : 2.5896071666502394
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 53492 stable for 20s.",
+            "seconds" : 20.284215041669086
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.2948339583235793
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.01528004166903
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.01427745836554
+          }
+        ],
+        "seconds" : 235.00194570829626
+      }
+    },
+    {
+      "bytes" : 9664707584,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd"
+      ],
+      "processCount" : 189,
+      "seconds" : 186.46117249998497,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 55417, Home Screen icons present.",
+            "seconds" : 2.82204091665335
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 55417 stable for 20s.",
+            "seconds" : 20.28019858332118
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.3097758749499917
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.0200846666703
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.264374000020325
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.279369249998126
+          }
+        ],
+        "seconds" : 136.9792762500001
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd"
+      ],
+      "seconds" : 289.768550458306,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 57688, Home Screen icons present.",
+            "seconds" : 2.225588458357379
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 57688 stable for 20s.",
+            "seconds" : 20.279809499974363
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.2916760416701436
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.0156718333601
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.018752500007395
+          }
+        ],
+        "seconds" : 234.2113892083289
+      }
+    },
+    {
+      "bytes" : 9802347520,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd"
+      ],
+      "processCount" : 191,
+      "seconds" : 191.85544175002724,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 59778, Home Screen icons present.",
+            "seconds" : 3.2853190416353755
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 59778 stable for 20s.",
+            "seconds" : 20.33843141666148
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.35426762502174824
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.339997750008479
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.966551041638013
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 5.934132666676305
+          }
+        ],
+        "seconds" : 138.48470808332786
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd"
+      ],
+      "seconds" : 289.6422772500082,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 62153, Home Screen icons present.",
+            "seconds" : 2.169596666644793
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 62153 stable for 20s.",
+            "seconds" : 20.281185625004582
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.2859935833257623
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.01516366668511
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.014823916659225
+          }
+        ],
+        "seconds" : 234.25602383335354
+      }
+    },
+    {
+      "bytes" : 9594696704,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2"
+      ],
+      "processCount" : 187,
+      "seconds" : 192.118805291655,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 64028, Home Screen icons present.",
+            "seconds" : 2.748997624963522
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 64028 stable for 20s.",
+            "seconds" : 20.341733333305456
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.3760774583206512
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.7275530000333674
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.568694583373144
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 5.7608509583515115
+          }
+        ],
+        "seconds" : 136.8491441666847
+      }
+    },
+    {
+      "failure" : {
+        "check" : "settings",
+        "reason" : "xcrun simctl launch timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.nanoregistryd"
+      ],
+      "seconds" : 294.116777166666,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 66548, Home Screen icons present.",
+            "seconds" : 2.3147583749960177
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 66548 stable for 20s.",
+            "seconds" : 20.22357270831708
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.32323875004658476
+          },
+          {
+            "name" : "settings",
+            "passed" : false,
+            "reason" : "xcrun simctl launch timed out. ",
+            "seconds" : 60.01565533329267
+          },
+          {
+            "name" : "open_url",
+            "passed" : false,
+            "reason" : "xcrun simctl openurl timed out. ",
+            "seconds" : 60.01155295828357
+          }
+        ],
+        "seconds" : 234.38345095829573
+      }
+    },
+    {
+      "failure" : {
+        "check" : "keyboard",
+        "reason" : "wait_for timed out. axe describe-ui timed out. "
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd"
+      ],
+      "seconds" : 196.89939316664822,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 69458, Home Screen icons present.",
+            "seconds" : 3.086450333299581
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 69458 stable for 20s.",
+            "seconds" : 20.122515666647814
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.32294483337318525
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.058037041686475
+          },
+          {
+            "name" : "keyboard",
+            "passed" : false,
+            "reason" : "wait_for timed out. axe describe-ui timed out. ",
+            "seconds" : 16.632733750040643
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.502292499993928
+          }
+        ],
+        "seconds" : 142.81647941668052
+      }
+    },
+    {
+      "bytes" : 8832220160,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd"
+      ],
+      "processCount" : 176,
+      "seconds" : 192.6467389583704,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 72281, Home Screen icons present.",
+            "seconds" : 2.6257859166362323
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 72281 stable for 20s.",
+            "seconds" : 20.24529441667255
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.32994858332676813
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.221998208318837
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.693722624971997
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.359132291632704
+          }
+        ],
+        "seconds" : 137.55342691665282
+      }
+    },
+    {
+      "failure" : {
+        "check" : "keyboard",
+        "reason" : "wait_for timed out. Element not found."
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd"
+      ],
+      "seconds" : 205.96600604167907,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 74661, Home Screen icons present.",
+            "seconds" : 3.8244525833288208
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 74661 stable for 20s.",
+            "seconds" : 20.236582374956924
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8229312499752268
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 6.182750625011977
+          },
+          {
+            "name" : "keyboard",
+            "passed" : false,
+            "reason" : "wait_for timed out. Element not found.",
+            "seconds" : 17.134032958303578
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 7.849241624993738
+          }
+        ],
+        "seconds" : 147.87324420828372
+      }
+    },
+    {
+      "bytes" : 6741314560,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd"
+      ],
+      "processCount" : 154,
+      "seconds" : 202.80125312501332,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 78479, Home Screen icons present.",
+            "seconds" : 3.259553958370816
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 78479 stable for 20s.",
+            "seconds" : 20.267868374998216
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.3428939583245665
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.3755484583671205
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 11.475527458300348
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.14458495832514
+          }
+        ],
+        "seconds" : 137.55473037500633
+      }
+    },
+    {
+      "bytes" : 6425119744,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd"
+      ],
+      "processCount" : 147,
+      "seconds" : 201.0191764999763,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 81762, Home Screen icons present.",
+            "seconds" : 4.02290537499357
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 81762 stable for 20s.",
+            "seconds" : 20.257103041687515
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.3155007083551027
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.593984291655943
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 12.099369583302177
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 5.861800541635603
+          }
+        ],
+        "seconds" : 138.85092024999904
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.syncdefaultsd.sync\", \"com.apple.FileProvider.sync\", \"com.apple.akd.sync\", \"com.apple.cloudd.sync\", \"com.apple.deviceconfigurationd\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider",
+        "com.apple.FileProvider.sync",
+        "com.apple.akd",
+        "com.apple.akd.sync",
+        "com.apple.appleaccountd",
+        "com.apple.appprotectiond",
+        "com.apple.assetsubscriptiond",
+        "com.apple.biomed",
+        "com.apple.biomesyncd",
+        "com.apple.calaccessd",
+        "com.apple.cloudd",
+        "com.apple.cloudd.sync",
+        "com.apple.deviceaccessd",
+        "com.apple.devicecheckd",
+        "com.apple.deviceconfigurationd",
+        "com.apple.dmd",
+        "com.apple.donotdisturbd",
+        "com.apple.eligibilityd",
+        "com.apple.familycircled",
+        "com.apple.featureaccessd",
+        "com.apple.fileindexerd",
+        "com.apple.identityservicesd",
+        "com.apple.ind",
+        "com.apple.managedassetsd",
+        "com.apple.medialibraryd",
+        "com.apple.mobiletimerd",
+        "com.apple.passd",
+        "com.apple.peopled",
+        "com.apple.replicatord",
+        "com.apple.sharingd",
+        "com.apple.siriactionsd"
+      ],
+      "seconds" : 227.33223579172045,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 85675, Home Screen icons present.",
+            "seconds" : 3.7085477916989475
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 85675 stable for 20s.",
+            "seconds" : 20.286571208329406
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.7283485417137854
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.553717041679192
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 12.861161083332263
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.341280208376702
+          }
+        ],
+        "seconds" : 140.37410745833768
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.syncdefaultsd.sync\", \"com.apple.FileProvider.sync\", \"com.apple.akd.sync\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider",
+        "com.apple.FileProvider.sync",
+        "com.apple.akd",
+        "com.apple.akd.sync",
+        "com.apple.appleaccountd",
+        "com.apple.appprotectiond",
+        "com.apple.assetsubscriptiond"
+      ],
+      "seconds" : 210.07747058331734,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 89111, Home Screen icons present.",
+            "seconds" : 3.722465958329849
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 89111 stable for 20s.",
+            "seconds" : 20.303137000009883
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8741992916329764
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.214470416656695
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.438039500033483
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.576036208309233
+          }
+        ],
+        "seconds" : 141.45960908330744
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.syncdefaultsd.sync\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd"
+      ],
+      "seconds" : 208.61580087500624,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 92039, Home Screen icons present.",
+            "seconds" : 3.6754154166555963
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 92039 stable for 20s.",
+            "seconds" : 20.31120970833581
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8205165833351202
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.9024082500254735
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 12.844303666613996
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 7.569157625024673
+          }
+        ],
+        "seconds" : 141.7144885416492
+      }
+    },
+    {
+      "bytes" : 8454880256,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd"
+      ],
+      "processCount" : 166,
+      "seconds" : 213.24483720835997,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 94955, Home Screen icons present.",
+            "seconds" : 3.887757583288476
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 94955 stable for 20s.",
+            "seconds" : 20.294354250014294
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8716955833369866
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.658940625027753
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.569195375021081
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.505795958335511
+          }
+        ],
+        "seconds" : 142.41791324998485
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.syncdefaultsd.sync\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd"
+      ],
+      "seconds" : 205.97681016667048,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 97832, Home Screen icons present.",
+            "seconds" : 3.7904770000022836
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 97832 stable for 20s.",
+            "seconds" : 20.349600416666362
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8702354999841191
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.215829625027254
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.2491982083302
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.600411208346486
+          }
+        ],
+        "seconds" : 141.7035169583396
+      }
+    },
+    {
+      "bytes" : 6294729728,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd"
+      ],
+      "processCount" : 141,
+      "seconds" : 204.0349575833534,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 1006, Home Screen icons present.",
+            "seconds" : 3.4981191666447558
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 1006 stable for 20s.",
+            "seconds" : 20.28215949999867
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.6818074166658334
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.8183123333728872
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 12.789485166664235
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 7.220665625005495
+          }
+        ],
+        "seconds" : 140.32083129166858
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.syncdefaultsd.sync\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd"
+      ],
+      "seconds" : 209.76309862500057,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 4247, Home Screen icons present.",
+            "seconds" : 4.34204725001473
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 4247 stable for 20s.",
+            "seconds" : 20.317385958333034
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.974401208339259
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.739290249999613
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 14.283908125013113
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.9905352083733305
+          }
+        ],
+        "seconds" : 144.4017414583359
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.syncdefaultsd.sync\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.syncdefaultsd.sync"
+      ],
+      "seconds" : 221.73289670835948,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 7619, Home Screen icons present.",
+            "seconds" : 4.030557833320927
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 7619 stable for 20s.",
+            "seconds" : 20.319395916711073
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.9025162499747239
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 5.172640583303291
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.932658458303194
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 9.270561125013046
+          }
+        ],
+        "seconds" : 146.21657295833575
+      }
+    },
+    {
+      "bytes" : 5926681600,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd"
+      ],
+      "processCount" : 133,
+      "seconds" : 208.9708221666515,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 10641, Home Screen icons present.",
+            "seconds" : 3.466998291667551
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 10641 stable for 20s.",
+            "seconds" : 20.33130233339034
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.6844944583135657
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.026744875009172
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.118044625036418
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.783454416668974
+          }
+        ],
+        "seconds" : 140.38857129169628
+      }
+    },
+    {
+      "failure" : {
+        "check" : "profile",
+        "reason" : "Not found: [\"com.apple.FileProvider.sync\", \"com.apple.akd.sync\"]"
+      },
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider",
+        "com.apple.FileProvider.sync",
+        "com.apple.akd",
+        "com.apple.akd.sync",
+        "com.apple.appleaccountd",
+        "com.apple.appprotectiond",
+        "com.apple.assetsubscriptiond"
+      ],
+      "seconds" : 221.44120429165196,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 13968, Home Screen icons present.",
+            "seconds" : 3.8625505417003296
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 13968 stable for 20s.",
+            "seconds" : 20.299004583328497
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8951430000015534
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 4.5437221666798
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 14.04038112499984
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.915394375042524
+          }
+        ],
+        "seconds" : 143.00751283334102
+      }
+    },
+    {
+      "bytes" : 7971023872,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider"
+      ],
+      "processCount" : 152,
+      "seconds" : 204.41972012503538,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 17332, Home Screen icons present.",
+            "seconds" : 3.671877916669473
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 17332 stable for 20s.",
+            "seconds" : 20.319393833342474
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.8958164167124778
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.791235416661948
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.228636583313346
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 7.0599327916279435
+          }
+        ],
+        "seconds" : 141.29901891667396
+      }
+    },
+    {
+      "bytes" : 5724027904,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider",
+        "com.apple.akd",
+        "com.apple.appleaccountd",
+        "com.apple.appprotectiond",
+        "com.apple.assetsubscriptiond"
+      ],
+      "processCount" : 128,
+      "seconds" : 215.7167052917066,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 22377, Home Screen icons present.",
+            "seconds" : 3.435257291654125
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 22377 stable for 20s.",
+            "seconds" : 20.280487708339933
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.6771504166536033
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.944966916635167
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 13.026516583340708
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.108111458364874
+          }
+        ],
+        "seconds" : 139.40308562503196
+      }
+    },
+    {
+      "bytes" : 7076719616,
+      "labels" : [
+        "com.apple.FamilyControlsAgent",
+        "com.apple.GameController.gamecontrollerd",
+        "com.apple.ManagedSettingsAgent",
+        "com.apple.SafariBookmarksSyncAgent",
+        "com.apple.ScreenTimeAgent",
+        "com.apple.ScreenTimeSettingsAgent",
+        "com.apple.UsageTrackingAgent",
+        "com.apple.WebBookmarks.webbookmarksd",
+        "com.apple.amsengagementd",
+        "com.apple.ap.adprivacyd",
+        "com.apple.ap.promotedcontentd",
+        "com.apple.assistant_cdmd",
+        "com.apple.assistantd",
+        "com.apple.avatarsd",
+        "com.apple.carkitd",
+        "com.apple.cdpd",
+        "com.apple.communicationtrustd",
+        "com.apple.corespeechd",
+        "com.apple.dataaccess.dataaccessd",
+        "com.apple.diagnosticextensionsd",
+        "com.apple.email.maild",
+        "com.apple.financed",
+        "com.apple.findmy.findmylocated",
+        "com.apple.fitnesscoachingd",
+        "com.apple.fitnessintelligenced",
+        "com.apple.followupd",
+        "com.apple.gamed",
+        "com.apple.generativeexperiencesd",
+        "com.apple.healthd",
+        "com.apple.homed",
+        "com.apple.homeeventsd",
+        "com.apple.icloudmailagent",
+        "com.apple.intelligencecontextd",
+        "com.apple.intelligenceflowd",
+        "com.apple.itunescloudd",
+        "com.apple.jetpackassetd",
+        "com.apple.mediaanalysisd",
+        "com.apple.modelcatalogd",
+        "com.apple.modelmanagerd",
+        "com.apple.nanoprefsyncd.2",
+        "com.apple.navd",
+        "com.apple.parsecd",
+        "com.apple.photoanalysisd",
+        "com.apple.rapportd",
+        "com.apple.remindd",
+        "com.apple.searchd",
+        "com.apple.siriinferenced",
+        "com.apple.siriknowledged",
+        "com.apple.sirittsd",
+        "com.apple.sleepd",
+        "com.apple.sociallayerd",
+        "com.apple.spotlightknowledged.updater",
+        "com.apple.suggestd",
+        "com.apple.syncdefaultsd",
+        "com.apple.telephonyutilities.callservicesd",
+        "com.apple.textunderstandingd",
+        "com.apple.triald",
+        "com.apple.voicebankingd",
+        "com.apple.wcd",
+        "com.apple.weatherd",
+        "com.apple.DeviceConfigurationAgent",
+        "com.apple.FileProvider",
+        "com.apple.akd",
+        "com.apple.appleaccountd",
+        "com.apple.appprotectiond",
+        "com.apple.assetsubscriptiond",
+        "com.apple.biomed",
+        "com.apple.biomesyncd",
+        "com.apple.calaccessd",
+        "com.apple.cloudd",
+        "com.apple.deviceaccessd",
+        "com.apple.devicecheckd",
+        "com.apple.dmd",
+        "com.apple.donotdisturbd",
+        "com.apple.eligibilityd",
+        "com.apple.familycircled",
+        "com.apple.featureaccessd",
+        "com.apple.fileindexerd",
+        "com.apple.identityservicesd",
+        "com.apple.ind",
+        "com.apple.managedassetsd",
+        "com.apple.medialibraryd",
+        "com.apple.mobiletimerd",
+        "com.apple.passd",
+        "com.apple.peopled",
+        "com.apple.replicatord",
+        "com.apple.sharingd",
+        "com.apple.siriactionsd"
+      ],
+      "processCount" : 134,
+      "seconds" : 215.29009262501495,
+      "smoke" : {
+        "checks" : [
+          {
+            "name" : "home",
+            "passed" : true,
+            "reason" : "SpringBoard 26069, Home Screen icons present.",
+            "seconds" : 3.556535541662015
+          },
+          {
+            "name" : "springboard",
+            "passed" : true,
+            "reason" : "PID 26069 stable for 20s.",
+            "seconds" : 20.317345249990467
+          },
+          {
+            "name" : "widget",
+            "passed" : true,
+            "reason" : "Widget present on Home Screen.",
+            "seconds" : 0.7259344999911264
+          },
+          {
+            "name" : "settings",
+            "passed" : true,
+            "reason" : "General row visible.",
+            "seconds" : 3.9902977916644886
+          },
+          {
+            "name" : "keyboard",
+            "passed" : true,
+            "reason" : "Typed keyboard and found the matching Settings text replacement. Removed test row.",
+            "seconds" : 12.94538579165237
+          },
+          {
+            "name" : "open_url",
+            "passed" : true,
+            "reason" : "Safari displays about:blank.",
+            "seconds" : 6.5129891249816865
+          }
+        ],
+        "seconds" : 140.07469074998517
+      }
+    }
+  ]
+}

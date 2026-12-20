@@ -1,0 +1,1220 @@
+{
+ "udid": "981F9C08-5DB9-4320-B54E-254117C50FD1",
+ "at": 1797371066.114837,
+ "processes": 202,
+ "total_bytes": 9256956928.0,
+ "rows": [
+  {
+   "name": "SpringBoard",
+   "pid": 6254,
+   "bytes": 202375168.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/SpringBoard.app/SpringBoard"
+  },
+  {
+   "name": "Spotlight",
+   "pid": 6391,
+   "bytes": 128974848.0,
+   "command": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Spotlight.app/Spotlight"
+  },
+  {
+   "name": "PosterBoard",
+   "pid": 6371,
+   "bytes": 125829120.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/PosterBoard.app/PosterBoard"
+  },
+  {
+   "name": "MobileCal",
+   "pid": 6559,
+   "bytes": 117440512.0,
+   "command": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/MobileCal.app/MobileCal"
+  },
+  {
+   "name": "icloudmailagent",
+   "pid": 6560,
+   "bytes": 115343360.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/icloudmailagent"
+  },
+  {
+   "name": "sharingd",
+   "pid": 6276,
+   "bytes": 110100480.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/sharingd"
+  },
+  {
+   "name": "intelligenceflowd",
+   "pid": 6439,
+   "bytes": 110100480.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/intelligenceflowd"
+  },
+  {
+   "name": "maild",
+   "pid": 6363,
+   "bytes": 109051904.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/EmailDaemon.framework/maild"
+  },
+  {
+   "name": "calaccessd",
+   "pid": 6383,
+   "bytes": 103809024.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd"
+  },
+  {
+   "name": "ScreenTimeAgent",
+   "pid": 6442,
+   "bytes": 101711872.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ScreenTimeCore.framework/ScreenTimeAgent"
+  },
+  {
+   "name": "intelligencecontextd",
+   "pid": 6503,
+   "bytes": 96468992.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/intelligencecontextd"
+  },
+  {
+   "name": "PridePosterExtension",
+   "pid": 6451,
+   "bytes": 95420416.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/PridePosterApp.app/Extensions/PridePosterExtension.appex/PridePosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5QcmlkZVBvc3Rlci5QcmlkZVBvc3RlckV4dGVuc2lvbiIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo3fQ=="
+  },
+  {
+   "name": "WidgetRenderer_Default",
+   "pid": 6381,
+   "bytes": 94371840.0,
+   "command": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/WidgetRenderer_Default.app/WidgetRenderer_Default"
+  },
+  {
+   "name": "PhotosPosterProvider",
+   "pid": 6448,
+   "bytes": 94371840.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/PhotosPosterProvider.appex/PhotosPosterProvider -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"SceneSessionService\":{},\"com.apple.frontboard.workspace-service\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5QaG90b3NVSVByaXZhdGUuUGhvdG9zUG9zdGVyUHJvdmlkZXIiLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwidHlwZSI6N30="
+  },
+  {
+   "name": "AmbientPhotoFramePosterProvider",
+   "pid": 6449,
+   "bytes": 93323264.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/AmbientPhotoFramePosterProvider.appex/AmbientPhotoFramePosterProvider -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5QaG90b3NVSVByaXZhdGUuUGhvdG9zQW1iaWVudFBvc3RlclByb3ZpZGVyIiwiZW5oYW5jZWRTZWN1cml0eSI6ZmFsc2UsInR5cGUiOjd9"
+  },
+  {
+   "name": "ImagePlaygroundPosterExtension",
+   "pid": 6450,
+   "bytes": 92274688.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/ImagePlaygroundPosterApp.app/Extensions/ImagePlaygroundPosterExtension.appex/ImagePlaygroundPosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5Qb3N0ZXJzLkltYWdlUGxheWdyb3VuZFBvc3RlckFwcC5JbWFnZVBsYXlncm91bmRQb3N0ZXIiLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwidHlwZSI6N30="
+  },
+  {
+   "name": "MercuryPosterExtension",
+   "pid": 6387,
+   "bytes": 89128960.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/MercuryPosterExtension.appex/MercuryPosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"com.apple.frontboard.workspace-service\":{},\"MainService\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5NZXJjdXJ5UG9zdGVyIiwiZW5oYW5jZWRTZWN1cml0eSI6ZmFsc2UsInR5cGUiOjd9"
+  },
+  {
+   "name": "assistantd",
+   "pid": 6256,
+   "bytes": 87031808.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AssistantServices.framework/assistantd"
+  },
+  {
+   "name": "homed",
+   "pid": 6343,
+   "bytes": 85983232.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed"
+  },
+  {
+   "name": "siriactionsd",
+   "pid": 6330,
+   "bytes": 84934656.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Support/siriactionsd"
+  },
+  {
+   "name": "chronod",
+   "pid": 6326,
+   "bytes": 83886080.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod"
+  },
+  {
+   "name": "callservicesd",
+   "pid": 6336,
+   "bytes": 80740352.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd"
+  },
+  {
+   "name": "siriinferenced",
+   "pid": 6360,
+   "bytes": 78643200.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SiriInference.framework/Support/siriinferenced"
+  },
+  {
+   "name": "WeatherPoster",
+   "pid": 6458,
+   "bytes": 78643200.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/WeatherPosterApp.app/Extensions/WeatherPoster.appex/WeatherPoster -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"SceneSessionService\":{},\"com.apple.frontboard.workspace-service\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5Qb3N0ZXJzLldlYXRoZXJQb3N0ZXJBcHAuV2VhdGhlclBvc3RlciIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo3fQ=="
+  },
+  {
+   "name": "SafariLinkExtension",
+   "pid": 6553,
+   "bytes": 78643200.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/MobileSafari.app/Extensions/SafariLinkExtension.appex/SafariLinkExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUubW9iaWxlc2FmYXJpLlNhZmFyaUxpbmtFeHRlbnNpb24ifQ=="
+  },
+  {
+   "name": "EmojiPosterExtension",
+   "pid": 6460,
+   "bytes": 78643200.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/EmojiPoster.app/Extensions/EmojiPosterExtension.appex/EmojiPosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"com.apple.frontboard.workspace-service\":{},\"MainService\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5FbW9qaVBvc3Rlci5FbW9qaVBvc3RlckV4dGVuc2lvbiIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo3fQ=="
+  },
+  {
+   "name": "ClockPosterExtension",
+   "pid": 6452,
+   "bytes": 77594624.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/ClockPosterExtension.appex/ClockPosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"SceneSessionService\":{},\"com.apple.frontboard.workspace-service\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5DbG9ja1Bvc3Rlci5DbG9ja1Bvc3RlckV4dGVuc2lvbiIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo3fQ=="
+  },
+  {
+   "name": "remindd",
+   "pid": 6286,
+   "bytes": 76546048.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/remindd"
+  },
+  {
+   "name": "CalendarWidgetExtension",
+   "pid": 6558,
+   "bytes": 76546048.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/MobileCal.app/PlugIns/CalendarWidgetExtension.appex/CalendarWidgetExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUubW9iaWxlY2FsLkNhbGVuZGFyV2lkZ2V0RXh0ZW5zaW9uIn0="
+  },
+  {
+   "name": "routined",
+   "pid": 6262,
+   "bytes": 75497472.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/routined LAUNCHED_BY_LAUNCHD"
+  },
+  {
+   "name": "UnityPoster",
+   "pid": 6447,
+   "bytes": 75497472.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/UnityPosterApp.app/Extensions/UnityPoster.appex/UnityPoster -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5Qb3N0ZXJzLlVuaXR5UG9zdGVyQXBwLlVuaXR5UG9zdGVyRXh0ZW5zaW9uIiwiZW5oYW5jZWRTZWN1cml0eSI6ZmFsc2UsInR5cGUiOjd9"
+  },
+  {
+   "name": "InputUI",
+   "pid": 6364,
+   "bytes": 75497472.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/InputUI.app/InputUI"
+  },
+  {
+   "name": "CollectionsPoster",
+   "pid": 6462,
+   "bytes": 75497472.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/CollectionsPoster.appex/CollectionsPoster -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJ0eXBlIjo3LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuV2FsbHBhcGVyS2l0LkNvbGxlY3Rpb25zUG9zdGVyIn0="
+  },
+  {
+   "name": "AegirPoster",
+   "pid": 6459,
+   "bytes": 75497472.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/AegirProxyApp.app/Extensions/AegirPoster.appex/AegirPoster -BSServiceDomains {\"XPCService\":{\"Services\":{\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{},\"MainService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5OYW5vVW5pdmVyc2UuQWVnaXJQcm94eUFwcC5BZWdpclBvc3RlciIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo3fQ=="
+  },
+  {
+   "name": "Unity2025Poster",
+   "pid": 6454,
+   "bytes": 74448896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/UnityPosterApp.app/Extensions/Unity2025Poster.appex/Unity2025Poster -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5Qb3N0ZXJzLlVuaXR5UG9zdGVyQXBwLlVuaXR5MjAyNVBvc3RlciIsInR5cGUiOjcsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlfQ=="
+  },
+  {
+   "name": "ScreenTimeWidgetExtension",
+   "pid": 6568,
+   "bytes": 74448896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Screen Time.app/PlugIns/ScreenTimeWidgetExtension.appex/ScreenTimeWidgetExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuU2NyZWVuVGltZVdpZGdldEFwcGxpY2F0aW9uLlNjcmVlblRpbWVXaWRnZXRFeHRlbnNpb24ifQ=="
+  },
+  {
+   "name": "MercuryPosterExtension",
+   "pid": 6461,
+   "bytes": 74448896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/MercuryPosterExtension.appex/MercuryPosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJ0eXBlIjo3LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuTWVyY3VyeVBvc3RlciJ9"
+  },
+  {
+   "name": "InfographPoster",
+   "pid": 6453,
+   "bytes": 74448896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AmbientUI.framework/PlugIns/InfographPoster.appex/InfographPoster -BSServiceDomains {\"XPCService\":{\"Services\":{\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{},\"MainService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5hbWJpZW50LkFtYmllbnRVSS5JbmZvZ3JhcGhQb3N0ZXIiLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwidHlwZSI6N30="
+  },
+  {
+   "name": "GradientPosterExtension",
+   "pid": 6457,
+   "bytes": 74448896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/GradientPoster.app/Extensions/GradientPosterExtension.appex/GradientPosterExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5HcmFkaWVudFBvc3Rlci5HcmFkaWVudFBvc3RlckV4dGVuc2lvbiIsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlLCJ0eXBlIjo3fQ=="
+  },
+  {
+   "name": "ExtragalacticPoster",
+   "pid": 6456,
+   "bytes": 74448896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/UnityPosterApp.app/Extensions/ExtragalacticPoster.appex/ExtragalacticPoster -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{},\"com.apple.frontboard.workspace-service\":{},\"SceneSessionService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5Qb3N0ZXJzLlVuaXR5UG9zdGVyQXBwLkV4dHJhZ2FsYWN0aWNQb3N0ZXIiLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwidHlwZSI6N30="
+  },
+  {
+   "name": "AccessibilityUIServer",
+   "pid": 6334,
+   "bytes": 73400320.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/AccessibilityUIServer.app/AccessibilityUIServer"
+  },
+  {
+   "name": "suggestd",
+   "pid": 6418,
+   "bytes": 71303168.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSuggestions.framework/suggestd"
+  },
+  {
+   "name": "donotdisturbd",
+   "pid": 6311,
+   "bytes": 71303168.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd"
+  },
+  {
+   "name": "NPKCompanionAgent",
+   "pid": 6538,
+   "bytes": 69206016.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/NanoPassKit.framework/NPKCompanionAgent"
+  },
+  {
+   "name": "passd",
+   "pid": 6283,
+   "bytes": 68157440.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/PassKitCore.framework/passd"
+  },
+  {
+   "name": "liveactivitiesd",
+   "pid": 6317,
+   "bytes": 67108864.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd"
+  },
+  {
+   "name": "usernotificationsd",
+   "pid": 6331,
+   "bytes": 66060288.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd"
+  },
+  {
+   "name": "profiled",
+   "pid": 6358,
+   "bytes": 63963136.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/profiled"
+  },
+  {
+   "name": "AccessibilityControlsExtension",
+   "pid": 6376,
+   "bytes": 63963136.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/AccessibilityUIServer.app/PlugIns/AccessibilityControlsExtension.appex/AccessibilityControlsExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5BY2Nlc3NpYmlsaXR5VUlTZXJ2ZXIuQWNjZXNzaWJpbGl0eUNvbnRyb2xzRXh0ZW5zaW9uIiwidHlwZSI6MSwiZW5oYW5jZWRTZWN1cml0eSI6ZmFsc2V9"
+  },
+  {
+   "name": "CalendarIntentsExtension",
+   "pid": 6548,
+   "bytes": 62914560.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/MobileCal.app/Extensions/CalendarIntentsExtension.appex/CalendarIntentsExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUubW9iaWxlY2FsLkNhbGVuZGFySW50ZW50c0V4dGVuc2lvbiJ9"
+  },
+  {
+   "name": "sirittsd",
+   "pid": 6380,
+   "bytes": 61865984.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd"
+  },
+  {
+   "name": "healthd",
+   "pid": 6264,
+   "bytes": 60817408.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/HealthKit.framework/healthd"
+  },
+  {
+   "name": "generativeexperiencesd",
+   "pid": 6379,
+   "bytes": 59768832.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/generativeexperiencesd"
+  },
+  {
+   "name": "navd",
+   "pid": 6285,
+   "bytes": 58720256.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MapsSupport.framework/navd"
+  },
+  {
+   "name": "webbookmarksd",
+   "pid": 6354,
+   "bytes": 57671680.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Cryptexes/App/usr/libexec/webbookmarksd"
+  },
+  {
+   "name": "sociallayerd",
+   "pid": 6419,
+   "bytes": 57671680.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/sociallayerd"
+  },
+  {
+   "name": "FamilyControlsAgent",
+   "pid": 6567,
+   "bytes": 57671680.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/FamilyControls.framework/FamilyControlsAgent"
+  },
+  {
+   "name": "financed",
+   "pid": 6357,
+   "bytes": 56623104.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/FinanceKit.framework/financed"
+  },
+  {
+   "name": "dataaccessd",
+   "pid": 6356,
+   "bytes": 56623104.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd"
+  },
+  {
+   "name": "corespeechd",
+   "pid": 6382,
+   "bytes": 56623104.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd"
+  },
+  {
+   "name": "biomed",
+   "pid": 6268,
+   "bytes": 56623104.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed"
+  },
+  {
+   "name": "searchd",
+   "pid": 6362,
+   "bytes": 54525952.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Search.framework/searchd"
+  },
+  {
+   "name": "peopled",
+   "pid": 6258,
+   "bytes": 54525952.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/People.framework/peopled"
+  },
+  {
+   "name": "mediaremoted",
+   "pid": 6261,
+   "bytes": 54525952.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted"
+  },
+  {
+   "name": "fitnesscoachingd",
+   "pid": 6346,
+   "bytes": 54525952.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FitnessCoachingServices.framework/fitnesscoachingd"
+  },
+  {
+   "name": "appleaccountd",
+   "pid": 6340,
+   "bytes": 54525952.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/appleaccountd"
+  },
+  {
+   "name": "ScreenTimeSettingsAgent",
+   "pid": 6566,
+   "bytes": 53477376.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ScreenTimeSettingsFoundation.framework/ScreenTimeSettingsAgent -com.apple.CoreData.ConcurrencyDebug 1"
+  },
+  {
+   "name": "SafariBookmarksSyncAgent",
+   "pid": 6353,
+   "bytes": 53477376.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent"
+  },
+  {
+   "name": "mobiletimerd",
+   "pid": 6270,
+   "bytes": 52428800.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd"
+  },
+  {
+   "name": "iconservicesagent",
+   "pid": 6377,
+   "bytes": 52428800.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/iconservicesagent"
+  },
+  {
+   "name": "spotlightknowledged.updater",
+   "pid": 6465,
+   "bytes": 51380224.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/spotlightknowledged.updater -u"
+  },
+  {
+   "name": "HealthBalanceWidgetExtension",
+   "pid": 6502,
+   "bytes": 51380224.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Health.app/PlugIns/HealthBalanceWidgetExtension.appex/HealthBalanceWidgetExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJzZXJ2aWNlTmFtZSI6ImNvbS5hcHBsZS5IZWFsdGguSGVhbHRoQmFsYW5jZVdpZGdldEV4dGVuc2lvbiIsInR5cGUiOjEsImVuaGFuY2VkU2VjdXJpdHkiOmZhbHNlfQ=="
+  },
+  {
+   "name": "photoanalysisd",
+   "pid": 6463,
+   "bytes": 50331648.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd"
+  },
+  {
+   "name": "MessagesActionExtension",
+   "pid": 6557,
+   "bytes": 50331648.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/MobileSMS.app/Extensions/MessagesActionExtension.appex/MessagesActionExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuTW9iaWxlU01TLk1lc3NhZ2VzQWN0aW9uRXh0ZW5zaW9uIn0="
+  },
+  {
+   "name": "weatherd",
+   "pid": 6344,
+   "bytes": 49283072.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd"
+  },
+  {
+   "name": "diagnosticextensionsd",
+   "pid": 6352,
+   "bytes": 47185920.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticextensionsd"
+  },
+  {
+   "name": "companionappd",
+   "pid": 6533,
+   "bytes": 47185920.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/WatchKit.framework/Support/companionappd"
+  },
+  {
+   "name": "axassetsd",
+   "pid": 6263,
+   "bytes": 47185920.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd"
+  },
+  {
+   "name": "SiriAUSP",
+   "pid": 6513,
+   "bytes": 47185920.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/SiriAUSP.appex/SiriAUSP"
+  },
+  {
+   "name": "MauiAUSP",
+   "pid": 6514,
+   "bytes": 47185920.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/MauiAUSP.appex/MauiAUSP"
+  },
+  {
+   "name": "bulletindistributord",
+   "pid": 6534,
+   "bytes": 46137344.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/bulletindistributord"
+  },
+  {
+   "name": "addressbooksyncd",
+   "pid": 6532,
+   "bytes": 46137344.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/addressbooksyncd"
+  },
+  {
+   "name": "MacinTalkAUSP",
+   "pid": 6505,
+   "bytes": 46137344.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/MacinTalkAUSP.appex/MacinTalkAUSP"
+  },
+  {
+   "name": "textunderstandingd",
+   "pid": 6562,
+   "bytes": 45088768.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/textunderstandingd"
+  },
+  {
+   "name": "modelcatalogd",
+   "pid": 6433,
+   "bytes": 44040192.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/modelcatalogd"
+  },
+  {
+   "name": "avatarsd",
+   "pid": 6361,
+   "bytes": 44040192.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd"
+  },
+  {
+   "name": "mediaanalysisd",
+   "pid": 6441,
+   "bytes": 41943040.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd"
+  },
+  {
+   "name": "linkd",
+   "pid": 6370,
+   "bytes": 41943040.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/linkd"
+  },
+  {
+   "name": "itunesstored",
+   "pid": 6488,
+   "bytes": 41943040.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/iTunesStore.framework/Support/itunesstored"
+  },
+  {
+   "name": "identityservicesd",
+   "pid": 6271,
+   "bytes": 41943040.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd"
+  },
+  {
+   "name": "backboardd",
+   "pid": 6275,
+   "bytes": 41943040.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd"
+  },
+  {
+   "name": "sleepd",
+   "pid": 6281,
+   "bytes": 40894464.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SleepDaemon.framework/sleepd"
+  },
+  {
+   "name": "promotedcontentd",
+   "pid": 6487,
+   "bytes": 40894464.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/promotedcontentd"
+  },
+  {
+   "name": "deviceaccessd",
+   "pid": 6375,
+   "bytes": 40894464.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/deviceaccessd"
+  },
+  {
+   "name": "findmylocated",
+   "pid": 6392,
+   "bytes": 39845888.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/findmylocated"
+  },
+  {
+   "name": "fileindexerd",
+   "pid": 6269,
+   "bytes": 39845888.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FileIndexerDaemon.framework/Support/fileindexerd"
+  },
+  {
+   "name": "amsengagementd",
+   "pid": 6397,
+   "bytes": 39845888.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd"
+  },
+  {
+   "name": "FitnessIntelligenceInferenceService",
+   "pid": 6486,
+   "bytes": 39845888.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FitnessIntelligenceDaemonCore.framework/XPCServices/FitnessIntelligenceInferenceService.xpc/FitnessIntelligenceInferenceService"
+  },
+  {
+   "name": "voicebankingd",
+   "pid": 6444,
+   "bytes": 38797312.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd"
+  },
+  {
+   "name": "fitnessintelligenced",
+   "pid": 6468,
+   "bytes": 38797312.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FitnessIntelligenceDaemonCore.framework/fitnessintelligenced"
+  },
+  {
+   "name": "fileproviderd",
+   "pid": 6540,
+   "bytes": 38797312.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/FileProvider.framework/Support/fileproviderd"
+  },
+  {
+   "name": "ManagedSettingsAgent",
+   "pid": 6277,
+   "bytes": 38797312.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/ManagedSettings.framework/ManagedSettingsAgent"
+  },
+  {
+   "name": "dtdeviceinfod",
+   "pid": 6293,
+   "bytes": 37748736.0,
+   "command": "/usr/libexec/dtdeviceinfod"
+  },
+  {
+   "name": "familycircled",
+   "pid": 6338,
+   "bytes": 36700160.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FamilyCircle.framework/familycircled"
+  },
+  {
+   "name": "dmd",
+   "pid": 6365,
+   "bytes": 36700160.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/dmd"
+  },
+  {
+   "name": "contactsd",
+   "pid": 6328,
+   "bytes": 36700160.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Contacts.framework/Support/contactsd"
+  },
+  {
+   "name": "syncdefaultsd",
+   "pid": 6332,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd"
+  },
+  {
+   "name": "rapportd",
+   "pid": 6288,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/rapportd"
+  },
+  {
+   "name": "mobileassetd",
+   "pid": 6335,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/mobileassetd"
+  },
+  {
+   "name": "locationd",
+   "pid": 6278,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/locationd"
+  },
+  {
+   "name": "jetpackassetd",
+   "pid": 6438,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/JetCore.framework/Support/jetpackassetd"
+  },
+  {
+   "name": "gamed",
+   "pid": 6367,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/gamed"
+  },
+  {
+   "name": "communicationtrustd",
+   "pid": 6564,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CommunicationTrust.framework/Support/communicationtrustd"
+  },
+  {
+   "name": "brookcompaniond",
+   "pid": 6535,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/brookcompaniond"
+  },
+  {
+   "name": "appstored",
+   "pid": 6446,
+   "bytes": 35651584.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored"
+  },
+  {
+   "name": "nanoregistryd",
+   "pid": 6315,
+   "bytes": 34603008.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/nanoregistryd"
+  },
+  {
+   "name": "medialibraryd",
+   "pid": 6565,
+   "bytes": 34603008.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MusicLibrary.framework/Support/medialibraryd"
+  },
+  {
+   "name": "localspeechrecognition",
+   "pid": 6399,
+   "bytes": 34603008.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Speech.framework/XPCServices/localspeechrecognition.xpc/localspeechrecognition"
+  },
+  {
+   "name": "dasd",
+   "pid": 6280,
+   "bytes": 34603008.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/dasd"
+  },
+  {
+   "name": "assistant_cdmd",
+   "pid": 6349,
+   "bytes": 34603008.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd"
+  },
+  {
+   "name": "CoreSimulatorBridge",
+   "pid": 6284,
+   "bytes": 34603008.0,
+   "command": "/usr/libexec/CoreSimulatorBridge"
+  },
+  {
+   "name": "ContextService",
+   "pid": 6396,
+   "bytes": 34603008.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ContextKit.framework/XPCServices/ContextService.xpc/ContextService"
+  },
+  {
+   "name": "managedassetsd",
+   "pid": 6437,
+   "bytes": 33554432.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/managedassetsd"
+  },
+  {
+   "name": "homeeventsd",
+   "pid": 6443,
+   "bytes": 33554432.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/HomeKitEvents.framework/Support/homeeventsd"
+  },
+  {
+   "name": "assetsd",
+   "pid": 6378,
+   "bytes": 33554432.0,
+   "command": "assetsd"
+  },
+  {
+   "name": "TrialArchivingService",
+   "pid": 6464,
+   "bytes": 33554432.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TrialServer.framework/XPCServices/TrialArchivingService.xpc/TrialArchivingService"
+  },
+  {
+   "name": "AMDEngagementExtension",
+   "pid": 6500,
+   "bytes": 33554432.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppleMediaDiscovery.framework/PlugIns/AMDEngagementExtension.appex/AMDEngagementExtension -BSServiceDomains {\"XPCService\":{\"Services\":{\"MainService\":{}}}} -LaunchArguments eyJ0eXBlIjoxLCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuQXBwbGVNZWRpYURpc2NvdmVyeS5BTURFbmdhZ2VtZW50RXh0ZW5zaW9uIn0="
+  },
+  {
+   "name": "wcd",
+   "pid": 6274,
+   "bytes": 32505856.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/wcd"
+  },
+  {
+   "name": "ind",
+   "pid": 6348,
+   "bytes": 32505856.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/iCloudNotification.framework/ind"
+  },
+  {
+   "name": "eligibilityd",
+   "pid": 6329,
+   "bytes": 32505856.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/eligibilityd"
+  },
+  {
+   "name": "carkitd",
+   "pid": 6372,
+   "bytes": 32505856.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/carkitd"
+  },
+  {
+   "name": "accountsd",
+   "pid": 6260,
+   "bytes": 32505856.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Accounts.framework/accountsd"
+  },
+  {
+   "name": "pasted",
+   "pid": 6310,
+   "bytes": 31457280.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Pasteboard.framework/Support/pasted"
+  },
+  {
+   "name": "cdpd",
+   "pid": 6337,
+   "bytes": 31457280.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreCDP.framework/cdpd"
+  },
+  {
+   "name": "DeviceConfigurationAgent",
+   "pid": 6386,
+   "bytes": 31457280.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/DeviceConfiguration.framework/DeviceConfigurationAgent"
+  },
+  {
+   "name": "AppIntentsLiveEntityService",
+   "pid": 6390,
+   "bytes": 31457280.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppIntentsLiveEntitySupport.framework/XPCServices/AppIntentsLiveEntityService.xpc/AppIntentsLiveEntityService"
+  },
+  {
+   "name": "triald",
+   "pid": 6347,
+   "bytes": 30408704.0,
+   "command": "/usr/libexec/triald"
+  },
+  {
+   "name": "localizationswitcherd",
+   "pid": 6373,
+   "bytes": 30408704.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd"
+  },
+  {
+   "name": "itunescloudd",
+   "pid": 6550,
+   "bytes": 30408704.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd"
+  },
+  {
+   "name": "AppIntentsLiveEntityService",
+   "pid": 7103,
+   "bytes": 30408704.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppIntentsLiveEntitySupport.framework/XPCServices/AppIntentsLiveEntityService.xpc/AppIntentsLiveEntityService"
+  },
+  {
+   "name": "launchd_sim",
+   "pid": 6251,
+   "bytes": 29360128.0,
+   "command": "launchd_sim /Users/USER/Library/Developer/CoreSimulator/Devices/981F9C08-5DB9-4320-B54E-254117C50FD1/data/var/run/launchd_bootstrap.plist"
+  },
+  {
+   "name": "deviceconfigurationd",
+   "pid": 6291,
+   "bytes": 29360128.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/DeviceConfiguration.framework/deviceconfigurationd"
+  },
+  {
+   "name": "appprotectiond",
+   "pid": 6273,
+   "bytes": 29360128.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/appprotectiond"
+  },
+  {
+   "name": "adprivacyd",
+   "pid": 6359,
+   "bytes": 29360128.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/adprivacyd"
+  },
+  {
+   "name": "UsageTrackingAgent",
+   "pid": 6355,
+   "bytes": 29360128.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UsageTracking.framework/UsageTrackingAgent"
+  },
+  {
+   "name": "devicecheckd",
+   "pid": 6384,
+   "bytes": 28311552.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd"
+  },
+  {
+   "name": "securityd",
+   "pid": 6314,
+   "bytes": 27262976.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/securityd"
+  },
+  {
+   "name": "featureaccessd",
+   "pid": 6351,
+   "bytes": 27262976.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/featureaccessd"
+  },
+  {
+   "name": "com.apple.FaceTime.FTConversationService",
+   "pid": 6368,
+   "bytes": 27262976.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TelephonyUtilities.framework/XPCServices/com.apple.FaceTime.FTConversationService.xpc/com.apple.FaceTime.FTConversationService"
+  },
+  {
+   "name": "cloudd",
+   "pid": 6325,
+   "bytes": 27262976.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd"
+  },
+  {
+   "name": "biomesyncd",
+   "pid": 6385,
+   "bytes": 27262976.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/biomesyncd"
+  },
+  {
+   "name": "tccd",
+   "pid": 6266,
+   "bytes": 26214400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TCC.framework/Support/tccd"
+  },
+  {
+   "name": "installcoordinationd",
+   "pid": 6489,
+   "bytes": 26214400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd"
+  },
+  {
+   "name": "geod",
+   "pid": 6333,
+   "bytes": 26214400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/GeoServices.framework/geod"
+  },
+  {
+   "name": "eventkitsyncd",
+   "pid": 6536,
+   "bytes": 26214400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/eventkitsyncd"
+  },
+  {
+   "name": "amsaccountsd",
+   "pid": 6289,
+   "bytes": 26214400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppleMediaServices.framework/amsaccountsd"
+  },
+  {
+   "name": "UserEventAgent",
+   "pid": 6253,
+   "bytes": 26214400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/UserEventAgent (System)"
+  },
+  {
+   "name": "systemstatusd",
+   "pid": 6316,
+   "bytes": 25165824.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd"
+  },
+  {
+   "name": "modelmanagerd",
+   "pid": 6440,
+   "bytes": 25165824.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/modelmanagerd"
+  },
+  {
+   "name": "SetStoreUpdateService",
+   "pid": 6563,
+   "bytes": 25165824.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CascadeSets.framework/XPCServices/SetStoreUpdateService.xpc/SetStoreUpdateService"
+  },
+  {
+   "name": "SetStoreUpdateService",
+   "pid": 6436,
+   "bytes": 25165824.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CascadeSets.framework/XPCServices/SetStoreUpdateService.xpc/SetStoreUpdateService"
+  },
+  {
+   "name": "siriknowledged",
+   "pid": 6395,
+   "bytes": 24117248.0,
+   "command": "/usr/libexec/siriknowledged"
+  },
+  {
+   "name": "runningboardd",
+   "pid": 6257,
+   "bytes": 24117248.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/runningboardd"
+  },
+  {
+   "name": "parsecd",
+   "pid": 6267,
+   "bytes": 24117248.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd"
+  },
+  {
+   "name": "gamecontrollerd",
+   "pid": 6313,
+   "bytes": 20971520.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/gamecontrollerd"
+  },
+  {
+   "name": "akd",
+   "pid": 6455,
+   "bytes": 19922944.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/akd"
+  },
+  {
+   "name": "replicatord",
+   "pid": 6259,
+   "bytes": 17825792.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord"
+  },
+  {
+   "name": "pkd",
+   "pid": 6366,
+   "bytes": 17825792.0,
+   "command": "/usr/libexec/pkd"
+  },
+  {
+   "name": "budd",
+   "pid": 6345,
+   "bytes": 17825792.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/SetupAssistant.framework/budd"
+  },
+  {
+   "name": "nanoprefsyncd",
+   "pid": 6279,
+   "bytes": 16777216.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/NanoPreferencesSync.framework/nanoprefsyncd -companion"
+  },
+  {
+   "name": "assetsubscriptiond",
+   "pid": 6539,
+   "bytes": 16777216.0,
+   "command": "/usr/libexec/assetsubscriptiond"
+  },
+  {
+   "name": "nsurlsessiond",
+   "pid": 6307,
+   "bytes": 15728640.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/nsurlsessiond"
+  },
+  {
+   "name": "apsd",
+   "pid": 6306,
+   "bytes": 15728640.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd"
+  },
+  {
+   "name": "trustd",
+   "pid": 6339,
+   "bytes": 14680064.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/trustd"
+  },
+  {
+   "name": "lsd",
+   "pid": 6312,
+   "bytes": 14680064.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/lsd"
+  },
+  {
+   "name": "logd",
+   "pid": 6255,
+   "bytes": 14680064.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/logd"
+  },
+  {
+   "name": "com.apple.CallKit.CallDirectoryMaintenance",
+   "pid": 6374,
+   "bytes": 14680064.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CallKit.framework/XPCServices/com.apple.CallKit.CallDirectoryMaintenance.xpc/com.apple.CallKit.CallDirectoryMaintenance"
+  },
+  {
+   "name": "swcd",
+   "pid": 6398,
+   "bytes": 13631488.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/swcd"
+  },
+  {
+   "name": "appconduitd",
+   "pid": 6537,
+   "bytes": 13631488.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppConduit.framework/Support/appconduitd"
+  },
+  {
+   "name": "followupd",
+   "pid": 6350,
+   "bytes": 12582912.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/CoreFollowUp.framework/followupd"
+  },
+  {
+   "name": "HostInferenceProviderService",
+   "pid": 6466,
+   "bytes": 12582912.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/HostInferenceProviderService.appex/HostInferenceProviderService -BSServiceDomains {} -LaunchArguments eyJ0eXBlIjo4LCJlbmhhbmNlZFNlY3VyaXR5IjpmYWxzZSwic2VydmljZU5hbWUiOiJjb20uYXBwbGUuSG9zdEluZmVyZW5jZVByb3ZpZGVyU2VydmljZSJ9"
+  },
+  {
+   "name": "installd",
+   "pid": 6504,
+   "bytes": 11534336.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/installd"
+  },
+  {
+   "name": "MTLCompilerService",
+   "pid": 6389,
+   "bytes": 11534336.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Metal.framework/XPCServices/MTLCompilerService.xpc/MTLCompilerService"
+  },
+  {
+   "name": "containermanagerd",
+   "pid": 6308,
+   "bytes": 10485760.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/containermanagerd --runmode=agent --user-container-mode=current --bundle-container-mode=proxy --system-container-mode=proxy"
+  },
+  {
+   "name": "com.apple.MobileInstallationHelperService",
+   "pid": 6494,
+   "bytes": 10485760.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/com.apple.MobileInstallationHelperService"
+  },
+  {
+   "name": "com.apple.MobileAsset.DownloadService.Builtin",
+   "pid": 6432,
+   "bytes": 10485760.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MobileAssetDaemon.framework/XPCServices/com.apple.MobileAsset.DownloadService.Builtin.xpc/com.apple.MobileAsset.DownloadService.Builtin"
+  },
+  {
+   "name": "containermanagerd_system",
+   "pid": 6309,
+   "bytes": 9799680.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/containermanagerd_system --runmode=privileged --user-container-mode=none --bundle-container-mode=per-user --system-container-mode=per-user"
+  },
+  {
+   "name": "fontservicesd",
+   "pid": 6369,
+   "bytes": 9701376.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FontServices.framework/Support/fontservicesd"
+  },
+  {
+   "name": "countryd",
+   "pid": 6393,
+   "bytes": 9521152.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/countryd"
+  },
+  {
+   "name": "UserFontManager",
+   "pid": 6388,
+   "bytes": 9209856.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/FontServices.framework/XPCServices/UserFontManager.xpc/UserFontManager"
+  },
+  {
+   "name": "ids_simd",
+   "pid": 6265,
+   "bytes": 9062400.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IDSSimulatorSupport.framework/Support/ids_simd"
+  },
+  {
+   "name": "com.apple.datamigrator",
+   "pid": 6327,
+   "bytes": 8931328.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/DataMigration.framework/XPCServices/com.apple.datamigrator.xpc/com.apple.datamigrator"
+  },
+  {
+   "name": "diagnosticd",
+   "pid": 6304,
+   "bytes": 8882176.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd"
+  },
+  {
+   "name": "configd_sim",
+   "pid": 6290,
+   "bytes": 8144896.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/configd_sim -d"
+  },
+  {
+   "name": "filecoordinationd",
+   "pid": 6551,
+   "bytes": 8112128.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/filecoordinationd"
+  },
+  {
+   "name": "revisiond",
+   "pid": 6287,
+   "bytes": 7604224.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/GenerationalStorage.framework/revisiond"
+  },
+  {
+   "name": "cfprefsd",
+   "pid": 6305,
+   "bytes": 7555072.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/cfprefsd daemon"
+  },
+  {
+   "name": "nanoregistrylaunchd",
+   "pid": 6501,
+   "bytes": 7342080.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/nanoregistrylaunchd"
+  },
+  {
+   "name": "distnoted",
+   "pid": 6282,
+   "bytes": 6735872.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/distnoted daemon"
+  },
+  {
+   "name": "notifyd",
+   "pid": 6292,
+   "bytes": 4195328.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/notifyd"
+  },
+  {
+   "name": "syslogd",
+   "pid": 6272,
+   "bytes": 2622464.0,
+   "command": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.cdGMTQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/sbin/syslogd"
+  },
+  {
+   "name": "aslmanager",
+   "pid": 6297,
+   "bytes": 2245632.0,
+   "command": "aslmanager"
+  }
+ ]
+}

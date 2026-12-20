@@ -1,0 +1,2706 @@
+[
+ {
+  "label": "com.apple.ABDatabaseDoctor",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/AddressBook.framework/Support/ABDatabaseDoctor",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.AppSSODaemon",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.textcontextd",
+  "kind": "daemon",
+  "program": "/usr/libexec/textcontextd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.AssetCacheLocatorService",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AssetCacheServices.framework/XPCServices/AssetCacheLocatorService.xpc/AssetCacheLocatorService",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.AuthenticationServicesCore.AuthenticationServicesAgent",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.BarcodeSupport.BarcodeNotificationService",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/BarcodeSupport.framework/com.apple.BarcodeSupport.BarcodeNotificationService",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.CarPlayApp",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/CarPlay.app/CarPlay",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.ClipServices.clipserviced",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ClipServices.framework/clipserviced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cloudsettingssyncagent",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/CloudSettingsSyncAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.CoreAuthentication.daemon",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.DataDetectorsSourceAccess",
+  "kind": "daemon",
+  "program": "/usr/libexec/DataDetectorsSourceAccess",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.DesktopServicesHelper",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DesktopServicesPriv.framework/DesktopServicesHelper",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.DeviceConfigurationAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DeviceConfiguration.framework/DeviceConfigurationAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 30
+ },
+ {
+  "label": "com.apple.DragUI.druid",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DragUI.framework/Support/druid",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.EscrowSecurityAlert",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/EscrowSecurityAlert.app/EscrowSecurityAlert",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.FamilyControlsAgent",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/FamilyControls.framework/FamilyControlsAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 55
+ },
+ {
+  "label": "com.apple.FileCoordination",
+  "kind": "daemon",
+  "program": "/usr/sbin/filecoordinationd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 8
+ },
+ {
+  "label": "com.apple.FileProvider",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/FileProvider.framework/Support/fileproviderd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 37
+ },
+ {
+  "label": "com.apple.GSSCred",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/GSS.framework/Helpers/GSSCred",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.GameController.gamecontrollerd",
+  "kind": "daemon",
+  "program": "/usr/libexec/gamecontrollerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 20
+ },
+ {
+  "label": "com.apple.GenerativeFunctions.agentstored",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AgentSessionKitRuntime.framework/agentstored",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.ManagedSettingsAgent",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/ManagedSettings.framework/ManagedSettingsAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 37
+ },
+ {
+  "label": "com.apple.Maps.geocorrectiond",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MapsSupport.framework/geocorrectiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.Maps.mapssyncd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MapsSync.framework/mapssyncd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.Maps.mapspushd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MapsSupport.framework/mapspushd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.PointerUI.pointeruid",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/PointerUIServices.framework/Support/pointeruid",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.RemoteManagementAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/RemoteManagement.framework/RemoteManagementAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.Safari.History",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/com.apple.Safari.History",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.Safari.SafeBrowsing.Service",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.Safari.passwordbreachd",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/passwordbreachd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.SafariBookmarksSyncAgent",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 51
+ },
+ {
+  "label": "com.apple.ScreenTimeAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ScreenTimeCore.framework/ScreenTimeAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 97
+ },
+ {
+  "label": "com.apple.ScreenTimeSettingsAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ScreenTimeSettingsFoundation.framework/ScreenTimeSettingsAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 51
+ },
+ {
+  "label": "com.apple.SecureBackupDaemon",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.SpringBoard",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/SpringBoard.app/SpringBoard",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 193
+ },
+ {
+  "label": "com.apple.StatusKitAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.TextInput.kbd",
+  "kind": "daemon",
+  "program": "/System/Library/TextInput/kbd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.UsageTrackingAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/UsageTracking.framework/UsageTrackingAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 28
+ },
+ {
+  "label": "com.apple.UserEventAgent-System",
+  "kind": "daemon",
+  "program": "/usr/libexec/UserEventAgent",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.VoiceOverTouch",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/VoiceOverTouch.app/vot",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.WebBookmarks.webbookmarksd",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/webbookmarksd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 55
+ },
+ {
+  "label": "com.apple.accessibility.axAuditDaemon.deviceservice",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AccessibilityAudit.framework/Support/axauditd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.accessibility.axassetsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 45
+ },
+ {
+  "label": "com.apple.accessibility.axremoted",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AccessibilityRemoteServices.framework/Support/axremoted",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.accessibility.heard",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HearingCore.framework/heard",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.accountsd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Accounts.framework/accountsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 31
+ },
+ {
+  "label": "com.apple.activityawardsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ActivityAwardsServices.framework/activityawardsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.activitysharingd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ActivitySharingServices.framework/activitysharingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.akd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AuthKit.framework/akd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 19
+ },
+ {
+  "label": "com.apple.amsaccountsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AppleMediaServices.framework/amsaccountsd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 25
+ },
+ {
+  "label": "com.apple.amsengagementd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 38
+ },
+ {
+  "label": "com.apple.amsondevicestoraged",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.and",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AccountNotification.framework/and",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.announced",
+  "kind": "daemon",
+  "program": "/usr/libexec/announced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.ap.adprivacyd",
+  "kind": "daemon",
+  "program": "/usr/libexec/adprivacyd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 28
+ },
+ {
+  "label": "com.apple.ap.promotedcontentd",
+  "kind": "daemon",
+  "program": "/usr/libexec/promotedcontentd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 39
+ },
+ {
+  "label": "com.apple.appleaccountd",
+  "kind": "daemon",
+  "program": "/usr/libexec/appleaccountd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 52
+ },
+ {
+  "label": "com.apple.appleaccounttransparencyd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AppleAccountTransparency.framework/appleaccounttransparencyd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.applicensedeliveryd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/ManagedAppDistribution.framework/Support/applicensedeliveryd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.appprotectiond",
+  "kind": "daemon",
+  "program": "/usr/libexec/appprotectiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 28
+ },
+ {
+  "label": "com.apple.appstorecomponentsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AppStoreComponents.framework/Support/appstorecomponentsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.appstored",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.apsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 15
+ },
+ {
+  "label": "com.apple.aps.tcpdump.en0",
+  "kind": "daemon",
+  "program": "/usr/sbin/tcpdump",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.aps.tcpdump.pdp_ip0",
+  "kind": "daemon",
+  "program": "/usr/sbin/tcpdump",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.asktod",
+  "kind": "daemon",
+  "program": "/usr/libexec/asktod",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.aslmanager",
+  "kind": "daemon",
+  "program": "/usr/sbin/aslmanager",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.assessmentagent",
+  "kind": "daemon",
+  "program": "/usr/libexec/assessmentagent",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.assetsd.nebulad",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CameraUI.framework/Support/nebulad",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.assetsd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/AssetsLibrary.framework/Support/assetsd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.assetsubscriptiond",
+  "kind": "daemon",
+  "program": "/usr/libexec/assetsubscriptiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 16
+ },
+ {
+  "label": "com.apple.assistant_cdmd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 33
+ },
+ {
+  "label": "com.apple.assistant_service",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AssistantServices.framework/assistant_service",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.assistantd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AssistantServices.framework/assistantd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 83
+ },
+ {
+  "label": "com.apple.assistivetouchd",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/AssistiveTouch.app/assistivetouchd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.audio.systemsoundserver-simd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/AudioToolbox.framework/systemsoundserver-simd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.avatarsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 42
+ },
+ {
+  "label": "com.apple.avconferenced",
+  "kind": "daemon",
+  "program": "/usr/libexec/avconferenced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.backboardd",
+  "kind": "daemon",
+  "program": "/usr/libexec/backboardd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 40
+ },
+ {
+  "label": "com.apple.backgroundassets.user",
+  "kind": "daemon",
+  "program": "/usr/libexec/backgroundassets.user",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.biomed",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 54
+ },
+ {
+  "label": "com.apple.biomesyncd",
+  "kind": "daemon",
+  "program": "/usr/libexec/biomesyncd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 26
+ },
+ {
+  "label": "com.apple.bird",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/iCloudDriveCore.framework/bird",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.bookdatastored",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/BookDataStore.framework/Support/bookdatastored",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.browserkitd",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/browserkitd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.businessservicesd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.calaccessd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 99
+ },
+ {
+  "label": "com.apple.callintelligenced",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CallIntelligence.framework/callintelligenced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.carkitd",
+  "kind": "daemon",
+  "program": "/usr/libexec/carkitd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 31
+ },
+ {
+  "label": "com.apple.cdpd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreCDP.framework/cdpd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 30
+ },
+ {
+  "label": "com.apple.certui.relay",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CertUI.framework/certui_relay",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cfnetwork.cfnetworkagent",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/CFNetwork.framework/CFNetworkAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cfprefsd.xpc.daemon",
+  "kind": "daemon",
+  "program": "/usr/sbin/cfprefsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cfprefsd.xpc.daemon.system",
+  "kind": "daemon",
+  "program": "/usr/sbin/cfprefsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.chronod",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 80
+ },
+ {
+  "label": "com.apple.ckdiscretionaryd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/ckdiscretionaryd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cksharingmanagementd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CKSharingManagementDaemon.framework/Support/cksharingmanagementd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cloudd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 26
+ },
+ {
+  "label": "com.apple.cloudphotod",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Support/cloudphotod",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cmfsyncagent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CommunicationsFilter.framework/CMFSyncAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.commandandcontrol",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/CommandAndControl.app/CommandAndControl",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.communicationtrustd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CommunicationTrust.framework/Support/communicationtrustd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.companiond",
+  "kind": "daemon",
+  "program": "/usr/libexec/companiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.configd_sim",
+  "kind": "daemon",
+  "program": "/usr/libexec/configd_sim",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 8
+ },
+ {
+  "label": "com.apple.contacts.postersyncd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Contacts.framework/Support/postersyncd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.contactsd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 35
+ },
+ {
+  "label": "com.apple.containermanagerd",
+  "kind": "daemon",
+  "program": "/usr/libexec/containermanagerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 10
+ },
+ {
+  "label": "com.apple.containermanagerd.system",
+  "kind": "daemon",
+  "program": "/usr/libexec/containermanagerd_system",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 9
+ },
+ {
+  "label": "com.apple.coredatad",
+  "kind": "daemon",
+  "program": "/usr/libexec/coredatad",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.coreidvd",
+  "kind": "daemon",
+  "program": "/usr/libexec/coreidvd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.coreservices.useractivityd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.corespeechd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 54
+ },
+ {
+  "label": "com.apple.corespotlightservice",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/CoreSpotlight.framework/CoreSpotlightService",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.coresymbolicationd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.countryd",
+  "kind": "daemon",
+  "program": "/usr/libexec/countryd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 9
+ },
+ {
+  "label": "com.apple.ctkd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/CryptoTokenKit.framework/ctkd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.dasd",
+  "kind": "daemon",
+  "program": "/usr/libexec/dasd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 33
+ },
+ {
+  "label": "com.apple.dataaccess.dataaccessd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 54
+ },
+ {
+  "label": "com.apple.datastored",
+  "kind": "daemon",
+  "program": "/usr/libexec/datastored",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.deviceaccessd",
+  "kind": "daemon",
+  "program": "/usr/libexec/deviceaccessd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 39
+ },
+ {
+  "label": "com.apple.devicecheckd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 27
+ },
+ {
+  "label": "com.apple.deviceconfigurationd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DeviceConfiguration.framework/deviceconfigurationd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 28
+ },
+ {
+  "label": "com.apple.devicemanagementclient.managedappsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/managedappsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.devicemanagementclient.mdmd",
+  "kind": "daemon",
+  "program": "/usr/libexec/mdmd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.devicemanagementclient.mdmuserd",
+  "kind": "daemon",
+  "program": "/usr/libexec/mdmuserd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.devicemanagementclient.teslad",
+  "kind": "daemon",
+  "program": "/usr/libexec/teslad",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.devicesharingd",
+  "kind": "daemon",
+  "program": "/usr/libexec/devicesharingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.diagnosticd",
+  "kind": "daemon",
+  "program": "/usr/libexec/diagnosticd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 8
+ },
+ {
+  "label": "com.apple.diagnosticextensionsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/diagnosticextensionsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 45
+ },
+ {
+  "label": "com.apple.distnoted.xpc.daemon",
+  "kind": "daemon",
+  "program": "/usr/sbin/distnoted",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.dmd",
+  "kind": "daemon",
+  "program": "/usr/libexec/dmd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 35
+ },
+ {
+  "label": "com.apple.donotdisturbd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 68
+ },
+ {
+  "label": "com.apple.dt.AutomationModeUI",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AutomationMode.framework/AutomationModeUI.app/AutomationModeUI",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.dt.automationmode-writer",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/AutomationMode.framework/automationmode-writer",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.dt.previewsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/PreviewsOSSupport.framework/Support/previewsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.eligibilityd",
+  "kind": "daemon",
+  "program": "/usr/libexec/eligibilityd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 31
+ },
+ {
+  "label": "com.apple.email.maild",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/EmailDaemon.framework/maild",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 104
+ },
+ {
+  "label": "com.apple.exchangesyncd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ExchangeSync.framework/Support/exchangesyncd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.facetimemessagestored",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FaceTimeMessageStore.framework/facetimemessagestored",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.familycircled",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FamilyCircle.framework/familycircled",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 35
+ },
+ {
+  "label": "com.apple.familynotification",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FamilyNotification.framework/familynotificationd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.featureaccessd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/featureaccessd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 26
+ },
+ {
+  "label": "com.apple.feedbackd",
+  "kind": "daemon",
+  "program": "/usr/libexec/feedbackd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.filederivatived",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FileDerivatives.framework/Support/filederivatived",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.fileindexerd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FileIndexerDaemon.framework/Support/fileindexerd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 38
+ },
+ {
+  "label": "com.apple.financed",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/FinanceKit.framework/financed",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 54
+ },
+ {
+  "label": "com.apple.findmy.findmylocated",
+  "kind": "daemon",
+  "program": "/usr/libexec/findmylocated",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 38
+ },
+ {
+  "label": "com.apple.finhealthd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FinHealth.framework/finhealthd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.fitcore",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SeymourServices.framework/fitcored",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.fitcore.session",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SeymourServices.framework/fitcoresessiond",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.fitnesscoachingd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FitnessCoachingServices.framework/fitnesscoachingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 52
+ },
+ {
+  "label": "com.apple.fitnessintelligenced",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FitnessIntelligenceDaemonCore.framework/fitnessintelligenced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 37
+ },
+ {
+  "label": "com.apple.followupd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreFollowUp.framework/followupd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 12
+ },
+ {
+  "label": "com.apple.fontservicesd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/FontServices.framework/Support/fontservicesd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 9
+ },
+ {
+  "label": "com.apple.fullkeyboardaccess",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/FullKeyboardAccess.app/FullKeyboardAccess",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.gamed",
+  "kind": "daemon",
+  "program": "/usr/libexec/gamed",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.gamesaved",
+  "kind": "daemon",
+  "program": "/usr/libexec/gamesaved",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.generativeexperiencesd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/generativeexperiencesd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 57
+ },
+ {
+  "label": "com.apple.geoanalyticsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.geod",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/GeoServices.framework/geod",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 25
+ },
+ {
+  "label": "com.apple.gputoolsserviced",
+  "kind": "daemon",
+  "program": "/usr/libexec/gputoolsserviced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.guidedbrowsingd",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/guidedbrowsingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.handwritingd",
+  "kind": "daemon",
+  "program": "/usr/libexec/handwritingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.healthappd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HealthPluginHost.framework/healthappd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.healthcontentd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HealthContent.framework/healthcontentd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.healthd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/HealthKit.framework/healthd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 58
+ },
+ {
+  "label": "com.apple.healtheventsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HealthEventsDaemonImplementation.framework/healtheventsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.healthrecordsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HealthRecordServices.framework/healthrecordsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.homed",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 82
+ },
+ {
+  "label": "com.apple.homeeventsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/HomeKitEvents.framework/Support/homeeventsd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 32
+ },
+ {
+  "label": "com.apple.hybridsearchd",
+  "kind": "daemon",
+  "program": "/usr/libexec/hybridsearchd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.icloudmailagent",
+  "kind": "daemon",
+  "program": "/usr/libexec/icloudmailagent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 110
+ },
+ {
+  "label": "com.apple.icloudsubscriptionoptimizerd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/iCloudSubscriptionOptimizerDaemon.framework/icloudsubscriptionoptimizerd/icloudsubscriptionoptimizerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.iconservices.iconservicesagent",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/iconservicesagent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 50
+ },
+ {
+  "label": "com.apple.idcredd",
+  "kind": "daemon",
+  "program": "/usr/libexec/idcredd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.identityservicesd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 40
+ },
+ {
+  "label": "com.apple.ids_simd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IDSSimulatorSupport.framework/Support/ids_simd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 9
+ },
+ {
+  "label": "com.apple.ids.IDSCredentialsAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IDSFoundation.framework/IDSCredentialsAgent.app/IDSCredentialsAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.idsfoundation.IDSRemoteURLConnectionAgent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IDSFoundation.framework/IDSRemoteURLConnectionAgent.app/IDSRemoteURLConnectionAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.imageplaygroundd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SuggestedImage.framework/Support/imageplaygroundd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.imautomatichistorydeletionagent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/IMAutomaticHistoryDeletionAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.imcore.imtransferagent",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/IMTransferAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.ind",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/iCloudNotification.framework/ind",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 31
+ },
+ {
+  "label": "com.apple.installcoordinationd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 25
+ },
+ {
+  "label": "com.apple.instruments.deviceservice",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/DVTInstrumentsFoundation.framework/DTServiceHub",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.intelligencecontextd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/intelligencecontextd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 92
+ },
+ {
+  "label": "com.apple.intelligenceflowd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/intelligenceflowd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 105
+ },
+ {
+  "label": "com.apple.intelligenceplatformd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/intelligenceplatformd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.intelligencetasksd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/Support/intelligencetasksd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.iokitsimd",
+  "kind": "daemon",
+  "program": "/usr/sbin/_iokitsimd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.itunescloudd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 29
+ },
+ {
+  "label": "com.apple.itunesstored",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/iTunesStore.framework/Support/itunesstored",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 40
+ },
+ {
+  "label": "com.apple.jetpackassetd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/JetCore.framework/Support/jetpackassetd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.keychainsharingmessagingd",
+  "kind": "daemon",
+  "program": "/usr/libexec/keychainsharingmessagingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.knowledgeconstructiond",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/knowledgeconstructiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.linkd",
+  "kind": "daemon",
+  "program": "/usr/libexec/linkd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 40
+ },
+ {
+  "label": "com.apple.liveactivitiesd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 64
+ },
+ {
+  "label": "com.apple.localizationswitcherd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 29
+ },
+ {
+  "label": "com.apple.locate",
+  "kind": "daemon",
+  "program": "/usr/libexec/locate.updatedb",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.locationd",
+  "kind": "daemon",
+  "program": "/usr/libexec/locationd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.logd",
+  "kind": "daemon",
+  "program": "/usr/libexec/logd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 14
+ },
+ {
+  "label": "com.apple.logd_helper",
+  "kind": "daemon",
+  "program": "/usr/libexec/logd_helper",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.logd_reporter",
+  "kind": "daemon",
+  "program": "/usr/libexec/logd_reporter",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.logind",
+  "kind": "daemon",
+  "program": "/usr/libexec/logind",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.lsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/lsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 14
+ },
+ {
+  "label": "com.apple.managedappdistributiond",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.managedassetsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/managedassetsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 32
+ },
+ {
+  "label": "com.apple.managedconfiguration.passcodenagd",
+  "kind": "daemon",
+  "program": "/usr/libexec/passcodenagd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.managedconfiguration.profiled",
+  "kind": "daemon",
+  "program": "/usr/libexec/profiled",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 61
+ },
+ {
+  "label": "com.apple.maps.destinationd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MapsSuggestions.framework/destinationd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mdt",
+  "kind": "daemon",
+  "program": "/usr/libexec/transitd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mediaanalysisd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 40
+ },
+ {
+  "label": "com.apple.mediaanalysisd.service",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd-service",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mediaartworkd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaServices.framework/Support/mediaartworkd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.medialibraryd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MusicLibrary.framework/Support/medialibraryd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 33
+ },
+ {
+  "label": "com.apple.mediaremoted",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 52
+ },
+ {
+  "label": "com.apple.mediastream.mstreamd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaStream.framework/Support/mstreamd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.merchantd",
+  "kind": "daemon",
+  "program": "/usr/libexec/merchantd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.messagesescrowd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MessagesEscrow.framework/Daemon/messagesescrowd.xpc/messagesescrowd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.midiserver.sim",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/CoreMIDI.framework/MIDIServer",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mlhostd",
+  "kind": "daemon",
+  "program": "/usr/libexec/mlhostd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mlruntimed",
+  "kind": "daemon",
+  "program": "/usr/libexec/mlruntimed",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mobile.MCInstall",
+  "kind": "daemon",
+  "program": "/usr/libexec/mc_mobile_tunnel",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mobile.installd",
+  "kind": "daemon",
+  "program": "/usr/libexec/installd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 11
+ },
+ {
+  "label": "com.apple.mobileassetd",
+  "kind": "daemon",
+  "program": "/usr/libexec/mobileassetd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.mobilegestalt.xpc",
+  "kind": "daemon",
+  "program": "/usr/libexec/MobileGestaltHelper",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.mobiletimerd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 50
+ },
+ {
+  "label": "com.apple.modelcatalogd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/modelcatalogd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 42
+ },
+ {
+  "label": "com.apple.modelmanagerd",
+  "kind": "daemon",
+  "program": "/usr/libexec/modelmanagerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 24
+ },
+ {
+  "label": "com.apple.musicd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/MusicKit.framework/Support/musicd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.nanobackupd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/NanoBackup.framework/nanobackupd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.nanoprefsyncd.2",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/NanoPreferencesSync.framework/nanoprefsyncd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 16
+ },
+ {
+  "label": "com.apple.nanoregistryd",
+  "kind": "daemon",
+  "program": "/usr/libexec/nanoregistryd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 33
+ },
+ {
+  "label": "com.apple.nanoregistrylaunchd",
+  "kind": "daemon",
+  "program": "/usr/libexec/nanoregistrylaunchd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 7
+ },
+ {
+  "label": "com.apple.nanotimekitcompaniond",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/NanoTimeKit.framework/nanotimekitcompaniond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.naturallanguaged",
+  "kind": "daemon",
+  "program": "/usr/libexec/naturallanguaged",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.navd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MapsSupport.framework/navd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 56
+ },
+ {
+  "label": "com.apple.newsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/NewsDaemon.framework/newsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.nexusd",
+  "kind": "daemon",
+  "program": "/usr/libexec/nexusd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.notifyd",
+  "kind": "daemon",
+  "program": "/usr/sbin/notifyd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 4
+ },
+ {
+  "label": "com.apple.nsurlsessiond",
+  "kind": "daemon",
+  "program": "/usr/libexec/nsurlsessiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 15
+ },
+ {
+  "label": "com.apple.parsec-fbf",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.parsecd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 23
+ },
+ {
+  "label": "com.apple.passd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/PassKitCore.framework/passd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 65
+ },
+ {
+  "label": "com.apple.pasteboard.pasted",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/Pasteboard.framework/Support/pasted",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 30
+ },
+ {
+  "label": "com.apple.peopled",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/People.framework/peopled",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 52
+ },
+ {
+  "label": "com.apple.photoanalysisd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 48
+ },
+ {
+  "label": "com.apple.photos.ImageConversionService",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaConversionService.framework/XPCServices/com.apple.photos.ImageConversionService.xpc/com.apple.photos.ImageConversionService",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.photos.VideoConversionService",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/MediaConversionService.framework/XPCServices/com.apple.photos.VideoConversionService.xpc/com.apple.photos.VideoConversionService",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.photosface",
+  "kind": "daemon",
+  "program": "/usr/libexec/photosfaced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.pluginkit.pkd",
+  "kind": "daemon",
+  "program": "/usr/libexec/pkd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 17
+ },
+ {
+  "label": "com.apple.privacyaccountingd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/PrivacyAccounting.framework/Versions/A/Resources/privacyaccountingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.proactiveeventtrackerd",
+  "kind": "daemon",
+  "program": "/usr/libexec/proactiveeventtrackerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.progressd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/ClassKit.framework/progressd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.protectedcloudstorage.protectedcloudkeysyncing",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.purplebuddy.budd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SetupAssistant.framework/budd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 17
+ },
+ {
+  "label": "com.apple.quicklook.ThumbnailsAgent",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.rapportd",
+  "kind": "daemon",
+  "program": "/usr/libexec/rapportd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.recentsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreRecents.framework/recentsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.relatived",
+  "kind": "daemon",
+  "program": "/usr/libexec/relatived",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.remindd",
+  "kind": "daemon",
+  "program": "/usr/libexec/remindd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 73
+ },
+ {
+  "label": "com.apple.remoteappintentsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/remoteappintentsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.remotemanagementd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.replicatord",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 17
+ },
+ {
+  "label": "com.apple.resourcegrabberd",
+  "kind": "daemon",
+  "program": "/usr/libexec/resourcegrabberd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.reversetemplated",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/reversetemplated",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.revisiond",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/GenerationalStorage.framework/revisiond",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 7
+ },
+ {
+  "label": "com.apple.routined",
+  "kind": "daemon",
+  "program": "/usr/libexec/routined",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.rtcreportingd",
+  "kind": "daemon",
+  "program": "/usr/libexec/rtcreportingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.runningboardd",
+  "kind": "daemon",
+  "program": "/usr/libexec/runningboardd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 23
+ },
+ {
+  "label": "com.apple.safarifetcherd",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/safarifetcherd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.safetycheckd",
+  "kind": "daemon",
+  "program": "/usr/libexec/safetycheckd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.scrod",
+  "kind": "daemon",
+  "program": "/System/Library/CoreServices/VoiceOverTouch.app/scrod",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.searchd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/Search.framework/searchd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 52
+ },
+ {
+  "label": "com.apple.searchtoold",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/OmniSearch.framework/searchtoold",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.security.CircleJoinRequested",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Security.framework/CircleJoinRequested/CircleJoinRequested",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.security.cloudkeychainproxy3",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Security.framework/CloudKeychainProxy.bundle/CloudKeychainProxy",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.security.swcagent",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Security.framework/swcagent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.securityd",
+  "kind": "daemon",
+  "program": "/usr/libexec/securityd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 26
+ },
+ {
+  "label": "com.apple.securityuploadd",
+  "kind": "daemon",
+  "program": "/usr/libexec/securityuploadd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.sensorkitd",
+  "kind": "daemon",
+  "program": "/usr/libexec/sensorkitd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.sharingd",
+  "kind": "daemon",
+  "program": "/usr/libexec/sharingd",
+  "keepalive": true,
+  "runatload": true,
+  "running_mb": 105
+ },
+ {
+  "label": "com.apple.shazamd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/ShazamKit.framework/shazamd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.shazameventsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/ShazamEvents.framework/shazameventsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.siriactionsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Support/siriactionsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 81
+ },
+ {
+  "label": "com.apple.siriinferenced",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SiriInference.framework/Support/siriinferenced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 75
+ },
+ {
+  "label": "com.apple.siriknowledged",
+  "kind": "daemon",
+  "program": "/usr/libexec/siriknowledged",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 23
+ },
+ {
+  "label": "com.apple.sirittsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 59
+ },
+ {
+  "label": "com.apple.sleepd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SleepDaemon.framework/sleepd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 39
+ },
+ {
+  "label": "com.apple.sociallayerd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/sociallayerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 55
+ },
+ {
+  "label": "com.apple.sosd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SOS.framework/sosd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.speechmaintenanced",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/speechmaintenanced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.splashboard",
+  "kind": "daemon",
+  "program": "/usr/libexec/splashboardd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.spotlightknowledged",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.spotlightknowledged.updater",
+  "kind": "daemon",
+  "program": "/usr/libexec/spotlightknowledged.updater",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 49
+ },
+ {
+  "label": "com.apple.stickersd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/Stickers.framework/Support/stickersd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.storagedatad",
+  "kind": "daemon",
+  "program": "/usr/libexec/storagedatad",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.storekitd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/StoreKit.framework/Support/storekitd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.suggestd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/suggestd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 68
+ },
+ {
+  "label": "com.apple.swcd",
+  "kind": "daemon",
+  "program": "/usr/libexec/swcd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 13
+ },
+ {
+  "label": "com.apple.synapse.contentlinkingd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/Synapse.framework/Support/contentlinkingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.syncdefaultsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ },
+ {
+  "label": "com.apple.syslogd",
+  "kind": "daemon",
+  "program": "/usr/sbin/syslogd",
+  "keepalive": true,
+  "runatload": false,
+  "running_mb": 3
+ },
+ {
+  "label": "com.apple.systemstatusd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 24
+ },
+ {
+  "label": "com.apple.systemstatusd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 24
+ },
+ {
+  "label": "com.apple.tccd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 25
+ },
+ {
+  "label": "com.apple.telephonyutilities.callservicesd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 77
+ },
+ {
+  "label": "com.apple.textcomposerd",
+  "kind": "daemon",
+  "program": "/usr/libexec/textcomposerd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.textunderstandingd",
+  "kind": "daemon",
+  "program": "/usr/libexec/textunderstandingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 43
+ },
+ {
+  "label": "com.apple.tipsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/tipsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.toolkitd",
+  "kind": "daemon",
+  "program": "/usr/libexec/toolkitd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.translationd",
+  "kind": "daemon",
+  "program": "/System/Library/Frameworks/Translation.framework/translationd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.triald",
+  "kind": "daemon",
+  "program": "/usr/libexec/triald",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 29
+ },
+ {
+  "label": "com.apple.trustd",
+  "kind": "daemon",
+  "program": "/usr/libexec/trustd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 14
+ },
+ {
+  "label": "com.apple.trustdFileHelper",
+  "kind": "daemon",
+  "program": "/usr/libexec/trustdFileHelper",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.tvremoted",
+  "kind": "daemon",
+  "program": "/usr/libexec/tvremoted",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.tzlinkd",
+  "kind": "daemon",
+  "program": "/usr/libexec/tzlinkd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.uikit.eyedropperd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/Eyedropper.framework/Support/eyedropperd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.usbsmartcardreaderd",
+  "kind": "daemon",
+  "program": "/System/Library/CryptoTokenKit/usbsmartcardreaderd.slotd/usbsmartcardreaderd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.usernotificationsd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 63
+ },
+ {
+  "label": "com.apple.videosubscriptionsd",
+  "kind": "daemon",
+  "program": "/usr/libexec/videosubscriptionsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.voicebankingd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 37
+ },
+ {
+  "label": "com.apple.voiced",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/VoiceServices.framework/Support/voiced",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.wcd",
+  "kind": "daemon",
+  "program": "/usr/libexec/wcd",
+  "keepalive": false,
+  "runatload": true,
+  "running_mb": 31
+ },
+ {
+  "label": "com.apple.weatherd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 47
+ },
+ {
+  "label": "com.apple.webinspectord",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/webinspectord",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.webkit.adattributiond",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/OS/System/Library/Frameworks/WebKit.framework/Daemons/adattributiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.webkit.webpushd",
+  "kind": "daemon",
+  "program": "/System/Cryptexes/App/usr/libexec/webpushd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.webprivacyd",
+  "kind": "daemon",
+  "program": "/System/Library/PrivateFrameworks/WebPrivacy.framework/webprivacyd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.FileProvider.sync",
+  "kind": "agent",
+  "program": "/System/Library/Frameworks/FileProvider.framework/Support/fileproviderd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 37
+ },
+ {
+  "label": "com.apple.ModelCatalogAgent",
+  "kind": "agent",
+  "program": "/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.accountsd.sync",
+  "kind": "agent",
+  "program": "/System/Library/Frameworks/Accounts.framework/accountsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 31
+ },
+ {
+  "label": "com.apple.akd.sync",
+  "kind": "agent",
+  "program": "/System/Library/PrivateFrameworks/AuthKit.framework/akd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 19
+ },
+ {
+  "label": "com.apple.ckdiscretionaryd.sync",
+  "kind": "agent",
+  "program": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/ckdiscretionaryd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.cloudd.sync",
+  "kind": "agent",
+  "program": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 26
+ },
+ {
+  "label": "com.apple.cloudphotod.sync",
+  "kind": "agent",
+  "program": "/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Support/cloudphotod",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 0
+ },
+ {
+  "label": "com.apple.nsurlsessiond.sync",
+  "kind": "agent",
+  "program": "/usr/libexec/nsurlsessiond",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 15
+ },
+ {
+  "label": "com.apple.syncdefaultsd.sync",
+  "kind": "agent",
+  "program": "/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd",
+  "keepalive": false,
+  "runatload": false,
+  "running_mb": 34
+ }
+]

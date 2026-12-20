@@ -1,0 +1,83 @@
+import Foundation
+import MCP
+import Testing
+@testable import LeanSimCore
+@testable import LeanSimMCP
+
+private func template(_ udid: String, enable: [String] = []) -> Pool.Template {
+    Pool.Template(udid: udid, name: "t-\(udid)", model: "iPhone 18 Pro", runtime: "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+                  profile: "/p.json", tier: .aggressive, enable: enable, created: Date(timeIntervalSince1970: 0))
+}
+
+@Test func templateMatchingIgnoresCategoryOrder() {
+    var pool = Pool()
+    pool.templates = [template("T1"), template("T2", enable: ["notifications", "widgets"])]
+    let runtime = "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+    #expect(pool.template(model: "iPhone 18 Pro", runtime: runtime, enable: [])?.udid == "T1")
+    #expect(pool.template(model: "iPhone 18 Pro", runtime: runtime, enable: ["widgets", "notifications"])?.udid == "T2")
+    #expect(pool.template(model: "iPhone 18 Pro", runtime: runtime, enable: ["widgets"]) == nil)
+    #expect(pool.template(model: "iPhone SE", runtime: runtime, enable: []) == nil)
+    #expect(Pool.templateName(model: "iPhone 18 Pro", runtime: runtime, enable: ["widgets", "media"])
+            == "leansim-template iPhone 18 Pro iOS-27-2 media+widgets")
+    #expect(Pool.templateName(model: "iPhone SE", runtime: runtime, enable: []) == "leansim-template iPhone SE iOS-27-2 lean")
+}
+
+@Test func idleSlotsAndPruning() {
+    var pool = Pool()
+    pool.templates = [template("T1"), template("T2")]
+    pool.slots = [
+        Pool.Slot(udid: "S1", name: "s1", template: "T1", owner: "agent", acquired: Date()),
+        Pool.Slot(udid: "S2", name: "s2", template: "T1"),
+        Pool.Slot(udid: "S3", name: "s3", template: "T1"),
+        Pool.Slot(udid: "S4", name: "s4", template: "T2"),
+    ]
+    // Owned slots and booted slots are never handed out; ready slots come first.
+    #expect(pool.idleSlot(of: "T1") { $0 != "S2" }?.udid == "S3")
+    #expect(pool.idleSlot(of: "T1") { _ in true }?.udid == "S2")
+    pool.slots[2].ready = true
+    #expect(pool.idleSlot(of: "T1") { _ in true }?.udid == "S3")
+    #expect(pool.idleSlot(of: "T1") { _ in false } == nil)
+    // A slot whose template is gone stays listed, so it can be released (and deleted).
+    pool.prune(existing: ["T2", "S1", "S2", "S4"])
+    #expect(pool.templates.map(\.udid) == ["T2"])
+    #expect(pool.slots.map(\.udid) == ["S1", "S2", "S4"])
+}
+
+@Test func storeRoundTripsAndSavesOnFailure() throws {
+    try withDirectory { dir in
+        let store = PoolStore(directory: dir.appendingPathComponent("state"))
+        try store.update { $0.templates.append(template("T1")) }
+        struct Boom: Error {}
+        #expect(throws: Boom.self) {
+            try store.update { pool in
+                pool.slots.append(Pool.Slot(udid: "S1", name: "s1", template: "T1"))
+                throw Boom()
+            }
+        }
+        let pool = try store.update { $0 }
+        #expect(pool.templates == [template("T1")])
+        #expect(pool.slots.map(\.udid) == ["S1"])
+        let text = try String(contentsOf: store.file, encoding: .utf8)
+        #expect(text.contains("\"created\" : \"1970-01-01T00:00:00Z\""))
+    }
+}
+
+@Test func hostMemoryIsAPercentage() {
+    #expect((0...100).contains(HostMemory.availablePercent()))
+}
+
+@Test func poolToolsTakeNoDeviceExceptRelease() throws {
+    func schema(_ name: String) -> [String: Value]? {
+        ToolSpec.all.first { $0.tool.name == name }?.tool.inputSchema.objectValue
+    }
+    let acquire = try #require(schema("acquire"))
+    #expect(acquire["properties"]?.objectValue?["device"] == nil)
+    #expect(acquire["required"] == ["model", "runtime", "owner"])
+    #expect(schema("pool")?["required"] == [])
+    #expect(schema("release")?["required"] == ["device", "lease"])
+    #expect(schema("erase")?["properties"]?.objectValue?["lease"] != nil)
+    #expect(schema("tap")?["properties"]?.objectValue?["lease"] == nil)
+    let dispatcher = Dispatcher(xcode: Xcode(developerDir: "/fake", executable: "/usr/bin/false"))
+    #expect(dispatcher.call("acquire", ["model": "iPhone 18 Pro", "runtime": "x"]).isError == true)
+    #expect(dispatcher.call("acquire", ["device": "x", "model": "a", "runtime": "b", "owner": "c"]).isError == true)
+}

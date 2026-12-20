@@ -1,0 +1,11 @@
+{
+  "devices": {
+    "com.apple.CoreSimulator.SimRuntime.iOS-27-2": [
+      {"name":"Twin","udid":"AA000000-0000-0000-0000-000000000001","state":"Booted","isAvailable":true,"dataPath":"/ignored"},
+      {"name":"Unique","udid":"BB000000-0000-0000-0000-000000000002","state":"Shutdown","isAvailable":true}
+    ],
+    "com.apple.CoreSimulator.SimRuntime.iOS-26-0": [
+      {"name":"Twin","udid":"CC000000-0000-0000-0000-000000000003","state":"Shutdown","isAvailable":false}
+    ]
+  }
+}

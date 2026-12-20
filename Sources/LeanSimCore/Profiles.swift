@@ -1,0 +1,311 @@
+import Foundation
+
+public enum Tier: String, Codable, Sendable { case safe, aggressive }
+
+public struct Profile: Decodable, Sendable {
+    public struct Tiers: Decodable, Sendable {
+        public let safe, aggressive: [String]
+    }
+
+    public struct Category: Codable, Sendable {
+        public let description: String
+        public let labels: [String]
+    }
+
+    public struct Preference: Decodable, Sendable {
+        let domain, key: String
+        let arguments: [String]
+
+        enum Keys: CodingKey { case domain, key, type, value }
+
+        public init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: Keys.self)
+            domain = try c.decode(String.self, forKey: .domain)
+            key = try c.decode(String.self, forKey: .key)
+            switch try c.decode(String.self, forKey: .type) {
+            case "bool": arguments = ["-bool", try c.decode(Bool.self, forKey: .value) ? "YES" : "NO"]
+            case "int": arguments = ["-int", String(try c.decode(Int.self, forKey: .value))]
+            case "string": arguments = ["-string", try c.decode(String.self, forKey: .value)]
+            case "array": arguments = ["-array"] + (try c.decode([String].self, forKey: .value))
+            default: throw LeanSimError.invalid("Unsupported defaults type for \(domain).\(key).")
+            }
+        }
+    }
+
+    public let runtime: String
+    public let tiers: Tiers
+    public let categories: [String: Category]
+    public let defaults: [Preference]
+    public let notes: [String: String]
+    /// Jobs launchd loads into user/501 from NanoLaunchDaemons ~15 s after boot. They
+    /// ignore `launchctl disable`, so leansim boots them out after every boot instead.
+    /// Each must also be in a tier, which is what gives it a category.
+    public let lateJobs: [String]
+
+    public init(from decoder: Decoder) throws {
+        enum Keys: CodingKey { case runtime, tiers, categories, defaults, notes, lateJobs }
+        let c = try decoder.container(keyedBy: Keys.self)
+        runtime = try c.decode(String.self, forKey: .runtime)
+        tiers = try c.decode(Tiers.self, forKey: .tiers)
+        defaults = try c.decodeIfPresent([Preference].self, forKey: .defaults) ?? []
+        notes = try c.decodeIfPresent([String: String].self, forKey: .notes) ?? [:]
+        lateJobs = try c.decodeIfPresent([String].self, forKey: .lateJobs) ?? []
+        try Self.validate(tiers.safe + tiers.aggressive)
+        let tiered = Set(tiers.safe + tiers.aggressive)
+        if let stray = lateJobs.first(where: { !tiered.contains($0) }) {
+            throw LeanSimError.invalid("Late job \(stray) is in no tier.")
+        }
+        if let groups = try c.decodeIfPresent([String: Category].self, forKey: .categories) {
+            var remaining = Set(tiers.safe + tiers.aggressive)
+            for (name, category) in groups {
+                for label in category.labels where remaining.remove(label) == nil {
+                    throw LeanSimError.invalid("Duplicate or unknown label in category \(name): \(label)")
+                }
+            }
+            guard remaining.isEmpty else {
+                throw LeanSimError.invalid("Missing categories for: \(remaining.sorted().joined(separator: ", "))")
+            }
+            categories = groups
+        } else {
+            categories = [:]
+        }
+    }
+
+    public init(path: String) throws {
+        self = try JSONDecoder().decode(Profile.self, from: Data(contentsOf: URL(fileURLWithPath: path)))
+    }
+
+    init(runtime: String, candidates: [String]) throws {
+        try Self.validate(candidates)
+        self.runtime = runtime
+        tiers = Tiers(safe: candidates, aggressive: [])
+        categories = [:]
+        defaults = []
+        notes = [:]
+        lateJobs = []
+    }
+
+    static func validate(_ labels: [String]) throws {
+        for label in labels where label.wholeMatch(of: /[A-Za-z0-9._-]+/) == nil {
+            throw LeanSimError.invalid("Invalid launchd label: \(label)")
+        }
+    }
+
+    public func labels(_ tier: Tier) -> [String] {
+        var seen = Set<String>()
+        return (tiers.safe + (tier == .aggressive ? tiers.aggressive : [])).filter { seen.insert($0).inserted }
+    }
+
+    func enabledLabels(_ names: Set<String>) throws -> Set<String> {
+        var labels = Set<String>()
+        for name in names {
+            guard let category = categories[name] else {
+                throw LeanSimError.invalid("Unknown profile category '\(name)'. Available: \(categories.keys.sorted().joined(separator: ", "))")
+            }
+            labels.formUnion(category.labels)
+        }
+        return labels
+    }
+}
+
+public struct ProfileStatus: Codable, Sendable {
+    public let udid: String
+    public let disabled, managed, notFound, enabled: [String]
+
+    public var summary: String {
+        let features = enabled.isEmpty ? "" : " · \(enabled.joined(separator: ", ")) enabled"
+        return """
+        \(disabled.count) disabled\(features)
+        Disabled: \(disabled.joined(separator: ", "))
+        Managed by leansim: \(managed.joined(separator: ", "))
+        Not loaded yet (disabled for when they load): \(notFound.joined(separator: ", "))
+        """
+    }
+}
+
+extension Simulator {
+    func launchctl(_ arguments: [String], timeout: Double = 30) throws -> String {
+        try xcode.simctl(["spawn", udid, "launchctl"] + arguments, timeout: timeout).text
+    }
+
+    func jobs(timeout: Double = 30) throws -> [String: String] {
+        var jobs = [String: String]()
+        for line in try launchctl(["list"], timeout: timeout).split(separator: "\n").dropFirst() {
+            let fields = line.split(whereSeparator: \.isWhitespace)
+            if fields.count == 3 { jobs[String(fields[2])] = String(fields[0]) }
+        }
+        return jobs
+    }
+
+    private func run(_ batch: ServiceBatch) throws {
+        guard !batch.labels.isEmpty else { return }
+        let steps = try batch.steps()
+        let xcode = xcode, udid = udid
+        var failures = ServiceBatch.perform(steps) { action, label in
+            do {
+                _ = try xcode.simctl(["spawn", udid, "launchctl", action, "system/\(label)"], timeout: 60)
+                return 0
+            } catch LeanSimError.command(_, let status, _) {
+                return Int(status)
+            } catch {
+                return -1
+            }
+        }
+        // Booting out a dependency may already have removed another job.
+        if failures.contains(where: { $0.action == "bootout" }) {
+            let loaded = try jobs()
+            failures.removeAll { $0.action == "bootout" && loaded[$0.label] == nil }
+        }
+        if !failures.isEmpty {
+            let details = failures.map { "\($0.action) \($0.label) exited \($0.code)" }
+            throw LeanSimError.invalid("launchctl failed: " + details.joined(separator: ", "))
+        }
+    }
+
+    func writeDefault(_ domain: String, _ key: String, _ arguments: [String]) throws {
+        try xcode.simctl(["spawn", udid, "defaults", "write", domain, key] + arguments)
+    }
+
+    // Store ownership in the simulator so clones inherit it and erasing clears it.
+    private func profileValues(_ key: String) throws -> Set<String> {
+        do {
+            let output = try xcode.simctl(["spawn", udid, "defaults", "read", "org.leansim.profiles", key])
+            return try JSONDecoder().decode(Set<String>.self, from: Data(output.text.utf8))
+        } catch LeanSimError.command(_, _, let stderr) where stderr.contains("not found") || stderr.contains("does not exist") || stderr.contains("Could not find") {
+            return []
+        }
+    }
+
+    private func record(_ key: String, _ values: Set<String>) throws {
+        let json = String(decoding: try JSONEncoder().encode(values.sorted()), as: UTF8.self)
+        try writeDefault("org.leansim.profiles", key, ["-string", json])
+    }
+
+    public func apply(_ profile: Profile, tier: Tier = .safe, enable: [String] = []) throws -> ProfileStatus {
+        let enabled = Set(enable)
+        let exempt = try profile.enabledLabels(enabled)
+        let device = try xcode.listDevices(device: udid)[0]
+        guard device.runtime == profile.runtime else {
+            throw LeanSimError.invalid("Profile for \(profile.runtime) cannot be applied to \(device.runtime).")
+        }
+        guard device.state == "Booted" else { throw LeanSimError.invalid("Boot \(udid) before applying a profile.") }
+        let before = try profileStatus()
+        let disabled = Set(before.disabled)
+        let loaded = try jobs()
+        let labels = profile.labels(tier).filter { !exempt.contains($0) }
+        // A previous apply may have used a more aggressive tier.
+        let restore = before.managed.filter { exempt.contains($0) }
+        // launchctl disable accepts nonexistent names. Only claim currently loaded
+        // services, and never take ownership of another tool's overrides.
+        // Some jobs (the watch companions, bulletindistributord) are loaded only a while
+        // after boot. launchctl disable still holds them when they load, so they are
+        // disabled and owned like the rest, and reported as not loaded yet.
+        let missing = labels.filter { loaded[$0] == nil && !disabled.contains($0) }
+        let newlyDisabled = labels.filter { !disabled.contains($0) }
+        // Keep ownership recoverable even if only part of the batch succeeds.
+        let owned = Set(before.managed).union(newlyDisabled)
+        if !newlyDisabled.isEmpty { try record("owned", owned) }
+        let alreadyDisabled = labels.filter { loaded[$0] != nil && disabled.contains($0) }
+        try run(ServiceBatch(enable: restore, disable: newlyDisabled.filter { loaded[$0] != nil },
+                             bootout: alreadyDisabled, disableOnly: missing))
+        if !restore.isEmpty { try record("owned", owned.subtracting(restore)) }
+        if enabled != Set(before.enabled) { try record("enabled", enabled) }
+        let late = Set(profile.lateJobs.filter { labels.contains($0) })
+        if late != (try profileValues("late")) { try record("late", late) }
+        try bootOutLateJobs(timeout: 0)
+        for pref in profile.defaults { try writeDefault(pref.domain, pref.key, pref.arguments) }
+        let after = try profileStatus()
+        return ProfileStatus(udid: udid, disabled: after.disabled, managed: after.managed,
+                             notFound: missing, enabled: after.enabled)
+    }
+
+    /// Disables the services this device records as leansim's when launchd has none
+    /// of them disabled: a clone, or a device whose overrides CoreSimulator forgot.
+    /// Returns whether it changed anything; the caller reboots so the change takes hold.
+    func restoreLostOverrides() throws -> Bool {
+        let owned = try profileValues("owned")
+        guard !owned.isEmpty else { return false }
+        let disabled = try Self.disabledLabels(launchctl(["print-disabled", "system"]))
+        guard owned.isDisjoint(with: disabled) else { return false }
+        let loaded = try jobs()
+        let labels = owned.sorted()
+        try run(ServiceBatch(disable: labels.filter { loaded[$0] != nil },
+                             disableOnly: labels.filter { loaded[$0] == nil }))
+        return true
+    }
+
+    public func resetProfile() throws -> ProfileStatus {
+        let status = try profileStatus()
+        try run(ServiceBatch(enable: status.managed))
+        try record("owned", [])
+        try record("late", [])
+        if !status.enabled.isEmpty { try record("enabled", []) }
+        return try profileStatus()
+    }
+}
+
+extension Xcode {
+    public func createLeanDevice(name: String, model: String, runtime: String,
+                                 profile: String = "stock", tier: Tier = .safe, enable: [String] = []) throws -> String {
+        let settings = profile == "stock" ? nil : try Profile(path: profile)
+        if !enable.isEmpty {
+            guard let settings else { throw LeanSimError.invalid("Enabling categories requires a profile.") }
+            _ = try settings.enabledLabels(Set(enable))
+        }
+        let id = try create(name: name, model: model, runtime: runtime)
+        guard let settings else { return id }
+        let sim = Simulator(xcode: self, udid: id)
+        do {
+            try sim.boot()
+            let report = try sim.apply(settings, tier: tier, enable: enable)
+            try sim.shutdown()
+            return id
+        } catch {
+            try? sim.shutdown()
+            try sim.delete()
+            throw error
+        }
+    }
+}
+
+extension Simulator {
+    static func disabledLabels(_ listing: String) -> Set<String> {
+        Set(listing.split(separator: "\n").compactMap { line in
+            guard let match = line.firstMatch(of: /^\s*"([^"]+)"\s*=>\s*disabled\s*$/) else { return nil }
+            return String(match.1)
+        })
+    }
+
+    /// Boots out the late jobs this device's profile names, polling until each has loaded
+    /// and gone, or until `timeout`. Returns the ones it booted out.
+    @discardableResult
+    public func bootOutLateJobs(timeout: Double = 60, quiet: Double = 25) throws -> [String] {
+        var pending = try profileValues("late")
+        guard !pending.isEmpty else { return [] }
+        try Profile.validate(Array(pending))
+        var done: [String] = []
+        let start = ProcessInfo.processInfo.systemUptime
+        let deadline = start + timeout
+        while true {
+            for label in pending.sorted() {
+                guard (try? xcode.simctl(["spawn", udid, "launchctl", "print", "user/501/\(label)"], timeout: 15)) != nil
+                else { continue }
+                _ = try? xcode.simctl(["spawn", udid, "launchctl", "bootout", "user/501/\(label)"], timeout: 30)
+                pending.remove(label)
+                done.append(label)
+            }
+            let now = ProcessInfo.processInfo.systemUptime
+            // They come together ~15 s after boot when they come at all; most warm reboots
+            // load none, so stop early rather than spend the whole timeout on every boot.
+            if pending.isEmpty || now >= deadline || (done.isEmpty && now >= start + quiet) { return done }
+            Thread.sleep(forTimeInterval: 2)
+        }
+    }
+
+    public func profileStatus() throws -> ProfileStatus {
+        let disabled = try Self.disabledLabels(launchctl(["print-disabled", "system"]))
+        let owned = try profileValues("owned").intersection(disabled)
+        return try ProfileStatus(udid: udid, disabled: disabled.sorted(), managed: owned.sorted(),
+                                 notFound: [], enabled: profileValues("enabled").sorted())
+    }
+}

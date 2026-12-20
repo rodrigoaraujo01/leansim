@@ -1,0 +1,15 @@
+category	footprint_mb	processes	smoke	detail
+accessibility	1996	63	pass	
+accounts	2524	75	pass	
+files	1826	61	pass	
+health-fitness	1941	62	pass	
+location	1832	60	pass	
+media	1882	61	pass	
+notifications	1910	61	pass	
+other	2947	93	pass	
+sharing	1861	61	pass	
+siri-intents	2440	74	pass	
+storekit	1740	60	pass	
+wallpaper	1637	57	pass	
+watch	1748	61	pass	
+widgets	3978	89	fail	FAIL quiet (10.1s) The device uses 1.47 cores at idle; something is retrying or crash-looping.
