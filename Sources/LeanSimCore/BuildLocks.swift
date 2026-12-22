@@ -22,7 +22,11 @@ final class FileLock: @unchecked Sendable {
     func unlock() {
         guardian.lock()
         defer { guardian.unlock() }
-        if descriptor >= 0 { close(descriptor) }
+        if descriptor >= 0 {
+            // Closing alone is not enough: a process being started right now has a copy until it execs.
+            flock(descriptor, LOCK_UN)
+            close(descriptor)
+        }
         descriptor = -1
     }
 

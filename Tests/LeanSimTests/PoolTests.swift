@@ -166,3 +166,28 @@ private func template(_ udid: String, enable: [String] = []) -> Pool.Template {
     #expect(pool.template(model: template("A").model, runtime: template("A").runtime, enable: [])?.udid == "B")
     #expect(pool.slots.first?.lease == "private")
 }
+
+/// A process started by another thread briefly shares every open descriptor, so closing the
+/// lock's own copy does not release it yet.
+@Test func unlockIsImmediateWhileProcessesStart() throws {
+    try withDirectory { dir in
+        let url = dir.appendingPathComponent("lock")
+        let spawners = DispatchGroup()
+        for _ in 0..<4 {
+            DispatchQueue.global().async(group: spawners) {
+                for _ in 0..<40 {
+                    let process = Process()
+                    process.executableURL = URL(fileURLWithPath: "/usr/bin/true")
+                    try? process.run()
+                    process.waitUntilExit()
+                }
+            }
+        }
+        var late = 0
+        while spawners.wait(timeout: .now()) == .timedOut {
+            guard let lock = try FileLock(trying: url) else { late += 1; continue }
+            lock.unlock()
+        }
+        #expect(late == 0)
+    }
+}
