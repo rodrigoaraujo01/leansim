@@ -74,8 +74,8 @@ def sample(device, model, mode, writer):
         level = pressure()
         # A process can exit between listing and measuring: sample again, a few times.
         for attempt in range(5):
-            report = json.loads(sim("memory", device, "--json"))
             try:
+                report = json.loads(sim("memory", device, "--json"))
                 if len(report["processes"]) != report["processCount"] or report["udid"] != device:
                     raise RuntimeError("Incomplete process tree")
                 rss = rss_bytes(report["processes"])

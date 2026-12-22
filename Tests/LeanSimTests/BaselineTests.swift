@@ -130,6 +130,44 @@ private func withBench(_ body: (Bench) throws -> Void) throws { try withDirector
     }
 }
 
+@Test func resetSlotNeverPointsIntoItsTemplate() throws {
+    try withBench { bench in
+        func path(_ udid: String) -> String { "/Users/x/Library/Developer/CoreSimulator/Devices/\(udid)/data/Library/a.db" }
+        try bench.write(path(templateID), "template/data/var/db/lsd/com.apple.LaunchServices-1-v2.csstore")
+        try bench.write("keep", "template/data/var/db/lsd/other.db")
+        let asset = "private/var/MobileAsset/AssetsV2/persisted/AutoAssetLocker/one.state"
+        try bench.write(path(templateID), "template/data/\(asset)")
+        let inner = try PropertyListSerialization.data(fromPropertyList: ["snapshot": path(templateID)], format: .binary, options: 0)
+        let prefs = try PropertyListSerialization.data(fromPropertyList: ["nested": inner, "two": path(templateID)], format: .binary, options: 0)
+        try prefs.write(to: bench.root.appendingPathComponent("template/data/Library/Preferences/com.apple.springboard.plist"))
+        for (name, target) in [("active", path(templateID)), ("outside", "/usr/lib"), ("relative", "a.db")] {
+            try FileManager.default.createSymbolicLink(atPath: bench.root.appendingPathComponent("template/data/Library/\(name)").path,
+                                                       withDestinationPath: target)
+        }
+        _ = try bench.session()
+
+        for data in ["slot/data", "state/baselines/\(slotID)/current/data"] {
+            #expect(!bench.exists("\(data)/var/db/lsd/com.apple.LaunchServices-1-v2.csstore"))
+            #expect(try bench.read("\(data)/var/db/lsd/other.db") == "keep")
+            #expect(try bench.read("\(data)/\(asset)") == path(slotID))
+            func link(_ name: String) throws -> String {
+                try FileManager.default.destinationOfSymbolicLink(atPath: bench.root.appendingPathComponent("\(data)/Library/\(name)").path)
+            }
+            #expect(try link("active") == path(slotID))
+            #expect(try link("outside") == "/usr/lib")
+            #expect(try link("relative") == "a.db")
+            let bytes = try Data(contentsOf: bench.root.appendingPathComponent("\(data)/Library/Preferences/com.apple.springboard.plist"))
+            let plist = try #require(try PropertyListSerialization.propertyList(from: bytes, format: nil) as? [String: Any])
+            #expect(plist["two"] as? String == path(slotID))
+            let nested = try PropertyListSerialization.propertyList(from: try #require(plist["nested"] as? Data), format: nil) as? [String: String]
+            #expect(nested == ["snapshot": path(slotID)])
+        }
+        // The template itself is only read.
+        #expect(bench.exists("template/data/var/db/lsd/com.apple.LaunchServices-1-v2.csstore"))
+        #expect(try Data(contentsOf: bench.root.appendingPathComponent("template/data/Library/Preferences/com.apple.springboard.plist")) == prefs)
+    }
+}
+
 @Test func anyIdentityDriftInvalidatesTheBaseline() throws {
     try withBench { bench in
         #expect(try bench.session())
@@ -180,7 +218,7 @@ private func withBench(_ body: (Bench) throws -> Void) throws { try withDirector
     #expect(!changed.matches(required: required, clean: clean))
     #expect(changed.repairs(required: required, clean: clean) == [
         .init(action: "disable", target: "system/a"), .init(action: "disable", target: "system/stock"),
-        .init(action: "enable", target: "user/501/x"),
+        .init(action: "enable", target: "user/\(getuid())/x"),
     ])
     #expect(ServiceOverrides.parse("disabled services = {\n\t\"a\" => disabled\n\t\"b\" => enabled\n}\n") == ["a": true, "b": false])
 }

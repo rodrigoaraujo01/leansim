@@ -71,7 +71,16 @@ public struct Simulator: Sendable {
     let xcode: Xcode
     public let udid: String
 
-    public func clone(name: String) throws -> String { try xcode.newDevice(["clone", udid, name]) }
+    public func clone(name: String) throws -> String {
+        let id = try xcode.newDevice(["clone", udid, name])
+        let copy = Simulator(xcode: xcode, udid: id)
+        do { try detachCopiedData(copy.dataDirectory, from: udid, to: id) }
+        catch {
+            try? copy.delete()
+            throw error
+        }
+        return id
+    }
     public func boot() throws { try boot(minimum: 0) }
 
     func boot(minimum: Int) throws {

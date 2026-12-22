@@ -42,7 +42,7 @@ public struct ServiceOverrides: Codable, Sendable, Equatable {
     func repairs(required: Set<String>, clean: ServiceOverrides?) -> [Repair] {
         var result = required.filter { system[$0] != true }.sorted().map { Repair(action: "disable", target: "system/\($0)") }
         guard let clean else { return result }
-        for (domain, current, wanted) in [("system", system, clean.system), ("user/501", user, clean.user)] {
+        for (domain, current, wanted) in [("system", system, clean.system), (Simulator.userDomain, user, clean.user)] {
             for label in Set(current.keys).union(wanted.keys).sorted() where !required.contains(label) {
                 let disabled = wanted[label] ?? false
                 guard (current[label] ?? false) != disabled else { continue }
@@ -56,13 +56,14 @@ public struct ServiceOverrides: Codable, Sendable, Equatable {
 extension Simulator {
     func serviceOverrides() throws -> ServiceOverrides {
         ServiceOverrides(system: ServiceOverrides.parse(try launchctl(["print-disabled", "system"], timeout: 10)),
-                         user: ServiceOverrides.parse(try launchctl(["print-disabled", "user/501"], timeout: 10)))
+                         user: ServiceOverrides.parse(try launchctl(["print-disabled", Self.userDomain], timeout: 10)))
     }
 }
 
 /// Everything a baseline depends on. Any difference invalidates it.
 struct BaselineIdentity: Codable, Equatable {
-    var version = 1
+    /// 2: baselines from version 1 can hold paths into the template's files.
+    var version = 2
     var udid, template: String
     /// Whole seconds, which is what the registry keeps.
     var templateCreated: Int
@@ -239,6 +240,7 @@ struct SlotReset {
         try? baselines.delete(sim.udid)
         let context = context()
         try replaceData(from: templateData)
+        try detachCopiedData(data, from: template.udid, to: sim.udid)
         do {
             try boot(sim)
             let overrides = try context.flatMap { try reconcile($0.required, clean: clean) }

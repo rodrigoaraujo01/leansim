@@ -37,7 +37,7 @@ public struct Profile: Decodable, Sendable {
     public let categories: [String: Category]
     public let defaults: [Preference]
     public let notes: [String: String]
-    /// Jobs launchd loads into user/501 from NanoLaunchDaemons ~15 s after boot. They
+    /// Jobs launchd loads into the user domain from NanoLaunchDaemons ~15 s after boot. They
     /// ignore `launchctl disable`, so leansim boots them out after every boot instead.
     /// Each must also be in a tier, which is what gives it a category.
     public let lateJobs: [String]
@@ -280,6 +280,10 @@ extension Simulator {
         })
     }
 
+    /// A simulator runs as the Mac user who booted it, so its launchd user domain has that uid.
+    /// 501 is only the first account on a Mac, and any other domain is refused.
+    static var userDomain: String { "user/\(getuid())" }
+
     /// Only the services section describes loaded labels. Disabled overrides
     /// and Mach endpoints elsewhere in the domain are not loaded services.
     static func userServices(_ listing: String) throws -> Set<String> {
@@ -291,7 +295,7 @@ extension Simulator {
             if text == "}" { return labels }
             if let label = text.split(whereSeparator: \.isWhitespace).last { labels.insert(String(label)) }
         }
-        throw LeanSimError.invalid("Cannot read launchctl user/501 services.")
+        throw LeanSimError.invalid("Cannot read launchctl \(userDomain) services.")
     }
 
     /// One domain query per poll, with a second query to verify removals.
@@ -319,14 +323,14 @@ extension Simulator {
             return try launchctl(args, timeout: min(15, remaining))
         }
         func loaded() throws -> Set<String> {
-            try Self.userServices(run(["print", "user/501"]))
+            try Self.userServices(run(["print", Self.userDomain]))
         }
         repeat {
             let targets = try pending.intersection(loaded())
             if !targets.isEmpty {
                 for label in targets.sorted() {
                     // A related service can disappear during bootout. Verify the end state.
-                    _ = try? run(["bootout", "user/501/\(label)"])
+                    _ = try? run(["bootout", "\(Self.userDomain)/\(label)"])
                 }
                 let remaining = try targets.intersection(loaded())
                 guard remaining.isEmpty else {
