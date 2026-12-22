@@ -21,7 +21,7 @@ This README reports what we measured, how we measured it, what didn't work and w
 | iPhone SE (3rd generation) | 8,341 MiB | 194 | 1,375 MiB | 54 | 16.5% |
 | iPhone Air | 8,411 MiB | 196 | 1,380 MiB | 54 | 16.4% |
 
-Source: [`measurements/models-ios-27.3.tsv`](measurements/models-ios-27.3.tsv), produced by [`scripts/model-study.py`](scripts/model-study.py). Each row is **one** device and **one** sample (n = 1), taken 120 s after a warm boot. The 90 s samples are in the same file. Each device was measured stock first, then lean. The lean measurement combines two changes: the profile's services switched off and the Home Screen widgets removed. To reproduce: `swift build` (the script uses the debug build), then `python3 scripts/model-study.py > my-run.tsv`.
+Source: [`measurements/models-ios-27.3.tsv`](measurements/models-ios-27.3.tsv), produced by [`scripts/model-study.py`](scripts/model-study.py). Each row is **one** device and **one** sample (n = 1), taken 120 s after a warm boot. The 90 s samples are in the same file. The profile switched off 109 services at the time. It now switches off 127. Each device was measured stock first, then lean. The lean measurement combines two changes: the profile's services switched off and the Home Screen widgets removed. To reproduce: `swift build` (the script uses the debug build), then `python3 scripts/model-study.py > my-run.tsv`.
 
 On iOS 27.2 (iPhone 18 Pro), three warm stock boots measured 9,160, 8,984 and 8,828 MiB with 202–213 processes. The final lean profile measured 1,328 MiB and 50 processes, or 15% of the 9.0 GB mean. See [`docs/baseline.md`](docs/baseline.md).
 
@@ -51,7 +51,7 @@ Not measured: the same three-device test with stock devices, comparisons against
 
 ### Limitations
 
-- **One machine:** a 16 GB Apple silicon Mac mini (Mac18,5) running macOS 27.2.1 and Xcode 27.2. It was already 3–7.5 GB into swap, and another simulator was booted during some runs. The `host_pressure` column of the model study records the pressure level at each sample.
+- **One machine:** a 16 GB Apple silicon Mac mini (Mac18,5) running macOS 27.2.1, with Xcode 27.2 for the tables above and Xcode 27.3 for the pool and app studies. It was already 3–7.5 GB into swap, and another simulator was booted during some runs. The `host_pressure` column of the model study records the pressure level at each sample.
 - **Small samples.** Most rows are a single run. There are no confidence intervals.
 - **Idle only.** Memory with an app running is higher. Example: ~2.2 GB and 77 processes per lean device with one app running.
 - **Lean devices are missing features.** Anything in a stripped category may not work until it's re-enabled. The smoke test covers the Home Screen, SpringBoard stability, a widget, Settings, keyboard input, Safari and idle CPU. It doesn't cover everything an app might use.
@@ -105,6 +105,7 @@ leansim runs Apple's developer tools with your user's permissions, and its MCP s
 
 - **The MCP server only acts on simulators leansim created:** devices made through `create_lean_device`, `clone` or the CLI, and pool templates and slots. Your own simulators can't be erased, deleted or changed by an agent. To let it use one, run `leansim adopt <device>`. To lift the limit entirely, start the server with `leansim mcp --allow-any-device`.
 - **Pool devices are leased.** `acquire` returns a lease. Releasing the device, or running a destructive tool on it (erase, delete, restore, profile, checkpoint, uninstall, reset_app), requires that lease, so one agent can't discard another's device.
+- **Each slot has its own data.** Slots are copies of a template, and leansim corrects the paths inside a copy before it boots, so sessions don't share app data through the template.
 - **App data stays in the app's container.** File paths, SQL queries (read-only SELECTs through the SQLite library, no ATTACH and no file functions) and resets are checked to stay inside the selected simulator.
 - **Screenshots are saved only as `.png`** and never overwrite a file that isn't already a PNG.
 
@@ -130,7 +131,7 @@ Open problems, roughly in order of usefulness:
 
 ## Quick start
 
-You need macOS 14 or later, Swift 6, Xcode with an iOS Simulator runtime (tested with Xcode 27.2 and iOS 27.2 and 27.3), and Homebrew.
+You need macOS 14 or later, Swift 6, Xcode with an iOS Simulator runtime (tested with Xcode 27.2 and 27.3, and iOS 27.2 and 27.3), and Homebrew.
 
 ```sh
 brew tap cameroncooke/axe && brew install axe
@@ -153,7 +154,7 @@ claude mcp add leansim -- "$PWD/.build/release/leansim" mcp
 | `measurements/` | Raw measurement data (TSV, JSON) |
 | `scripts/` | The scripts that produced it |
 | `research/` | Launchd job inventories and trim candidates |
-| `docs/` | [Usage](docs/usage.md), [baseline](docs/baseline.md), [per-process memory](docs/per-process-memory.md), [MCP design](docs/mcp-surface.md) |
+| `docs/` | [Usage](docs/usage.md), [baseline](docs/baseline.md), [per-process memory](docs/per-process-memory.md), [pool study](docs/pool-investigation.md), [app study](docs/app-benchmark.md), [performance review](docs/performance-review.md), [MCP design](docs/mcp-surface.md) |
 
 ## License
 

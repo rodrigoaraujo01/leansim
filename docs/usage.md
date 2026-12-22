@@ -1,9 +1,10 @@
 # Using leansim
 
 The full reference for the CLI, profiles, the pool, checkpoints and the MCP server. For what leansim is and why it exists, start with the [README](../README.md).
+
 ## Build
 
-Use macOS 14 or later, Swift 6, a full Xcode with an installed iOS Simulator runtime, and Homebrew. Tested with Xcode 27.2, iOS 27.2 and 27.3, and AXe 2.3.0.
+Use macOS 14 or later, Swift 6, a full Xcode with an installed iOS Simulator runtime, and Homebrew. Tested with Xcode 27.2 and 27.3, iOS 27.2 and 27.3, and AXe 2.3.0.
 
 ```sh
 brew tap cameroncooke/axe
@@ -82,6 +83,8 @@ sim=.build/release/leansim
 
 Use a disposable simulator. Smoke boots it if necessary, sets English (US) and reboots if the locale changed. It checks the Home Screen, SpringBoard PID stability, a widget, Settings, keyboard input and Safari. The keyboard check creates a uniquely named text replacement in Settings, searches for `keyboard`, verifies the matching row and removes it. A failed check may leave the shortcut named in its diagnostic. On iOS 27.2 and 27.3, Safari opens via its start-page URL before navigating to `about:blank`. Set `LEANSIM_SMOKE_APP` to a simulator .app path to add an install, launch and 10-second liveness check. Failures return a nonzero exit status.
 
+On a device in another language with `chronod` running (`--enable widgets`, or the service alone), the switch to English makes `chronod` open dozens of stock widget extensions. The idle check can fail while they start, and they hold several GB until the next reboot. Run smoke again, or reboot the device before you measure memory.
+
 ## Trim search
 
 Prime a fresh base by booting it, waiting about 120 seconds for first-run work to settle and shutting it down. Keep it shut down during the search. Supply distinct launchd labels, one per line or in a JSON string array.
@@ -112,6 +115,10 @@ id=$("$sim" pool acquire --model "iPhone 18 Pro" --runtime $R --owner me --json 
 If an older template has a persistently elevated footprint, repeat its creation command with `--refresh`. A replacement becomes active only after priming. The previous template and slots remain on disk and keep their leases. See the [pool study](pool-investigation.md). Update all clients together before using new registry features.
 
 A ready slot boots without copying data. A new slot first boots stock, restores its service overrides, then reboots. The pool checks host capacity before provisioning and again at boot. Its default minimum available memory is 20% for reuse and 50% for new slots. Normal boots require normal memory pressure and 2 GiB of disk headroom. Each user has one boot permit across CLI and MCP processes, with a 120 s queue timeout. Shutdown and status can proceed during another slot's boot. Status never prunes the registry. A temporarily missing device appears as `Missing`.
+
+A slot's data starts as a copy of its template's, which contains absolute paths into the template. Before the first boot, leansim points the app registry, links and system records at the slot, so stock apps such as Safari don't share the template's files. `leansim clone` does the same.
+
+Versions before 22 December 2026 didn't do this. Stock apps in every slot read and wrote the template's data, so refresh templates made with them (`--refresh`) and release their slots once.
 
 Release discards the session's app data, settings, named checkpoints, screen refs and captured launch logs. On the first full reset, leansim clones the shut-down template onto the slot, boots once to migrate, shuts down and saves a private baseline under `baselines/<UDID>`. Later releases can restore that baseline without booting. The fast path requires unchanged overrides at release and a matching profile, template, runtime build and toolchain. A slot released while already shut down takes the template path. Saving a baseline requires 10 GiB free. Space use grows as the APFS clones diverge.
 

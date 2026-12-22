@@ -18,6 +18,8 @@ I ran the original release executable from before these changes. I created a fre
 
 The older template's slot had processes including healthappd, knowledgeconstructiond, merchantd, nebulad and imageplaygroundd. Those names were absent in both fresh 120-second samples. The older slot was quiet and reported all 109 managed overrides. This suggests checking which additional services are triggered by the saved state before disabling more services. The experiment cannot separate elapsed time, first-boot conditions, toolchain history or other template-specific state. The same Xcode and pool code produced the lean result with a fresh template.
 
+**Later finding, 22 December 2026.** Copied data kept absolute paths into the template, so stock apps and some system services in every slot wrote to the template's files. A template therefore changed with use, although it was never booted. The December 16 template had files modified by slots on December 21. This is a likely contributor to its larger footprint, but I didn't rerun the comparison to confirm it. leansim now corrects the paths before a slot's first boot.
+
 ## How to use this result
 
 Check a ready, idle slot with `leansim memory <UDID>` at return and 120 seconds later. Compare devices with the same categories and runtime. If the older pool is consistently heavier, use `template create --refresh` with the same model, runtime, profile, tier and enabled categories. It primes another device, then switches future acquisitions to it. The old devices still occupy disk and appear in `template list` as retired. Active leases remain valid. Use the old template's explicit UDID for any later manual deletion. Keep all clients on the same leansim version so that they understand the new registry fields.
