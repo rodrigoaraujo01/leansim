@@ -99,7 +99,7 @@ Run the same command to resume. The JSON checkpoint includes `search.accepted`, 
 
 ## Templates and the pool
 
-A template is a lean device, primed once and kept shut down. Pool slots are made from it and lent to agents. A slot keeps its UDID for life because launchd_sim stores its overrides by UDID, outside the device's files, so a slot is stripped once and stays lean.
+A template is a lean device, primed once and kept shut down. Pool slots are made from it and lent to agents. A slot keeps its UDID for life because launchd_sim stores its overrides by UDID, outside the device's files, so a slot gets them once and stays lean.
 
 ```sh
 R=com.apple.CoreSimulator.SimRuntime.iOS-27-3
@@ -114,19 +114,19 @@ id=$("$sim" pool acquire --model "iPhone 18 Pro" --runtime $R --owner me --json 
 
 If an older template has a persistently elevated footprint, repeat its creation command with `--refresh`. A replacement becomes active only after priming. The previous template and slots remain on disk and keep their leases. See the [pool study](pool-investigation.md). Update all clients together before using new registry features.
 
-A ready slot boots without copying data. A new slot first boots stock, restores its service overrides, then reboots. The pool checks host capacity before provisioning and again at boot. Its default minimum available memory is 20% for reuse and 50% for new slots. Normal boots require normal memory pressure and 2 GiB of disk headroom. Each user has one boot permit across CLI and MCP processes, with a 120 s queue timeout. Shutdown and status can proceed during another slot's boot. Status never prunes the registry. A temporarily missing device appears as `Missing`.
+A ready slot boots without copying data. A new slot is reset like a used one before you get it: leansim writes its service overrides where launchd reads them (`/private/var/tmp/com.apple.CoreSimulator.SimDevice.<UDID>/disabled.plist`), boots it once to migrate the copied data, saves its baseline, then boots it for you. The pool checks host capacity before provisioning and again at boot. Its default minimum available memory is 20%. It is 50% for a new slot if the template's own file is missing or incomplete, because the first boot could then be stock (about 9 GB). Normal boots require normal memory pressure and 2 GiB of disk headroom. Each user has one boot permit across CLI and MCP processes, with a 120 s queue timeout. Shutdown and status can proceed during another slot's boot. Status never prunes the registry. A temporarily missing device appears as `Missing`.
 
 A slot's data starts as a copy of its template's, which contains absolute paths into the template. Before the first boot, leansim points the app registry, links and system records at the slot, so stock apps such as Safari don't share the template's files. `leansim clone` does the same.
 
 Versions before 22 December 2026 didn't do this. Stock apps in every slot read and wrote the template's data, so refresh templates made with them (`--refresh`) and release their slots once.
 
-Release discards the session's app data, settings, named checkpoints, screen refs and captured launch logs. On the first full reset, leansim clones the shut-down template onto the slot, boots once to migrate, shuts down and saves a private baseline under `baselines/<UDID>`. Later releases can restore that baseline without booting. The fast path requires unchanged overrides at release and a matching profile, template, runtime build and toolchain. A slot released while already shut down takes the template path. Saving a baseline requires 10 GiB free. Space use grows as the APFS clones diverge.
+Release discards the session's app data, settings, named checkpoints, screen refs and captured launch logs. For a full reset, which a new slot gets when it is made, leansim clones the shut-down template onto the slot, boots once to migrate, shuts down and saves a private baseline under `baselines/<UDID>`. Later releases can restore that baseline without booting. The fast path requires unchanged overrides at release and a matching profile, template, runtime build and toolchain. A slot released while already shut down takes the template path. Saving a baseline requires 10 GiB free. Space use grows as the APFS clones diverge.
 
 With `--background` (the MCP default), release returns after shutdown and launches `pool settle`. Its log is `settle.log` beside the registry. If a matching slot is resetting and no other idle slot is available, retry after the reset. Run `pool settle` to recover an interrupted boot or reset. A live worker holds an exclusive per-slot lock. `--delete` removes a released slot. `template delete` removes the template and its idle slots. Keep the registry (default `~/Library/Application Support/leansim`, override `LEANSIM_STATE_DIR`) on the simulator's APFS volume.
 
 MCP `acquire` accepts optional `early_access: true`. The call waits for a readable Home Screen after override repair. It returns `cleanup: pending` while the MCP process finishes checking late jobs and retains the boot permit. Keep the server alive. Inspect `pool` for `verified` or `degraded`. A server exit can interrupt cleanup. For a degraded slot, release and reacquire normally. Use default strict acquisition for memory measurements.
 
-Any `leansim boot` restores lost overrides the same way. That covers a plain `simctl clone` of a lean device and a device whose overrides CoreSimulator forgot.
+Any `leansim boot` restores lost overrides before booting. That covers a plain `simctl clone` of a lean device and a device whose overrides CoreSimulator forgot. If launchd ignores the file, leansim disables the services after booting and reboots once. A clone boots lean the first time, but the processes that migrate its data stay resident (about 1.7 GB in total), so reboot it once before measuring memory. Booting a new clone with `simctl` or Simulator.app instead gives a stock device.
 
 ## Checkpoints
 

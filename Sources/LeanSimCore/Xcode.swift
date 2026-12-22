@@ -88,6 +88,10 @@ struct Command: Sendable {
 public struct Xcode: Sendable {
     public let developerDir: String
     let runner: Command
+    /// Where CoreSimulator keeps the devices, and each device's `OverridesFile`.
+    var devicesRoot = FileManager.default.homeDirectoryForCurrentUser
+        .appendingPathComponent("Library/Developer/CoreSimulator/Devices")
+    var overridesRoot = OverridesFile.defaultRoot
 
     public init() throws {
         let environment = ProcessInfo.processInfo.environment

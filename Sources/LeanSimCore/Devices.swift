@@ -92,10 +92,12 @@ public struct Simulator: Sendable {
     }
 
     func bootAndRepair() throws {
+        // launchd_sim's overrides live outside the device's files, keyed by UDID: a clone lacks
+        // them while carrying the record of what leansim disabled. Put them back before booting.
+        _ = try? writeLostOverrides()
         try xcode.simctl(["bootstatus", udid, "-b"], timeout: 300)
-        // launchd_sim's overrides live outside the device's files, keyed by UDID: a clone
-        // boots stock while carrying the record of what leansim disabled. Disable those
-        // again and reboot once, so nothing a stock boot started stays resident.
+        // If launchd did not take them, the device booted stock: disable them through launchctl
+        // and reboot once, so nothing a stock boot started stays resident.
         if try restoreLostOverrides() {
             try shutdown()
             try xcode.simctl(["bootstatus", udid, "-b"], timeout: 300)

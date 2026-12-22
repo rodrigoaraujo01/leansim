@@ -138,7 +138,7 @@ iPhone 18 Pro, iOS 27.2, aggressive tier, no categories enabled, with one simula
   format string, but no such file exists under the device, `~/Library` or the host's launchd database.
   The labels appear only in leansim's own record and in logs. They survive a reboot of the same UDID
   and a swap of its whole data directory, so CoreSimulator holds them by UDID. A clone gets a new UDID
-  and boots stock (227 processes, 9.7 GB).
+  and boots stock (227 processes, 9.7 GB). *Found later: [new slots without a stock boot](#new-slots-without-a-stock-boot-2026-12-22).*
 - **Stripping after a stock boot is not enough.** Disabling and booting out the 109 labels on the
   booted clone left 85 processes and 2.7 GB. On-demand daemons that the stock boot had started
   (healthappd, MobileCal, nanotimekitcompaniond…) stayed resident. One reboot gave 49 processes and 1,300 MB.
@@ -209,3 +209,32 @@ deletes the device. One study device ran at a time, beside one unrelated stock i
   Footprint is the number to compare.
 - The first 17e run aborted when a process exited between listing and measuring. The script now
   samples again (up to five tries). The 17e row comes from the complete rerun.
+
+## New slots without a stock boot (2026-12-22)
+
+iPhone 18 Pro, iOS 27.3, Xcode 27.3, aggressive tier, on the same 16 GB Mac.
+
+- **Where the overrides live.** `/private/var/tmp/com.apple.CoreSimulator.SimDevice.<UDID>/disabled.plist`,
+  a dictionary of label → true (disabled) or false. launchd_sim reads it at every boot, whoever boots the
+  device. [attrapp](https://github.com/everlof/attrapp) by David Everlöf writes this file, and reading its
+  source is how we found the location. The earlier search missed it by looking only under the device,
+  `~/Library` and the host's launchd database.
+- **Writing it before a copy's first boot makes that boot lean**, with all 127 services off.
+- **One lean boot is not enough.** The copied data still migrates about 15–20 s after its first boot, and
+  fitcored, activitysharingd, intelligenceplatformd and six others stay resident: 1,706 MiB and 61 processes.
+  After a reboot the same slot measured 1,352 MiB and 52. A new slot therefore gets the same reset as a used
+  one, which boots it long enough to migrate and saves its baseline, and is then booted for its owner.
+
+| New slot | Seconds to acquire | Highest footprint seen | Footprint after 25 s | Processes |
+|---|---:|---:|---:|---:|
+| No services enabled | 62 | 1.8 GiB | 1,414 MiB | 53 |
+| Six services enabled | 63 | 2.8 GiB | 1,915 MiB | 62 |
+
+One run each, while two other simulators were in use. The highest footprint comes from samples a few seconds
+apart, so a short peak could be missed. Both slots passed every smoke check. For the first one, releasing
+took 6 s and acquiring it again 27 s.
+
+**It saves memory, not time.** The stock first boot took about 9 GB for a moment and needed 50% of the Mac's
+memory to be available. New slots now need 20%, like used ones. Acquiring one used to take 46–52 s. It takes
+longer now because the reset includes the 25 s check for late jobs, but the first release no longer needs a
+full reset.

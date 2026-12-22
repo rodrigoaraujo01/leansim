@@ -5,9 +5,9 @@ import Foundation
 ///
 /// A **template** is a lean device primed once and kept shut down. A **slot** is a
 /// device made from it that keeps its UDID for life: launchd_sim's overrides are
-/// keyed by UDID outside the device's files, so a slot is stripped once (its first
-/// boot is stock; `boot()` restores the overrides and reboots) and stays lean.
-/// Acquiring a ready slot boots it without copying its data.
+/// keyed by UDID outside the device's files, so a slot gets them once (`boot()` writes
+/// them before its first boot) and stays lean. A new slot is reset like a used one before
+/// it is handed out. Acquiring a ready slot boots it without copying its data.
 /// Releasing shuts it down and swaps in the slot's own clean baseline (see `SlotReset`).
 /// Without a valid one it resets the data from the template and boots it once, so the data's
 /// first-boot migration is out of the way before the next acquire, and saves the baseline.
@@ -123,7 +123,7 @@ public struct Session: Codable, Sendable {
     public let state: String
     /// Seconds the acquire took; nil when listing.
     public var seconds: Double?
-    /// True when the slot was created by this acquire (its first boot is stock, then a reboot).
+    /// True when the slot was created by this acquire (its first boot migrates the data, then it reboots).
     public var created: Bool?
     public var cleanup: String?
     public var footprintBytes: UInt64?
@@ -235,8 +235,9 @@ public struct PoolOptions: Sendable {
     public var minFreePercent = 20
     /// For a long-lived MCP host only. Keep strict completion for CLI and research.
     public var earlyAccess = false
-    /// A new slot's first boot is stock (~9.7 GB footprint, briefly): ask for more room.
-    public var minFreePercentNewSlot = 50
+    /// For a new slot whose first boot may be stock (~9.7 GB footprint, briefly): when the
+    /// template's overrides are not in the file launchd reads (see `OverridesFile`).
+    public var minFreePercentStockBoot = 50
     public init() {}
 }
 
@@ -298,7 +299,7 @@ extension Xcode {
                         reuseIdle: Bool = true) throws -> Session {
         let start = ProcessInfo.processInfo.systemUptime
         let generation = UUID().uuidString
-        let (slot, template, created, lock) = try store.update { pool -> (Pool.Slot, Pool.Template, Bool, FileLock) in
+        let (slot, template, created, minimum, lock) = try store.update { pool -> (Pool.Slot, Pool.Template, Bool, Int, FileLock) in
             let devices = try listDevices()
             pool.prune(existing: Set(devices.map(\.udid)))
             guard let template = pool.template(model: model, runtime: runtime, enable: enable) else {
@@ -311,6 +312,7 @@ extension Xcode {
             let free = HostMemory.availablePercent()
             var slot: Pool.Slot
             let created: Bool
+            var minimum = options.minFreePercent
             if reuseIdle, let idle = pool.idleSlot(of: template.udid, isShutdown: { states[$0] == "Shutdown" }) {
                 guard free >= options.minFreePercent else {
                     throw LeanSimError.invalid("Only \(free)% of memory is free (need \(options.minFreePercent)%). Release a device first.")
@@ -318,16 +320,19 @@ extension Xcode {
                 slot = idle
                 created = false
             } else {
-                guard free >= options.minFreePercentNewSlot else {
-                    throw LeanSimError.invalid("Only \(free)% of memory is free; a new slot's first (stock) boot needs "
-                        + "\(options.minFreePercentNewSlot)%. Release a device, or run leansim pool prewarm when the Mac is idle.")
+                let source = Simulator(xcode: self, udid: template.udid)
+                let stock = !source.keepsOverridesInFile()
+                if stock { minimum = max(minimum, options.minFreePercentStockBoot) }
+                guard free >= minimum else {
+                    throw LeanSimError.invalid("Only \(free)% of memory is free; a new slot\(stock ? "'s first (stock) boot" : "") needs "
+                        + "\(minimum)%. Release a device, or run leansim pool prewarm when the Mac is idle.")
                 }
                 if reuseIdle && pool.slots.contains(where: { $0.template == template.udid && $0.transition == "Resetting" }) {
                     throw LeanSimError.invalid("A matching slot is being reset. Retry shortly.")
                 }
                 let number = (pool.slots.filter { $0.template == template.udid }.count) + 1
                 let name = "leansim-slot \(template.model) \(Pool.runtimeSuffix(runtime)) #\(number)-\(UUID().uuidString.prefix(4))"
-                let id = try Simulator(xcode: self, udid: template.udid).clone(name: name)
+                let id = try source.clone(name: name)
                 slot = Pool.Slot(udid: id, name: name, template: template.udid)
                 pool.slots.append(slot)
                 created = true
@@ -339,24 +344,25 @@ extension Xcode {
             pool.slots[i].transition = "Booting"
             pool.slots[i].lease = generation
             pool.slots[i].ready = false
-            return (slot, template, created, lock)
+            return (slot, template, created, minimum, lock)
         }
         defer { lock.unlock() }
         let sim = Simulator(xcode: self, udid: slot.udid)
         do {
-            if !created && slot.ready != true {
-                try SlotReset(xcode: self, udid: slot.udid, template: template, store: store)
-                    .run(verified: slot.overridesVerified, clean: slot.cleanOverrides)
+            if slot.ready != true {
+                var reset = SlotReset(xcode: self, udid: slot.udid, template: template, store: store)
+                reset.boot = { try $0.boot(minimum: minimum) }
+                try reset.run(verified: slot.overridesVerified, clean: slot.cleanOverrides)
             }
             let permit: FileLock?
             if options.earlyAccess {
                 permit = try BootAdmission.permit()
-                try BootAdmission.current().check(minimum: created ? options.minFreePercentNewSlot : options.minFreePercent)
+                try BootAdmission.current().check(minimum: minimum)
                 try sim.bootAndRepair()
                 try AXe(simulator: sim).waitFor(id: "Home screen icons", timeout: 30)
             } else {
                 permit = nil
-                try sim.boot(minimum: created ? options.minFreePercentNewSlot : options.minFreePercent)
+                try sim.boot(minimum: minimum)
             }
             let clean = created ? try sim.serviceOverrides() : slot.cleanOverrides
             let acquired = Date()
@@ -408,7 +414,7 @@ extension Xcode {
         }
     }
 
-    /// Creates idle slots ahead of time, one at a time, so acquires skip the stock first boot.
+    /// Creates idle slots ahead of time, one at a time, so acquires skip cloning and the extra first boot.
     public func prewarm(model: String, runtime: String, enable: [String] = [], count: Int,
                         options: PoolOptions = PoolOptions(), store: PoolStore = PoolStore(),
                         progress: (String) -> Void = { _ in }) throws -> [Session] {
@@ -420,7 +426,7 @@ extension Xcode {
             let matching = pool.slots.filter { $0.template == active?.udid && $0.owner == nil }
             let idle = matching.filter { $0.ready == true && shutDown.contains($0.udid) }.count
             if idle >= count { return made }
-            // Prefer finishing a pending reset over paying for a new stock boot.
+            // Prefer finishing a pending reset over making a new slot.
             if let dirty = matching.first(where: { $0.ready != true && shutDown.contains($0.udid) }) {
                 if try settleOne(dirty.udid, store: store) { continue }
                 throw LeanSimError.invalid("A matching slot is busy. Retry prewarm shortly.")

@@ -35,7 +35,7 @@ A [controlled pool comparison](docs/pool-investigation.md) on Xcode 27.3 measure
 |---|---|---|---|
 | Idle CPU, lean | 0.01 cores | iOS 27.2, CPU time of the device's processes over 10 s | [baseline](docs/baseline.md#round-three-finished-2026-12-16) |
 | Three lean devices + Xcode + a build | Memory pressure level 1 (normal) in all 97 samples taken 2 s apart, free memory ≥ 53%, swap 3.20 → 3.06 GB | iOS 27.2, one app built and launched on all three | [baseline](docs/baseline.md#templates-and-the-pool-2026-12-16) |
-| Getting a lean device from the pool | 15–34 s (idle slot), 39 s (new slot) | Few runs, one machine | [baseline](docs/baseline.md#templates-and-the-pool-2026-12-16) |
+| Getting a lean device from the pool | 15–34 s (idle slot), 62–63 s (new slot) | Few runs, one machine. Idle on iOS 27.2, new on iOS 27.3 | [idle](docs/baseline.md#templates-and-the-pool-2026-12-16), [new](docs/baseline.md#new-slots-without-a-stock-boot-2026-12-22) |
 | Checkpoint restore | 17.6–20.4 s booted, 1.27 s shut down | iOS 27.2, 3 booted restores | [baseline](docs/baseline.md#checkpoints-2026-12-16) |
 | Size of one screen as text | `screen`: 0.6–2 KB; raw AXe tree: 240–310 KB | Size in bytes, not tokens. A handful of Settings and app screens. | [MCP design](docs/mcp-surface.md) |
 
@@ -80,7 +80,7 @@ In chronological order, on iOS 27.2 and an iPhone 18 Pro.
 
 Dead ends:
 
-- **Cloning a lean device.** `simctl clone` produces a stock device (227 processes, 9.7 GB). CoreSimulator keeps disabled services by UDID, outside the device's files, and we couldn't find where. Workaround: pool slots keep their UDID, and only their data directory is reset (an APFS `clonefile`).
+- **Cloning a lean device.** `simctl clone` produces a stock device (227 processes, 9.7 GB). CoreSimulator keeps disabled services by UDID, outside the device's files, and we couldn't find where, so pool slots keep their UDID and only their data directory is reset (an APFS `clonefile`). **Solved on 22 December 2026, thanks to [attrapp](https://github.com/everlof/attrapp):** launchd reads them at every boot from `/private/var/tmp/com.apple.CoreSimulator.SimDevice.<UDID>/disabled.plist`. leansim now writes that file before a copy's first boot. See [the measurements](docs/baseline.md#new-slots-without-a-stock-boot-2026-12-22).
 - **Sharing memory between processes.** About 65% of a lean device's footprint (851 of 1,315 MiB) is dirty `__DATA_CONST`. Simulator dyld maps its shared cache privately in each process. No supported setting changed this. See [the study](docs/per-process-memory.md).
 - **Re-enabling the `widgets` category alone.** It failed the idle check (ScreenTimeAgent retried `com.apple.dmd` ~3,400 times a second). Moving `dmd` into the category fixed it: 2,190 MiB at 0.00 cores.
 - **Settings search.** It launches ~40 App Intents extensions (~2 GB) that stay resident.
@@ -120,7 +120,6 @@ Open problems, roughly in order of usefulness:
 - [ ] **Measurements from other Macs.** Different RAM, chips, macOS and Xcode versions. See [CONTRIBUTING.md](CONTRIBUTING.md) for what to run and what to include.
 - [ ] **More runs per configuration** so the results have variance and confidence intervals.
 - [ ] **Profiles for other runtimes** (older iOS, iPadOS, newer releases), made with the trim search.
-- [ ] **Where CoreSimulator stores per-UDID launchd overrides.** If clones could carry them, the pool would be much simpler.
 - [ ] **Sharing dirty `__DATA_CONST` across simulator processes**, which is the largest remaining cost.
 - [ ] **Apps that break on a lean device.** Report which category they needed.
 - [ ] A `services` tool to re-enable a category on a running device.
@@ -162,4 +161,4 @@ claude mcp add leansim -- "$PWD/.build/release/leansim" mcp
 
 ## Acknowledgements
 
-David Smith, for the idea and for describing it in public. Cameron Cooke, for [AXe](https://github.com/cameroncooke/AXe).
+David Smith, for the idea and for describing it in public. Cameron Cooke, for [AXe](https://github.com/cameroncooke/AXe). David Everlöf, for [attrapp](https://github.com/everlof/attrapp), whose published source showed where launchd keeps a simulator's disabled services. leansim contains none of its code.

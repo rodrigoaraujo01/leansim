@@ -85,14 +85,9 @@ struct BaselineContext {
         let profile = try JSONDecoder().decode(Profile.self, from: json)
         let required = Set(profile.labels(template.tier)).subtracting(try profile.enabledLabels(Set(template.enable)))
 
-        let recordURL = templateData.appendingPathComponent("Library/Preferences/org.leansim.profiles.plist")
-        let record = try PropertyListSerialization.propertyList(from: Data(contentsOf: recordURL), format: nil) as? [String: Any]
-        func values(_ key: String) throws -> Set<String> {
-            guard let text = record?[key] as? String else { return [] }
-            return try JSONDecoder().decode(Set<String>.self, from: Data(text.utf8))
-        }
-        guard profile.runtime == template.runtime, try values("owned") == required,
-              try values("late") == required.intersection(profile.lateJobs), try values("enabled") == Set(template.enable) else {
+        let record = try ProfileRecord(data: templateData)
+        guard profile.runtime == template.runtime, record.owned == required,
+              record.late == required.intersection(profile.lateJobs), record.enabled == Set(template.enable) else {
             throw LeanSimError.invalid("\(template.profile) has changed since \(template.name) was created. Rebuild the template.")
         }
 

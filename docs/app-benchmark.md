@@ -28,7 +28,7 @@ Footprint in MiB, with process counts in brackets. Both start without the stock 
 
 The five-category column is one device. The other is a directly profiled device and two runs of one pool slot, reset between them ([samples](../measurements/app-services-ios-27.3.tsv)). Idle CPU was about 0.01 cores in both. The wide range after installing is News widgets and Fitness helpers that `chronod` woke in one run out of two. A reboot clears them.
 
-**A brand-new slot can start larger.** On its first use, `chronod` may have about 20 stock widget extensions open. Three new slots measured 1,803, 3,362 and 3,738 MiB. A fourth, made after leansim began correcting copied paths ([usage](usage.md#templates-and-the-pool)), measured 1,942 MiB. After one release and reacquire, or one reboot, slots measured 1,792–1,932 MiB. `pool prewarm` includes that reset, so use it before you budget memory.
+**A brand-new slot can start larger.** On its first use, `chronod` may have about 20 stock widget extensions open. Three new slots measured 1,803, 3,362 and 3,738 MiB. A fourth, made after leansim began correcting copied paths ([usage](usage.md#templates-and-the-pool)), measured 1,942 MiB. After one release and reacquire, or one reboot, slots measured 1,792–1,932 MiB. Later the same day, leansim began resetting new slots before handing them out. One made that way measured 1,915 MiB.
 
 | Check | Five categories | Six services |
 |---|:---:|:---:|

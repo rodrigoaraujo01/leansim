@@ -320,8 +320,7 @@ extension Simulator {
 
 extension Simulator {
     public var dataDirectory: URL {
-        FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Developer/CoreSimulator/Devices/\(udid)/data")
+        xcode.devicesRoot.appendingPathComponent("\(udid)/data")
     }
 
     var iconStateURL: URL { dataDirectory.appendingPathComponent("Library/SpringBoard/IconState.plist") }
