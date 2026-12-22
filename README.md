@@ -88,7 +88,7 @@ Dead ends:
 ## What's built
 
 - **Lean profiles** for iOS 27.2 and 27.3, plus a smoke test that includes the idle-CPU check.
-- **Service categories:** `widgets`, `notifications`, `location`, `storekit`, `sharing`, `accounts`, `files`, `wallpaper`, `siri-intents`, `watch`, `media`, `accessibility`, `health-fitness` and `other`. All are stripped by default and can be re-enabled per device with `--enable`, which also takes a single service such as `com.apple.healthd`.
+- **Service categories:** `widgets`, `notifications`, `location`, `storekit`, `sharing`, `accounts`, `files`, `wallpaper`, `siri-intents`, `watch`, `media`, `accessibility`, `health-fitness` and `other`. All are stripped by default and can be re-enabled per device with `--enable`, which also takes a single service such as `com.apple.healthd`. A whole category can cost gigabytes that one app doesn't need: see [the app study](docs/app-benchmark.md).
 - **A trim search harness.** It clones, strips, reboots, smoke-tests, and bisects on failure, so profiles for new runtimes can be generated.
 - **Templates, a pool and checkpoints.** Boot admission checks memory pressure and disk headroom, and pool admission also checks available memory.
 - **`run-app` and `capture`.** Build once, install on several devices, and take screenshots across locales, appearances and text sizes.

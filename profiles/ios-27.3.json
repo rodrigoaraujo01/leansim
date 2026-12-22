@@ -1,6 +1,6 @@
 {
  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-3",
- "status": "2026-12-16: carried over unchanged from profiles/ios-27.2.json; every disabled label is present in the iOS 27.3 (24C64) runtime. Measured on 27.3 on five models the same day (docs/baseline.md, measurements/models-ios-27.3.tsv): 1,375–1,441 MiB, 54 processes. No trim search has been run on 27.3. 2026-12-21: 18 more services added to aggressive.",
+ "status": "2026-12-16: carried over unchanged from profiles/ios-27.2.json; every disabled label is present in the iOS 27.3 (24C64) runtime. Measured on 27.3 on five models the same day (docs/baseline.md, measurements/models-ios-27.3.tsv): 1,375–1,441 MiB, 54 processes. No trim search has been run on 27.3. 2026-12-21: 18 more services added to aggressive (docs/app-benchmark.md).",
  "tiers": {
   "safe": [
    "com.apple.FamilyControlsAgent",
