@@ -9,7 +9,7 @@ private func progress(_ message: String) {
 struct DeviceKind: ParsableArguments {
     @Option(help: "Device type name, e.g. \"iPhone 18 Pro\".") var model: String
     @Option(help: "Runtime identifier, e.g. com.apple.CoreSimulator.SimRuntime.iOS-27-2.") var runtime: String
-    @Option(help: "A profile category kept enabled. Repeat for each.") var enable: [String] = []
+    @Option(help: "A profile category or single service kept enabled. Repeat for each.") var enable: [String] = []
 }
 
 struct TemplateCommand: ParsableCommand {
@@ -23,12 +23,13 @@ struct TemplateCommand: ParsableCommand {
         @OptionGroup var kind: DeviceKind
         @Option(help: "Path to profile JSON.") var profile: String
         @Option(help: "safe or aggressive (includes safe).") var tier = "aggressive"
+        @Flag(help: "Prime a replacement and retire the current template without deleting its devices.") var refresh = false
         @Option(help: "Seconds to let first-run work settle.") var prime = 300.0
         @OptionGroup var output: OutputOptions
         func run() throws {
             guard let tier = Tier(rawValue: tier) else { throw ValidationError("Expected safe or aggressive.") }
             let template = try Xcode().createTemplate(model: kind.model, runtime: kind.runtime, profile: profile,
-                                                      tier: tier, enable: kind.enable, prime: prime, progress: progress)
+                                                      tier: tier, enable: kind.enable, prime: prime, refresh: refresh, progress: progress)
             try output.printResult(template, human: "\(template.name)  \(template.udid)")
         }
     }
@@ -38,7 +39,7 @@ struct TemplateCommand: ParsableCommand {
         func run() throws {
             let templates = try Xcode().poolStatus().templates
             try output.printResult(templates, human: templates.isEmpty ? "No templates." : templates.map {
-                "\($0.name)  \($0.udid)  \($0.tier.rawValue)  \($0.profile)"
+                "\($0.name)  \($0.udid)  \($0.tier.rawValue)  \($0.profile)" + ($0.retired == true ? "  retired" : "")
             }.joined(separator: "\n"))
         }
     }
@@ -88,7 +89,7 @@ struct PoolCommand: ParsableCommand {
         @OptionGroup var output: OutputOptions
         func run() throws {
             let sessions = try Xcode().poolStatus(measure: memory).sessions
-            let free = "\(HostMemory.availablePercent())% of memory free"
+            let free = HostMemory.level.map { "\($0)% of memory available" } ?? "Memory availability unknown"
             try output.printResult(sessions, human: (sessions.map(\.summary) + [free]).joined(separator: "\n"))
         }
     }

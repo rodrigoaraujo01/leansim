@@ -40,6 +40,8 @@ public struct Screen: Codable, Sendable, Equatable {
     /// System and app alerts on screen, outermost first.
     public let alerts: [Alert]
     public let keyboard: Bool
+    /// Why this may not be the final screen (still changing, or not the one expected); nil when it settled.
+    public internal(set) var warning: String?
 
     static let actionable: Set<String> = [
         "Button", "RadioButton", "TextField", "SecureTextField", "SearchField", "TextArea", "Switch",
@@ -51,8 +53,13 @@ public struct Screen: Codable, Sendable, Equatable {
 
     /// Parses `axe describe-ui` output.
     public init(axe data: Data) throws {
+        try self.init(tree: JSONSerialization.jsonObject(with: data))
+    }
+
+    /// Reads an already parsed `axe describe-ui` tree.
+    init(tree: Any) throws {
         typealias Node = [String: Any]
-        guard let roots = try JSONSerialization.jsonObject(with: data) as? [Node] else {
+        guard let roots = tree as? [Node] else {
             throw LeanSimError.malformed(tool: "axe describe-ui", reason: "Expected an array", stderr: "")
         }
         func frame(_ node: Node) -> Frame? {
@@ -225,6 +232,7 @@ public struct Screen: Codable, Sendable, Equatable {
     /// One line per element, e.g. `e3 button "General" id=com.apple.settings.general`.
     public var compact: String {
         var lines = ["\(app ?? "Unknown app") · \(Int(width))×\(Int(height))\(keyboard ? " · keyboard up" : "")"]
+        if let warning { lines.append("warning: \(warning)") }
         lines += alerts.map { alert in
             "alert: " + [alert.title, alert.message].compactMap { $0.map { "\"\(Self.clip($0))\"" } }.joined(separator: " — ")
                 + (alert.buttons.isEmpty ? "" : " · answer with alert")

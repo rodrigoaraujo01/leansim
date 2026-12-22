@@ -41,3 +41,11 @@ import Testing
     #expect(Simulator.seconds("1:00:00.00") == 3600)
     #expect(Simulator.seconds("1-00:00:01.00") == 86401)
 }
+
+@Test func incompleteSnapshotsCannotLookCheap() {
+    let sample = FootprintMeter.Sample(name: "app", footprint: 123, resident: nil)
+    #expect(!FootprintMeter.complete([1, 2], sizes: [1: sample]))
+    #expect(!FootprintMeter.complete([1], sizes: [2: sample]))
+    #expect(FootprintMeter.complete([1], sizes: [1: sample]))
+    #expect(Simulator.cpuDelta(["gone": 120, "busy": 1], ["busy": 9, "new": 1]) == 9)
+}

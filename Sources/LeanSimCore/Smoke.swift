@@ -123,6 +123,8 @@ extension Simulator {
             guard cores < 0.5 else {
                 throw LeanSimError.invalid(String(format: "The device uses %.2f cores at idle; something is retrying or crash-looping.", cores))
             }
+            return String(format: "%.2f cores at idle.", cores)
+        }
         check("widget") {
             // A lean Home Screen has no widgets on purpose (they restart forever
             // without the services they need), so there is nothing to look for.
@@ -189,8 +191,6 @@ extension Simulator {
                 guard try jobs().values.contains(String(pid)) else { throw LeanSimError.invalid("\(bundle) exited.") }
                 return "\(bundle) PID \(pid) alive after 10s."
             }
-        }
-            return String(format: "%.2f cores at idle.", cores)
         }
         return report()
     }
@@ -275,19 +275,38 @@ extension Simulator {
 }
 
 extension Simulator {
-    /// Average CPU cores used by this device's processes over `seconds`, from the
-    /// change in their accumulated CPU time (exact, unlike ps's decaying %CPU).
+    /// Sample surviving process identities separately. Exiting processes must
+    /// never subtract their lifetime CPU from the work of surviving processes.
+    static func cpuDelta(_ before: [String: Double], _ after: [String: Double]) -> Double {
+        after.reduce(0) { sum, item in sum + max(0, item.value - (before[item.key] ?? 0)) }
+    }
+
     public func cpuCores(over seconds: Double) throws -> Double {
-        func total() throws -> Double {
-            let ps = Command(executable: "/bin/ps", environment: [:])
+        guard seconds.isFinite, seconds > 0 else { throw LeanSimError.invalid("Invalid CPU interval.") }
+        func snapshot() throws -> [String: Double] {
+            let ps = Command(executable: "/bin/ps", environment: ["LC_ALL": "C"])
             let table = try ps.run(["-axo", "pid=,ppid=,command="]).text
             let (pids, _) = try FootprintMeter.tree(of: udid, psOutput: table)
-            let times = try ps.run(["-o", "time=", "-p", pids.map(String.init).joined(separator: ",")]).text
-            return times.split(separator: "\n").reduce(0) { $0 + Self.seconds(String($1)) }
+            let times = try ps.run(["-o", "pid=,lstart=,time=", "-p", pids.map(String.init).joined(separator: ",")]).text
+            var result = [String: Double]()
+            for line in times.split(separator: "\n") {
+                let fields = line.split(whereSeparator: \.isWhitespace)
+                guard let time = fields.last, fields.count >= 3 else { continue }
+                result[fields.dropLast().joined(separator: " ")] = Self.seconds(String(time))
+            }
+            guard !result.isEmpty else { throw LeanSimError.invalid("Missing CPU samples.") }
+            return result
         }
-        let before = try total()
-        Thread.sleep(forTimeInterval: seconds)
-        return max(0, try total() - before) / seconds
+        var last = try snapshot()
+        let start = uptime()
+        var total = 0.0
+        repeat {
+            Thread.sleep(forTimeInterval: max(0, min(1, start + seconds - uptime())))
+            let next = try snapshot()
+            total += Self.cpuDelta(last, next)
+            last = next
+        } while uptime() < start + seconds
+        return total / (uptime() - start)
     }
 
     /// ps TIME: [[dd-]hh:]mm:ss.ss

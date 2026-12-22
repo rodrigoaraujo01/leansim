@@ -326,7 +326,17 @@ struct WaitFor: DeviceCommand {
     }
 }
 
+struct ExpectedScreen: ParsableArguments {
+    @Option(help: "Wait for visible text after input.") var expectText: String?
+    @Option(help: "Wait for this accessibility ID after input.") var expectId: String?
+    func value() throws -> ScreenExpectation? {
+        guard expectText != nil || expectId != nil else { return nil }
+        return try ScreenExpectation(text: expectText, id: expectId)
+    }
+}
+
 struct Tap: ParsableCommand {
+    @OptionGroup var expected: ExpectedScreen
     static let configuration = CommandConfiguration(
         abstract: "Tap a ref from leansim screen, or by x/y in points, accessibility id or label. Prints the settled screen.")
     @OptionGroup var target: Target
@@ -341,11 +351,11 @@ struct Tap: ParsableCommand {
         let screen: Screen
         if let ref {
             guard x == nil, y == nil, id == nil, label == nil else { throw ValidationError("Use --ref alone.") }
-            screen = try loop.tap(ref: ref)
+            screen = try loop.tap(ref: ref, expecting: expected.value())
         } else if let label, x == nil, y == nil, id == nil {
-            screen = try loop.tap(label: label)
+            screen = try loop.tap(label: label, expecting: expected.value())
         } else {
-            screen = try loop.perform(.tap(TapTarget(x: x, y: y, id: id, label: label)))
+            screen = try loop.perform(.tap(TapTarget(x: x, y: y, id: id, label: label)), expecting: expected.value())
         }
         try target.output.printResult(screen, human: screen.compact)
     }
@@ -365,6 +375,7 @@ struct Swipe: DeviceCommand {
 }
 
 struct TypeText: ParsableCommand {
+    @OptionGroup var expected: ExpectedScreen
     static let configuration = CommandConfiguration(
         commandName: "type", abstract: "Type in the focused field, or tap --ref first. Prints the settled screen.")
     @OptionGroup var target: Target
@@ -372,7 +383,7 @@ struct TypeText: ParsableCommand {
     @Argument var text: String
     func run() throws {
         let sim = try Xcode().simulator(target.device)
-        let screen = try AgentLoop(udid: sim.udid, driver: AXe(simulator: sim)).type(text, ref: ref)
+        let screen = try AgentLoop(udid: sim.udid, driver: AXe(simulator: sim)).type(text, ref: ref, expecting: expected.value())
         try target.output.printResult(screen, human: screen.compact)
     }
 }
@@ -432,16 +443,18 @@ struct RunApp: ParsableCommand {
     @Option(help: "A .xcodeproj or .xcworkspace.") var project: String
     @Option var scheme: String
     @Option var configuration = "Debug"
+    @Option(help: "Maximum concurrent Xcode build jobs.") var jobs: Int?
+    @Flag(help: "Stop after installing, for a following capture.") var noLaunch = false
     @Option(name: .customLong("device"), help: "Repeat for several devices.") var devices: [String]
     @Option(name: .customLong("arg"), parsing: .unconditionalSingleValue, help: "A launch argument; repeat.") var args: [String] = []
     @OptionGroup var output: OutputOptions
     func run() throws {
-        let request = BuildRequest(path: project, scheme: scheme, configuration: configuration)
-        let (app, launches) = try Xcode().runApp(request, devices: devices, args: args)
+        let request = BuildRequest(path: project, scheme: scheme, configuration: configuration, jobs: jobs)
+        let (app, launches) = try Xcode().runApp(request, devices: devices, args: args, launch: !noLaunch)
         struct Reply: Encodable { let app: BuiltApp; let launches: [LaunchResult] }
         try output.printResult(Reply(app: app, launches: launches), human: (
             ["Built \(app.bundleID) in \(String(format: "%.0f", app.seconds)) s: \(app.appPath)"] +
-            launches.map { "  \($0.device): " + ($0.error.map { "failed: \($0)" } ?? "pid \($0.pid.map(String.init) ?? "?")") }
+            launches.map { "  \($0.device): " + ($0.error.map { "failed: \($0)" } ?? (noLaunch ? "installed" : "pid \($0.pid.map(String.init) ?? "?")")) }
         ).joined(separator: "\n"))
     }
 }
@@ -454,7 +467,7 @@ struct Capture: ParsableCommand {
     @Option(name: .customLong("variant"), help: "Repeat for each cell.") var variants: [String]
     @Option(name: .customLong("arg"), parsing: .unconditionalSingleValue, help: "A launch argument; repeat.") var args: [String] = []
     @Option(name: .customLong("wait-for")) var waitFor: String?
-    @Option var settle: Double = 2
+    @Option var settle: Double?
     @Flag(name: .customLong("clean-status-bar")) var cleanStatusBar = false
     @Option(name: .customLong("out")) var outDir: String
     @OptionGroup var output: OutputOptions

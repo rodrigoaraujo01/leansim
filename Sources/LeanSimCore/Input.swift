@@ -27,9 +27,53 @@ public enum Input: Sendable {
     case button(HardwareButton)
 }
 
+/// How far an action got when it failed, so an agent does not repeat a purchase or a submission.
+public enum InputError: Error, CustomStringConvertible, LocalizedError {
+    /// Nothing reached the device: safe to retry.
+    case notSent(String)
+    /// The sender timed out or failed partway: the device may have received the input.
+    case uncertain(String)
+    /// The action went through, but the screen after it could not be read.
+    case sent(String)
+
+    public var errorDescription: String? { description }
+    public var description: String {
+        switch self {
+        case .notSent(let detail):
+            "Input not sent; it is safe to retry. \(detail)"
+        case .uncertain(let detail):
+            "Input result uncertain: it may have reached the device. Check with screen before repeating it. \(detail)"
+        case .sent(let detail):
+            "Input sent, but the screen after it could not be read. Do not repeat it; call screen. \(detail)"
+        }
+    }
+}
+
 public protocol InputDriver: Sendable {
     func send(_ input: Input) throws
     func uiTree(timeout: Double) throws -> Data
+    /// The same tree, already parsed.
+    func uiTreeObject(timeout: Double) throws -> Any
+}
+
+extension InputDriver {
+    public func uiTreeObject(timeout: Double) throws -> Any {
+        try JSONSerialization.jsonObject(with: uiTree(timeout: timeout))
+    }
+
+    /// Sends an input, reporting a failure as not sent or uncertain. Errors the driver
+    /// raises before running anything (`LeanSimError.invalid`) pass through.
+    func deliver(_ input: Input) throws {
+        do { try send(input) }
+        catch let error as InputError { throw error }
+        catch LeanSimError.invalid(let message) { throw LeanSimError.invalid(message) }
+        catch let error as LeanSimError {
+            // Status -1: the tool could not be started.
+            if case .command(_, -1, _) = error { throw InputError.notSent(error.description) }
+            throw InputError.uncertain(error.description)
+        }
+        catch { throw InputError.uncertain(error.localizedDescription) }
+    }
 }
 
 public struct AXe: InputDriver {

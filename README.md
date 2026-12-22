@@ -25,6 +25,10 @@ Source: [`measurements/models-ios-27.3.tsv`](measurements/models-ios-27.3.tsv), 
 
 On iOS 27.2 (iPhone 18 Pro), three warm stock boots measured 9,160, 8,984 and 8,828 MiB with 202–213 processes. The final lean profile measured 1,328 MiB and 50 processes, or 15% of the 9.0 GB mean. See [`docs/baseline.md`](docs/baseline.md).
 
+### Pool follow-up
+
+A [controlled pool comparison](docs/pool-investigation.md) on Xcode 27.3 measured 1,382 MiB for a fresh direct device, 1,386 MiB for a slot from that device and 2,637 MiB for a slot from an older template. All used the same model and profile. Check your own template before budgeting for concurrent agents. The current pool supports non-destructive template refresh, same-device APFS baselines and optional early MCP access. See [pool usage](docs/usage.md).
+
 ### Other measurements
 
 | What | Result | Conditions | Source |
@@ -58,7 +62,7 @@ Not measured: the same three-device test with stock devices, comparisons against
 leansim **is not a simulator.** CoreSimulator does all the emulation. leansim:
 
 1. never opens Simulator.app, and drives devices through `simctl` and [AXe](https://github.com/cameroncooke/AXe);
-2. disables a set of launchd services on each device (109 on iOS 27.3's aggressive tier), grouped into categories that can be re-enabled per device;
+2. disables a set of launchd services on each device (127 on iOS 27.3's aggressive tier), grouped into categories that can be re-enabled per device, whole or one service at a time;
 3. exposes devices to agents over a CLI and an MCP server.
 
 ## What we tried
@@ -84,9 +88,9 @@ Dead ends:
 ## What's built
 
 - **Lean profiles** for iOS 27.2 and 27.3, plus a smoke test that includes the idle-CPU check.
-- **Service categories:** `widgets`, `notifications`, `location`, `storekit`, `sharing`, `accounts`, `files`, `wallpaper`, `siri-intents`, `watch`, `media`, `accessibility`, `health-fitness` and `other`. All are stripped by default and can be re-enabled per device with `--enable`.
+- **Service categories:** `widgets`, `notifications`, `location`, `storekit`, `sharing`, `accounts`, `files`, `wallpaper`, `siri-intents`, `watch`, `media`, `accessibility`, `health-fitness` and `other`. All are stripped by default and can be re-enabled per device with `--enable`, which also takes a single service such as `com.apple.healthd`.
 - **A trim search harness.** It clones, strips, reboots, smoke-tests, and bisects on failure, so profiles for new runtimes can be generated.
-- **Templates, a pool and checkpoints.** Admission to the pool is gated on free host memory.
+- **Templates, a pool and checkpoints.** Boot admission checks memory pressure and disk headroom, and pool admission also checks available memory.
 - **`run-app` and `capture`.** Build once, install on several devices, and take screenshots across locales, appearances and text sizes.
 - **An MCP server (36 tools).**
   - Reads: a compact `screen` with element refs, alerts, logs (including the app's stdout and stderr) and crash reports.

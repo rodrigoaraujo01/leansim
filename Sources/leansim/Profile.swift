@@ -10,7 +10,7 @@ struct ProfileCommand: ParsableCommand {
         @OptionGroup var target: Target
         @Option(help: "Path to profile JSON.") var profile: String
         @Option(help: "safe or aggressive (includes safe).") var tier = "safe"
-        @Option(help: "Keep a category enabled. Repeat for each category. Reboot to reload previously removed jobs.")
+        @Option(help: "Keep a category or a single service (com.apple.healthd) enabled. Repeat for each. Reboot to reload previously removed jobs.")
         var enable: [String] = []
 
         func run() throws {

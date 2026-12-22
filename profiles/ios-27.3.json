@@ -1,6 +1,6 @@
 {
  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-3",
- "status": "2026-12-16: carried over unchanged from profiles/ios-27.2.json; every disabled label is present in the iOS 27.3 (24C64) runtime. Measured on 27.3 on five models the same day (docs/baseline.md, measurements/models-ios-27.3.tsv): 1,375–1,441 MiB, 54 processes. No trim search has been run on 27.3.",
+ "status": "2026-12-16: carried over unchanged from profiles/ios-27.2.json; every disabled label is present in the iOS 27.3 (24C64) runtime. Measured on 27.3 on five models the same day (docs/baseline.md, measurements/models-ios-27.3.tsv): 1,375–1,441 MiB, 54 processes. No trim search has been run on 27.3. 2026-12-21: 18 more services added to aggressive.",
  "tiers": {
   "safe": [
    "com.apple.FamilyControlsAgent",
@@ -113,7 +113,25 @@
    "com.apple.brook.brookcompaniond",
    "com.apple.eventkitsyncd",
    "com.apple.appconduitd",
-   "com.apple.bulletindistributord"
+   "com.apple.bulletindistributord",
+   "com.apple.nanotimekitcompaniond",
+   "com.apple.coreidvd",
+   "com.apple.videosubscriptionsd",
+   "com.apple.tvremoted",
+   "com.apple.assetsd.nebulad",
+   "com.apple.Maps.mapssyncd",
+   "com.apple.AppSSODaemon",
+   "com.apple.ClipServices.clipserviced",
+   "com.apple.deviceconfigurationd",
+   "com.apple.merchantd",
+   "com.apple.Safari.passwordbreachd",
+   "com.apple.healthappd",
+   "com.apple.healthcontentd",
+   "com.apple.amsondevicestoraged",
+   "com.apple.backgroundassets.user",
+   "com.apple.knowledgeconstructiond",
+   "com.apple.imageplaygroundd",
+   "com.apple.parsec-fbf"
   ]
  },
  "categories": {
@@ -146,14 +164,17 @@
    "labels": [
     "com.apple.findmy.findmylocated",
     "com.apple.navd",
-    "com.apple.routined"
+    "com.apple.routined",
+    "com.apple.Maps.mapssyncd"
    ]
   },
   "storekit": {
    "description": "App Store engagement and cloud library services.",
    "labels": [
     "com.apple.amsengagementd",
-    "com.apple.itunescloudd"
+    "com.apple.itunescloudd",
+    "com.apple.amsondevicestoraged",
+    "com.apple.backgroundassets.user"
    ]
   },
   "sharing": {
@@ -181,7 +202,8 @@
     "com.apple.identityservicesd",
     "com.apple.syncdefaultsd",
     "com.apple.AuthenticationServicesCore.AuthenticationServicesAgent",
-    "com.apple.contactsd"
+    "com.apple.contactsd",
+    "com.apple.AppSSODaemon"
    ]
   },
   "files": {
@@ -216,7 +238,10 @@
     "com.apple.sirittsd",
     "com.apple.spotlightknowledged.updater",
     "com.apple.suggestd",
-    "com.apple.textunderstandingd"
+    "com.apple.textunderstandingd",
+    "com.apple.knowledgeconstructiond",
+    "com.apple.imageplaygroundd",
+    "com.apple.parsec-fbf"
    ]
   },
   "watch": {
@@ -229,7 +254,8 @@
     "com.apple.addressbooksyncd",
     "com.apple.brook.brookcompaniond",
     "com.apple.eventkitsyncd",
-    "com.apple.appconduitd"
+    "com.apple.appconduitd",
+    "com.apple.nanotimekitcompaniond"
    ]
   },
   "media": {
@@ -239,7 +265,10 @@
     "com.apple.mediaanalysisd",
     "com.apple.medialibraryd",
     "com.apple.mediaremoted",
-    "com.apple.photoanalysisd"
+    "com.apple.photoanalysisd",
+    "com.apple.videosubscriptionsd",
+    "com.apple.tvremoted",
+    "com.apple.assetsd.nebulad"
    ]
   },
   "accessibility": {
@@ -257,7 +286,9 @@
    "labels": [
     "com.apple.fitnesscoachingd",
     "com.apple.fitnessintelligenced",
-    "com.apple.healthd"
+    "com.apple.healthd",
+    "com.apple.healthappd",
+    "com.apple.healthcontentd"
    ]
   },
   "other": {
@@ -293,7 +324,12 @@
     "com.apple.telephonyutilities.callservicesd",
     "com.apple.triald",
     "com.apple.mobileassetd",
-    "com.apple.managedconfiguration.profiled"
+    "com.apple.managedconfiguration.profiled",
+    "com.apple.coreidvd",
+    "com.apple.ClipServices.clipserviced",
+    "com.apple.deviceconfigurationd",
+    "com.apple.merchantd",
+    "com.apple.Safari.passwordbreachd"
    ]
   }
  },
@@ -405,7 +441,7 @@
   "com.apple.telephonyutilities.callservicesd": "phone calls (CallKit apps need it)",
   "com.apple.FamilyControlsAgent": "Family Controls",
   "com.apple.ManagedSettingsAgent": "Screen Time settings",
-  "com.apple.sharingd": "AirDrop and share sheet: the share sheet may stall",
+  "com.apple.sharingd": "AirDrop and share sheet: the share sheet opens but stays blank without it (2026-12-21)",
   "com.apple.calaccessd": "Calendar data: breaks the Calendar widget",
   "com.apple.passd": "Wallet; SpringBoard asks it about the lock screen",
   "com.apple.donotdisturbd": "Focus; SpringBoard consults it for banners",
@@ -424,7 +460,7 @@
   "com.apple.peopled": "people suggestions in the share sheet",
   "com.apple.FileProvider": "Files and document pickers",
   "com.apple.fileindexerd": "file indexing",
-  "com.apple.cloudd": "CloudKit",
+  "com.apple.cloudd": "CloudKit: without it accountStatus reports an error instead of No Account",
   "com.apple.identityservicesd": "iMessage/FaceTime identity",
   "com.apple.medialibraryd": "media library",
   "com.apple.managedassetsd": "managed assets",
@@ -495,7 +531,25 @@
   "com.apple.brook.brookcompaniond": "Paired-watch companion sync. Loads a while after boot, so the round-two search could not see it; loaded into user/501 from NanoLaunchDaemons ~15 s after boot and ignores disable, so leansim boots it out after each boot (lateJobs). Verified by hand 2026-12-16.",
   "com.apple.eventkitsyncd": "Paired-watch companion sync. Loads a while after boot, so the round-two search could not see it; loaded into user/501 from NanoLaunchDaemons ~15 s after boot and ignores disable, so leansim boots it out after each boot (lateJobs). Verified by hand 2026-12-16.",
   "com.apple.appconduitd": "Paired-watch companion sync. Loads a while after boot, so the round-two search could not see it; loaded into user/501 from NanoLaunchDaemons ~15 s after boot and ignores disable, so leansim boots it out after each boot (lateJobs). Verified by hand 2026-12-16.",
-  "com.apple.bulletindistributord": "Delivers notifications to the Lock Screen, Notification Center and a paired watch. Loads a while after boot, so the round-two search could not see it; loaded into user/501 from NanoLaunchDaemons ~15 s after boot and ignores disable, so leansim boots it out after each boot (lateJobs). Verified by hand 2026-12-16."
+  "com.apple.bulletindistributord": "Delivers notifications to the Lock Screen, Notification Center and a paired watch. Loads a while after boot, so the round-two search could not see it; loaded into user/501 from NanoLaunchDaemons ~15 s after boot and ignores disable, so leansim boots it out after each boot (lateJobs). Verified by hand 2026-12-16.",
+  "com.apple.nanotimekitcompaniond": "Watch faces; opening any app starts it (63 MiB)",
+  "com.apple.coreidvd": "IDs in Wallet; opening any app starts it (54 MiB)",
+  "com.apple.videosubscriptionsd": "TV provider sign-in",
+  "com.apple.tvremoted": "Apple TV remote",
+  "com.apple.assetsd.nebulad": "iCloud Photos; saving to Photos works without it",
+  "com.apple.Maps.mapssyncd": "Maps sync",
+  "com.apple.AppSSODaemon": "enterprise single sign-on",
+  "com.apple.ClipServices.clipserviced": "App Clips",
+  "com.apple.deviceconfigurationd": "device config",
+  "com.apple.merchantd": "Wallet merchant data",
+  "com.apple.Safari.passwordbreachd": "leaked password checks",
+  "com.apple.healthappd": "the Health app itself; HealthKit apps use healthd. Starts once Health holds data and brings WorkoutKitXPCService (240 MiB together)",
+  "com.apple.healthcontentd": "Health app articles",
+  "com.apple.amsondevicestoraged": "App Store personalization; StoreKit prices load without it",
+  "com.apple.backgroundassets.user": "Background Assets downloads",
+  "com.apple.knowledgeconstructiond": "Siri knowledge",
+  "com.apple.imageplaygroundd": "Image Playground",
+  "com.apple.parsec-fbf": "Spotlight suggestions feedback"
  },
  "homeScreen": {
   "widgets": "none",

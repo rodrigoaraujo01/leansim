@@ -7,11 +7,14 @@ public struct BuildRequest: Codable, Sendable {
     public var path: String
     public var scheme: String
     public var configuration: String
+    /// xcodebuild's -jobs. Nil leaves the parallelism to Xcode.
+    public var jobs: Int?
 
-    public init(path: String, scheme: String, configuration: String = "Debug") {
+    public init(path: String, scheme: String, configuration: String = "Debug", jobs: Int? = nil) {
         self.path = path
         self.scheme = scheme
         self.configuration = configuration
+        self.jobs = jobs
     }
 
     var containerFlag: String { path.hasSuffix(".xcworkspace") ? "-workspace" : "-project" }
@@ -29,6 +32,8 @@ public struct BuildRequest: Codable, Sendable {
         ["xcodebuild", containerFlag, path, "-scheme", scheme, "-configuration", configuration,
          "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", derivedData]
     }
+
+    var buildArguments: [String] { arguments + (jobs.map { ["-jobs", "\($0)"] } ?? []) + ["build", "-quiet"] }
 }
 
 public struct BuiltApp: Codable, Sendable {
@@ -45,12 +50,23 @@ public struct LaunchResult: Codable, Sendable {
 }
 
 extension Xcode {
+    /// Waits its turn: one build per DerivedData, and a few at once on the whole Mac.
     public func build(_ request: BuildRequest) throws -> BuiltApp {
+        let lock = try BuildLocks.derivedData(request)
+        defer { lock.unlock() }
+        return try buildLocked(request)
+    }
+
+    /// The caller holds the DerivedData lock. `seconds` leaves out the time spent queueing.
+    private func buildLocked(_ request: BuildRequest) throws -> BuiltApp {
+        if let jobs = request.jobs, jobs < 1 { throw LeanSimError.invalid("jobs must be at least 1.") }
         guard FileManager.default.fileExists(atPath: request.path) else {
             throw LeanSimError.invalid("No project or workspace at \(request.path).")
         }
+        let slot = try BuildLocks.slot()
+        defer { slot.unlock() }
         let start = ProcessInfo.processInfo.systemUptime
-        try xcrun(request.arguments + ["build", "-quiet"], timeout: 1800)
+        try xcrun(request.buildArguments, timeout: 1800)
         let settings = try xcrun(request.arguments + ["-showBuildSettings", "-json"], timeout: 120)
         let app = try Self.application(fromBuildSettings: settings.data)
         return BuiltApp(appPath: app.path, bundleID: app.bundleID,
@@ -71,16 +87,43 @@ extension Xcode {
         return (dir + "/" + wrapper, bundle)
     }
 
+    /// Look up several devices in one inventory, keyed by selector. Check access on the result and
+    /// pass it on, so the devices acted on are the ones checked.
+    public func resolveDevices(_ selectors: [String]) throws -> [String: Device] {
+        guard !selectors.isEmpty else { return [:] }
+        let inventory = try inventory()
+        return try Dictionary(uniqueKeysWithValues: Set(selectors).map { ($0, try inventory.resolve($0)) })
+    }
+
     /// Build once, then on each device: boot if needed, install, relaunch. Devices run in parallel.
+    /// `resolved` comes from resolveDevices. Without `launch`, stop once installed, as when capture
+    /// launches the app next.
     public func runApp(_ request: BuildRequest, devices: [String], args: [String] = [],
-                       env: [String: String] = [:]) throws -> (BuiltApp, [LaunchResult]) {
-        let sims = try devices.map { try simulator($0) }
-        let app = try build(request)
-        let results = parallelMap(Array(zip(devices, sims))) { name, sim -> LaunchResult in
+                       env: [String: String] = [:], resolved: [String: Device]? = nil,
+                       launch: Bool = true) throws -> (BuiltApp, [LaunchResult]) {
+        let known = try resolved ?? resolveDevices(devices)
+        let targets = try devices.map { name -> (String, Simulator) in
+            guard let device = known[name] else { throw LeanSimError.invalid("Unresolved simulator: \(name)") }
+            return (name, Simulator(xcode: self, udid: device.udid))
+        }
+        let lock = try BuildLocks.derivedData(request)
+        defer { lock.unlock() }
+        let app = try buildLocked(request)
+        // A build can take minutes: look at the devices' states again, once for all of them.
+        let booted = Set(((try? listDevices()) ?? Array(known.values)).filter { $0.state == "Booted" }.map(\.udid))
+        let failures = parallelMap(targets) { _, sim -> String? in
             do {
-                try sim.bootIfNeeded()
+                if !booted.contains(sim.udid) { try sim.boot() }
                 try sim.install(path: app.appPath)
-                try? sim.terminate(bundle: app.bundleID)
+                return nil
+            } catch { return error.localizedDescription }
+        }
+        lock.unlock()
+        let results = parallelMap(Array(zip(targets, failures))) { target, failure -> LaunchResult in
+            let (name, sim) = target
+            guard failure == nil, launch else { return LaunchResult(device: name, udid: sim.udid, pid: nil, error: failure) }
+            do {
+                // launch terminates a running copy itself.
                 let out = try sim.launch(bundle: app.bundleID, args: args, env: env)
                 return LaunchResult(device: name, udid: sim.udid, pid: Int(out.split(separator: " ").last ?? ""), error: nil)
             } catch {

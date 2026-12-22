@@ -9,6 +9,10 @@ struct ToolSpec: Sendable {
     init(_ name: String, _ description: String, _ properties: [String: Value] = [:],
          required: [String] = []) {
         var fields = properties
+        if ["tap", "type", "button", "swipe"].contains(name) {
+            fields["expect_text"] = ["type": "string", "description": "Wait for visible text after input."]
+            fields["expect_id"] = ["type": "string", "description": "Wait for a visible accessibility ID after input."]
+        }
         let deviceless = ["list_devices", "run_app", "capture", "profile", "acquire", "pool"]
         if !["run_app", "capture", "acquire", "pool"].contains(name) { fields["device"] = [
             "type": "string", "minLength": 1,
@@ -61,7 +65,7 @@ struct ToolSpec: Sendable {
         let number: Value = ["type": "number"]
         let tier: Value = ["type": "string", "enum": ["safe", "aggressive"]]
         let enable: Value = ["type": "array", "items": string,
-                             "description": "Feature categories to keep enabled. Use profile action categories to list them."]
+                             "description": "Feature categories or single service labels (com.apple.healthd) to keep enabled. Use profile action categories to list them."]
         let bundle = ["bundle": string]
         return [
             ToolSpec("list_devices", "List simulators, optionally filtering by device."),
@@ -73,9 +77,10 @@ struct ToolSpec: Sendable {
                 "action": ["type": "string", "enum": ["categories", "apply", "status", "reset"]],
                 "profile": string, "tier": tier, "enable": enable,
             ], required: ["action"]),
-            ToolSpec("acquire", "Get a lean simulator of your own, booted and idle at ~1.3 GB. Resets an idle pool slot from its primed template (~20 s), or makes a new slot (~70 s). Needs a template for the model, runtime and enabled categories (leansim template create). Returns the device's UDID and a lease; release it with that lease when done.", [
+            ToolSpec("acquire", "Get a lean simulator of your own, booted from a ready slot or newly provisioned. Needs a template for the model, runtime and enabled categories (leansim template create). Returns the device's UDID and a lease; release it with that lease when done.", [
                 "model": ["type": "string", "minLength": 1, "description": "Device type name, e.g. iPhone 18 Pro"],
                 "runtime": string, "enable": enable,
+                "early_access": ["type": "boolean", "description": "Return after the Home Screen is readable. Keep this MCP server running until pool reports cleanup verified. Default false."],
                 "owner": ["type": "string", "minLength": 1, "description": "Who holds the device, shown in pool"],
             ], required: ["model", "runtime", "owner"]),
             ToolSpec("release", "Give back a device from acquire, with the lease acquire returned: it is shut down (returns in seconds), then reset from its template in the background, discarding apps and data. delete removes the slot instead.", [
@@ -157,14 +162,16 @@ struct ToolSpec: Sendable {
             ToolSpec("type", "Type into the focused field, or into a field's ref after tapping it. Returns the settled screen.", [
                 "text": string, "ref": ["type": "string", "pattern": "^e[0-9]+$"],
             ], required: ["text"]),
-            ToolSpec("run_app", "Build an Xcode scheme once for the simulator (incremental, cached DerivedData), then install and launch it on each device in parallel, booting them if needed. Returns the app path, bundle id, build time and each device's pid or error. Build errors come back as the compiler's error lines.", [
+            ToolSpec("run_app", "Build an Xcode scheme once for the simulator (incremental, cached DerivedData), then install and launch it on each device in parallel, booting them if needed. Builds of the same project and scheme queue, and at most two builds run at once on the Mac. Returns the app path, bundle id, build time and each device's pid or error. Build errors come back as the compiler's error lines.", [
                 "devices": ["type": "array", "items": ["type": "string"], "minItems": 1, "description": "Simulator names or UDIDs"],
                 "project": ["type": "string", "minLength": 1, "description": "Absolute path to a .xcodeproj or .xcworkspace"],
                 "scheme": string, "configuration": string,
                 "args": ["type": "array", "items": ["type": "string"], "description": "Launch arguments, e.g. debug flags that open a screen"],
+                "launch": ["type": "boolean", "description": "Default true. false stops after installing: use it when capture comes next, which launches the app itself"],
+                "jobs": ["type": "integer", "minimum": 1, "description": "Limit xcodebuild's parallel jobs, e.g. 4 when other agents are working (default: Xcode decides)"],
                 "env": ["type": "object", "additionalProperties": ["type": "string"]],
             ], required: ["devices", "project", "scheme"]),
-            ToolSpec("capture", "Relaunch an installed app with arguments on one or more devices and screenshot it, devices in parallel. Each variant sets a device's appearance, Dynamic Type size and app language (as launch arguments, no reboot). Use for reviewing a screen across sizes, languages and light/dark in one call. Returns each screenshot as an image plus its saved path.", [
+            ToolSpec("capture", "Relaunch an installed app with arguments on one or more devices and screenshot it, devices in parallel. Each variant sets a device's appearance, Dynamic Type size and app language (as launch arguments, no reboot). Use for reviewing a screen across sizes, languages and light/dark in one call. A setting a variant omits stays as the device had it. Returns each screenshot as an image plus its saved path; for many variants pass previews false and open the paths you need.", [
                 "bundle": string,
                 "variants": ["type": "array", "minItems": 1, "items": ["type": "object", "properties": [
                     "device": string, "appearance": ["type": "string", "enum": ["light", "dark"]],
@@ -174,9 +181,10 @@ struct ToolSpec: Sendable {
                 "args": ["type": "array", "items": ["type": "string"]],
                 "env": ["type": "object", "additionalProperties": ["type": "string"]],
                 "wait_for_text": ["type": "string", "minLength": 1, "description": "Capture once this text is on screen"],
-                "settle": ["type": "number", "description": "Seconds to wait before capturing (default 2)"],
+                "settle": ["type": "number", "description": "Seconds to wait before capturing, after wait_for_text if given. Default: 2, or with wait_for_text until the screen stops changing (about 2 s at most)"],
                 "clean_status_bar": ["type": "boolean", "description": "9:41, full bars, charged"],
                 "out_dir": string,
+                "previews": ["type": "boolean", "description": "Default true. false returns saved paths without images"],
                 "scale": ["type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Fraction of native size for the returned images (default 0.4); saved files are full size"],
             ], required: ["bundle", "variants"]),
             ToolSpec("button", "Press a hardware button and return the settled screen.", [

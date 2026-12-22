@@ -2,10 +2,16 @@ import Foundation
 
 extension AXe {
     public func uiTree(timeout: Double = 30) throws -> Data {
+        try describe(timeout: timeout).data
+    }
+
+    public func uiTreeObject(timeout: Double) throws -> Any { try describe(timeout: timeout).object }
+
+    /// Runs AXe and parses its output once.
+    private func describe(timeout: Double) throws -> (data: Data, object: Any) {
         let output = try command.run(["describe-ui", "--udid", udid], timeout: timeout)
-        do { _ = try JSONSerialization.jsonObject(with: output.data) }
+        do { return (output.data, try JSONSerialization.jsonObject(with: output.data)) }
         catch { throw LeanSimError.malformed(tool: "axe describe-ui", reason: error.localizedDescription, stderr: output.stderr) }
-        return output.data
     }
 }
 
@@ -36,8 +42,7 @@ extension InputDriver {
             let remaining = deadline - ProcessInfo.processInfo.systemUptime
             guard remaining > 0 else { throw LeanSimError.timedOut(tool: "wait_for", stderr: diagnostic) }
             do {
-                let tree = try uiTree(timeout: min(10, remaining))
-                if matches(try JSONSerialization.jsonObject(with: tree)) { return }
+                if matches(try uiTreeObject(timeout: min(10, remaining))) { return }
                 diagnostic = "Element not found."
             } catch LeanSimError.timedOut(let tool, let stderr) {
                 // Keep the overall deadline even when one AXe invocation hangs.

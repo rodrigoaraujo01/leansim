@@ -37,7 +37,7 @@ struct Inventory: Decodable {
 }
 
 extension Xcode {
-    private func inventory() throws -> Inventory {
+    func inventory() throws -> Inventory {
         try simctl(["list", "devices", "-j"]).decode(Inventory.self, tool: "simctl list")
     }
 
@@ -72,7 +72,17 @@ public struct Simulator: Sendable {
     public let udid: String
 
     public func clone(name: String) throws -> String { try xcode.newDevice(["clone", udid, name]) }
-    public func boot() throws {
+    public func boot() throws { try boot(minimum: 0) }
+
+    func boot(minimum: Int) throws {
+        try BootAdmission.serialized {
+            try BootAdmission.current().check(minimum: minimum)
+            try bootAndRepair()
+            try bootOutLateJobs()
+        }
+    }
+
+    func bootAndRepair() throws {
         try xcode.simctl(["bootstatus", udid, "-b"], timeout: 300)
         // launchd_sim's overrides live outside the device's files, keyed by UDID: a clone
         // boots stock while carrying the record of what leansim disabled. Disable those
@@ -81,14 +91,13 @@ public struct Simulator: Sendable {
             try shutdown()
             try xcode.simctl(["bootstatus", udid, "-b"], timeout: 300)
         }
-        // A lean device's watch companions load ~15 s after boot and ignore disable.
-        try? bootOutLateJobs()
     }
     public func shutdown() throws { try xcode.simctl(["shutdown", udid]) }
     public func erase() throws { try xcode.simctl(["erase", udid], timeout: 180) }
     /// Deletes the device and its checkpoints.
     public func delete() throws {
         try xcode.simctl(["delete", udid])
-        try? CheckpointStore().deleteAll(udid: udid)
+        _ = try? CheckpointStore().deleteAll(udid: udid)
+        try? BaselineStore(state: PoolStore().directory).delete(udid)
     }
 }

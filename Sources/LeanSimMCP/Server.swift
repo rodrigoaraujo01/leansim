@@ -5,8 +5,7 @@ import MCP
 public enum LeanSimServer {
     /// With `allowAnyDevice`, tools act on every simulator on the Mac, not only on those leansim created.
     public static func run(allowAnyDevice: Bool = false) async throws {
-        var dispatcher = try Dispatcher(xcode: Xcode())
-        dispatcher.allowAnyDevice = allowAnyDevice
+        let dispatcher = try Dispatcher(xcode: Xcode(), allowAnyDevice: allowAnyDevice)
         let server = Server(name: "leansim", version: "0.1.0", capabilities: .init(tools: .init()))
         await server.withMethodHandler(ListTools.self) { _ in
             .init(tools: ToolSpec.all.map(\.tool))
@@ -57,43 +56,38 @@ struct Dispatcher: Sendable {
             args[key]?.doubleValue ?? args[key]?.intValue.map(Double.init)
         }
         if name == "run_app" {
-            for selector in args["devices"]?.arrayValue?.compactMap(\.stringValue) ?? [] {
-                try checkAccess(xcode.simulator(selector).udid, tool: name, lease: nil)
-            }
-            let request = BuildRequest(path: try string("project"), scheme: try string("scheme"),
-                                       configuration: args["configuration"]?.stringValue ?? "Debug")
             let devices = args["devices"]?.arrayValue?.compactMap(\.stringValue) ?? []
+            let resolved = try checkedDevices(devices, tool: name)
+            let request = BuildRequest(path: try string("project"), scheme: try string("scheme"),
+                                       configuration: args["configuration"]?.stringValue ?? "Debug",
+                                       jobs: args["jobs"]?.intValue)
             let (app, launches) = try xcode.runApp(request, devices: devices,
                                                    args: args["args"]?.arrayValue?.compactMap(\.stringValue) ?? [],
-                                                   env: args["env"]?.objectValue?.compactMapValues(\.stringValue) ?? [:])
+                                                   env: args["env"]?.objectValue?.compactMapValues(\.stringValue) ?? [:],
+                                                   resolved: resolved, launch: args["launch"]?.boolValue ?? true)
             struct Reply: Encodable { let app: BuiltApp; let launches: [LaunchResult] }
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             return try text(String(decoding: encoder.encode(Reply(app: app, launches: launches)), as: UTF8.self))
         }
-        if name == "capture" {
-            for variant in args["variants"]?.arrayValue ?? [] {
-                if let selector = variant.objectValue?["device"]?.stringValue {
-                    try checkAccess(xcode.simulator(selector).udid, tool: name, lease: nil)
-                }
-            }
-            return try capture(args)
-        }
+        if name == "capture" { return try capture(args) }
         if name == "list_devices" {
             let devices = try xcode.listDevices(device: args["device"]?.stringValue)
             return try text(String(decoding: JSONEncoder().encode(devices), as: UTF8.self))
         }
         if name == "acquire" {
+            var options = PoolOptions()
+            options.earlyAccess = args["early_access"]?.boolValue ?? false
             let session = try xcode.acquire(model: string("model"), runtime: string("runtime"),
                                             enable: args["enable"]?.arrayValue?.compactMap(\.stringValue) ?? [],
-                                            owner: string("owner"), store: store)
+                                            owner: string("owner"), options: options, store: store)
             return try text(String(decoding: JSONEncoder.iso.encode(session), as: UTF8.self))
         }
         if name == "pool" {
             let status = try xcode.poolStatus(measure: args["measure"]?.boolValue ?? false, meter: memory, store: store)
-            struct Reply: Encodable { let templates: [Pool.Template]; let slots: [Session]; let freeMemoryPercent: Int }
+            struct Reply: Encodable { let templates: [Pool.Template]; let slots: [Session]; let freeMemoryPercent, pressureLevel: Int? }
             return try text(String(decoding: JSONEncoder.iso.encode(
-                Reply(templates: status.templates, slots: status.sessions, freeMemoryPercent: HostMemory.availablePercent())), as: UTF8.self))
+                Reply(templates: status.templates, slots: status.sessions, freeMemoryPercent: HostMemory.level, pressureLevel: HostMemory.pressure)), as: UTF8.self))
         }
         if name == "profile", args["action"] == "categories" {
             let categories = try Profile(path: string("profile")).categories
@@ -121,6 +115,8 @@ struct Dispatcher: Sendable {
         let sim = try xcode.simulator(device)
         try checkAccess(sim.udid, tool: name, lease: args["lease"]?.stringValue)
         func loop() throws -> AgentLoop { try AgentLoop(simulator: sim, driver: driver(sim), cache: screens) }
+        let expected: ScreenExpectation? = try args["expect_text"] == nil && args["expect_id"] == nil ? nil :
+            ScreenExpectation(text: args["expect_text"]?.stringValue, id: args["expect_id"]?.stringValue)
         switch name {
         case "profile":
             let status: ProfileStatus
@@ -240,16 +236,16 @@ struct Dispatcher: Sendable {
         case "tap":
             let agent = try loop()
             if let ref = args["ref"]?.stringValue {
-                guard args.count == 2 else { throw LeanSimError.invalid("Use ref alone.") }
-                return try text(agent.observe { try agent.tap(ref: ref) })
+                guard args.keys.filter({ !$0.hasPrefix("expect_") }).count == 2 else { throw LeanSimError.invalid("Use ref alone.") }
+                return try text(agent.observe { try agent.tap(ref: ref, expecting: expected) })
             }
             if let label = args["label"]?.stringValue {
-                guard args.count == 2 else { throw LeanSimError.invalid("Use label alone.") }
-                return try text(agent.observe { try agent.tap(label: label) })
+                guard args.keys.filter({ !$0.hasPrefix("expect_") }).count == 2 else { throw LeanSimError.invalid("Use label alone.") }
+                return try text(agent.observe { try agent.tap(label: label, expecting: expected) })
             }
             let target = try TapTarget(x: number("x"), y: number("y"), id: args["id"]?.stringValue,
                                        label: args["label"]?.stringValue)
-            return try text(agent.observe { try agent.perform(.tap(target)) })
+            return try text(agent.observe { try agent.perform(.tap(target), expecting: expected) })
         case "swipe":
             guard let x = number("start_x"), let y = number("start_y"),
                   let endX = number("end_x"), let endY = number("end_y") else {
@@ -257,17 +253,17 @@ struct Dispatcher: Sendable {
             }
             let agent = try loop()
             return try text(agent.observe {
-                try agent.perform(.swipe(startX: x, startY: y, endX: endX, endY: endY, duration: number("duration") ?? 1))
+                try agent.perform(.swipe(startX: x, startY: y, endX: endX, endY: endY, duration: number("duration") ?? 1), expecting: expected)
             })
         case "type":
             let agent = try loop()
-            return try text(agent.observe { try agent.type(string("text"), ref: args["ref"]?.stringValue) })
+            return try text(agent.observe { try agent.type(string("text"), ref: args["ref"]?.stringValue, expecting: expected) })
         case "button":
             guard let button = try HardwareButton(rawValue: string("button")) else {
                 throw LeanSimError.invalid("Unsupported button.")
             }
             let agent = try loop()
-            return try text(agent.observe { try agent.perform(.button(button)) })
+            return try text(agent.observe { try agent.perform(.button(button), expecting: expected) })
         default: throw LeanSimError.invalid("Unknown tool: \(name)")
         }
         return text("\(name) succeeded on \(sim.udid)")
@@ -277,6 +273,13 @@ struct Dispatcher: Sendable {
     /// created; and a pool slot that someone acquired needs their lease for destructive tools.
     func checkAccess(_ udid: String, tool: String, lease: String?) throws {
         let pool = try store.read()
+        if let slot = pool.slots.first(where: { $0.udid == udid }) {
+            guard slot.transition == nil else { throw LeanSimError.invalid("Slot is busy. Retry shortly.") }
+            if slot.cleanup == "pending", tool == "profile", let acquired = slot.acquired,
+               Date().timeIntervalSince(acquired) < 90 {
+                throw LeanSimError.invalid("Wait for late-job cleanup before modifying the profile.")
+            }
+        }
         if ToolSpec.leased.contains(tool), let slot = pool.slots.first(where: { $0.udid == udid }), let held = slot.lease {
             guard lease == held else {
                 throw LeanSimError.invalid("\(slot.name) is held by \(slot.owner ?? "an agent"). Pass the lease that acquire returned to \(tool) it.")
@@ -289,6 +292,13 @@ struct Dispatcher: Sendable {
         }
     }
 
+    /// Look the devices up once and check each. Act on the result, not on the selectors again.
+    private func checkedDevices(_ selectors: [String], tool: String) throws -> [String: Device] {
+        let resolved = try xcode.resolveDevices(selectors)
+        for udid in Set(resolved.values.map(\.udid)).sorted() { try checkAccess(udid, tool: tool, lease: nil) }
+        return resolved
+    }
+
     private func capture(_ args: [String: Value]) throws -> CallTool.Result {
         let variants = try (args["variants"]?.arrayValue ?? []).map { item -> CaptureVariant in
             guard let object = item.objectValue, let device = object["device"]?.stringValue, !device.isEmpty else {
@@ -297,28 +307,36 @@ struct Dispatcher: Sendable {
             return CaptureVariant(device: device, appearance: object["appearance"]?.stringValue,
                                   contentSize: object["content_size"]?.stringValue, locale: object["locale"]?.stringValue)
         }
+        let resolved = try checkedDevices(variants.map(\.device), tool: "capture")
         let out = args["out_dir"]?.stringValue ?? FileManager.default.temporaryDirectory
-            .appendingPathComponent("leansim-capture-\(Int(Date().timeIntervalSince1970))").path
+            .appendingPathComponent("leansim-capture-\(UUID().uuidString)").path
         guard let bundle = args["bundle"]?.stringValue else { throw LeanSimError.invalid("Missing bundle.") }
         var request = CaptureRequest(bundleID: bundle, variants: variants, outDir: out)
         request.args = args["args"]?.arrayValue?.compactMap(\.stringValue) ?? []
         request.env = args["env"]?.objectValue?.compactMapValues(\.stringValue) ?? [:]
         request.waitForText = args["wait_for_text"]?.stringValue
-        request.settle = args["settle"]?.doubleValue ?? args["settle"]?.intValue.map(Double.init) ?? 2
+        request.settle = args["settle"]?.doubleValue ?? args["settle"]?.intValue.map(Double.init)
         request.cleanStatusBar = args["clean_status_bar"]?.boolValue ?? false
-        let scale = args["scale"]?.doubleValue ?? 0.4
+        return try Self.captureReply(xcode.capture(request, resolved: resolved),
+                                     scale: args["scale"]?.doubleValue ?? args["scale"]?.intValue.map(Double.init) ?? 0.4,
+                                     previews: args["previews"]?.boolValue ?? true)
+    }
+
+    /// Without previews, only labels and paths: the images are neither read nor encoded.
+    static func captureReply(_ results: [CaptureResult], scale: Double, previews: Bool) throws -> CallTool.Result {
         var content: [Tool.Content] = []
-        for result in try xcode.capture(request) {
+        for result in results {
             let label = result.variant.label
             if let path = result.path {
-                let png = try downscalePNG(try Data(contentsOf: URL(fileURLWithPath: path)), scale: scale)
                 content.append(.text(text: "\(label): \(path) (\(String(format: "%.1f", result.seconds)) s)", annotations: nil, _meta: nil))
+                guard previews else { continue }
+                let png = try downscalePNG(try Data(contentsOf: URL(fileURLWithPath: path)), scale: scale)
                 content.append(.image(data: png.base64EncodedString(), mimeType: "image/png", annotations: nil, _meta: nil))
             } else {
                 content.append(.text(text: "\(label): failed: \(result.error ?? "unknown")", annotations: nil, _meta: nil))
             }
         }
-        return .init(content: content, isError: content.allSatisfy { if case .text = $0 { return true }; return false })
+        return .init(content: content, isError: results.allSatisfy { $0.path == nil })
     }
 }
 

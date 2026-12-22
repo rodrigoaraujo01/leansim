@@ -55,3 +55,22 @@ private func ips(udid: String, pid: Int = 77, lastException: Bool = false) -> Da
         #expect(try sim.latestCrash(after: Date(timeIntervalSinceNow: 60), reports: dir) == nil)
     }
 }
+
+@Test func logTailReadsOnlyTheEndOfALargeFile() throws {
+    try withDirectory { dir in
+        let file = dir.appendingPathComponent("stdout.log")
+        try Data((1...1000).map { "line \($0)" }.joined(separator: "\n\n").utf8).write(to: file)
+        let whole = Simulator.tail(file.path, count: 2)
+        #expect(whole.lines == ["line 999", "line 1000"] && !whole.cut)
+        // The last 25 bytes start inside "line 998": that partial line is dropped.
+        let window = Simulator.tail(file.path, count: 100, window: 25)
+        #expect(window.lines == ["line 999", "line 1000"] && window.cut)
+        #expect(Simulator.tail(file.path, count: 2, window: 25).cut == false)
+        #expect(Simulator.tail(file.path, count: 5, window: 4).lines == ["…1000"])
+        #expect(Simulator.tail(file.path, count: 5000).lines.count == 1000)
+        #expect(Simulator.tail(nil, count: 5).lines.isEmpty)
+        // Noise does not use up the lines asked for, and a bad byte does not lose the log.
+        try (Data("a\n".utf8) + Data([0xFF]) + Data("b\nIOSurfaceClientSetSurfaceNotify failed\n".utf8)).write(to: file)
+        #expect(Simulator.tail(file.path, count: 2).lines == ["a", "\u{FFFD}b"])
+    }
+}

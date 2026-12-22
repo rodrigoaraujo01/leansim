@@ -208,3 +208,122 @@ private extension Data {
         #expect(driver.sent.count == 1)
     }
 }
+
+/// Each read runs the next step (the last one repeats) and records the time it was given.
+private final class StepDriver: InputDriver, @unchecked Sendable {
+    var steps: [() throws -> Data]
+    var budgets: [Double] = []
+    var sent = 0
+    var sendError: (any Error)?
+    init(_ steps: [() throws -> Data]) { self.steps = steps }
+    func send(_ input: Input) throws {
+        sent += 1
+        if let sendError { throw sendError }
+    }
+    func uiTree(timeout: Double) throws -> Data {
+        budgets.append(timeout)
+        return try (steps.count > 1 ? steps.removeFirst() : steps[0])()
+    }
+}
+
+private func withLoop(_ steps: [() throws -> Data], _ body: (AgentLoop, StepDriver) throws -> Void) throws {
+    try withDirectory { dir in
+        let driver = StepDriver(steps)
+        var loop = AgentLoop(udid: "U", driver: driver, cache: ScreenCache(directory: dir))
+        loop.interval = 0.01
+        loop.settleTimeout = 0.5
+        try body(loop, driver)
+    }
+}
+
+private func hang() throws -> Data { throw LeanSimError.timedOut(tool: "axe describe-ui", stderr: "") }
+private func button(_ label: String) -> () throws -> Data {
+    let data = tree([node("Button", label)])
+    return { data }
+}
+
+@Test func settlingStaysWithinItsDeadline() throws {
+    try withLoop([button("A"), hang]) { loop, driver in
+        let screen = try loop.screen()
+        #expect(screen.element(ref: "e1")?.label == "A")
+        #expect(screen.warning?.contains("Not confirmed settled") == true)
+        #expect(screen.compact.contains("\nwarning: Not confirmed"))
+        #expect(driver.budgets.count == 2 && driver.budgets.allSatisfy { $0 > 0 && $0 <= 0.5 })
+        // The warning is about that read, not part of the remembered screen.
+        #expect(loop.cache.load("U")?.warning == nil)
+    }
+    var count = 0
+    try withLoop([{ count += 1; return tree([node("Button", "Frame \(count)")]) }]) { loop, driver in
+        var brief = loop
+        brief.settleTimeout = 0.1
+        let result258 = try brief.screen()
+        #expect(result258.warning != nil)
+        #expect(driver.budgets.dropFirst().allSatisfy { $0 <= 0.1 })
+    }
+    try withLoop([button("A")]) { loop, driver in
+        let result262 = try loop.screen()
+        #expect(result262.warning == nil)
+        #expect(driver.budgets.count == 2)
+    }
+}
+
+@Test func failedActionsSayHowFarTheyGot() throws {
+    func outcome(_ body: () throws -> Screen) -> String {
+        do { _ = try body(); return "ok" }
+        catch InputError.notSent { return "not sent" }
+        catch InputError.uncertain { return "uncertain" }
+        catch InputError.sent { return "sent" }
+        catch LeanSimError.invalid { return "invalid" }
+        catch { return "\(error)" }
+    }
+    try withLoop([hang]) { loop, driver in
+        #expect(outcome { try loop.tap(label: "Buy") } == "not sent")
+        #expect(driver.sent == 0)
+        #expect(outcome { try loop.perform(.button(.home)) } == "sent")
+        #expect(driver.sent == 1)
+    }
+    try withLoop([button("Buy")]) { loop, driver in
+        driver.sendError = LeanSimError.timedOut(tool: "axe tap", stderr: "")
+        #expect(outcome { try loop.tap(label: "Buy") } == "uncertain")
+        driver.sendError = LeanSimError.command(tool: "axe tap", status: 1, stderr: "")
+        #expect(outcome { try loop.tap(label: "Buy") } == "uncertain")
+        driver.sendError = LeanSimError.command(tool: "axe tap", status: -1, stderr: "")
+        #expect(outcome { try loop.tap(label: "Buy") } == "not sent")
+        driver.sendError = LeanSimError.invalid("Duration must be positive.")
+        #expect(outcome { try loop.perform(.button(.home)) } == "invalid")
+        // One attempt each: nothing is retried.
+        #expect(driver.sent == 4)
+    }
+}
+
+@Test func theFirstMatchingLaunchScreenIsTheFirstSample() throws {
+    try withLoop([button("Splash")]) { loop, driver in
+        let result298 = try loop.screen(showing: 42)
+        #expect(result298.warning == nil)
+        #expect(driver.budgets.count == 2)
+        let result300 = try loop.screen(showing: 7, timeout: 0.05)
+        #expect(result300.warning?.contains("pid 7") == true)
+    }
+}
+
+@Test func anExpectationOutlastsAStableOldScreen() throws {
+    let old = button("Pay")
+    try withLoop([old, old, old, old, button("Receipt")]) { loop, driver in
+        let screen = try loop.tap(label: "Pay", expecting: ScreenExpectation(text: "receipt", timeout: 2))
+        #expect(screen.element(ref: "e1")?.label == "Receipt" && screen.warning == nil)
+        #expect(driver.sent == 1)
+        var brief = loop
+        brief.settleTimeout = 0.05
+        let result312 = try brief.screen(expecting: ScreenExpectation(id: "gone", timeout: 0.05))
+        #expect(result312.warning?.contains("\"gone\" did not appear") == true)
+    }
+    #expect(throws: LeanSimError.self) { try ScreenExpectation(text: "a", id: "b") }
+}
+
+@Test func alertWaitKeepsItsDeadline() throws {
+    try withLoop([button("A"), hang]) { loop, driver in
+        let result = try loop.alert(wait: 0.3)
+        #expect(result.alert == nil && result.screen.warning != nil)
+        #expect(driver.budgets.count == 2 && driver.budgets[1] <= 0.3)
+    }
+}

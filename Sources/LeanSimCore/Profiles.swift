@@ -96,11 +96,14 @@ public struct Profile: Decodable, Sendable {
         return (tiers.safe + (tier == .aggressive ? tiers.aggressive : [])).filter { seen.insert($0).inserted }
     }
 
+    /// The labels to leave running. A name is a category or one label from a tier.
     func enabledLabels(_ names: Set<String>) throws -> Set<String> {
+        let known = Set(tiers.safe + tiers.aggressive)
         var labels = Set<String>()
         for name in names {
+            if known.contains(name) { labels.insert(name); continue }
             guard let category = categories[name] else {
-                throw LeanSimError.invalid("Unknown profile category '\(name)'. Available: \(categories.keys.sorted().joined(separator: ", "))")
+                throw LeanSimError.invalid("Unknown profile category or service '\(name)'. Categories: \(categories.keys.sorted().joined(separator: ", "))")
             }
             labels.formUnion(category.labels)
         }
@@ -219,16 +222,17 @@ extension Simulator {
                              notFound: missing, enabled: after.enabled)
     }
 
-    /// Disables the services this device records as leansim's when launchd has none
+    /// Disables the services this device records as leansim's when launchd has lost some
     /// of them disabled: a clone, or a device whose overrides CoreSimulator forgot.
     /// Returns whether it changed anything; the caller reboots so the change takes hold.
     func restoreLostOverrides() throws -> Bool {
         let owned = try profileValues("owned")
         guard !owned.isEmpty else { return false }
         let disabled = try Self.disabledLabels(launchctl(["print-disabled", "system"]))
-        guard owned.isDisjoint(with: disabled) else { return false }
+        let missing = owned.subtracting(disabled)
+        guard !missing.isEmpty else { return false }
         let loaded = try jobs()
-        let labels = owned.sorted()
+        let labels = missing.sorted()
         try run(ServiceBatch(disable: labels.filter { loaded[$0] != nil },
                              disableOnly: labels.filter { loaded[$0] == nil }))
         return true
@@ -257,7 +261,7 @@ extension Xcode {
         let sim = Simulator(xcode: self, udid: id)
         do {
             try sim.boot()
-            let report = try sim.apply(settings, tier: tier, enable: enable)
+            _ = try sim.apply(settings, tier: tier, enable: enable)
             try sim.shutdown()
             return id
         } catch {
@@ -276,30 +280,66 @@ extension Simulator {
         })
     }
 
-    /// Boots out the late jobs this device's profile names, polling until each has loaded
-    /// and gone, or until `timeout`. Returns the ones it booted out.
+    /// Only the services section describes loaded labels. Disabled overrides
+    /// and Mach endpoints elsewhere in the domain are not loaded services.
+    static func userServices(_ listing: String) throws -> Set<String> {
+        var labels = Set<String>()
+        var inside = false
+        for line in listing.split(separator: "\n") {
+            let text = line.trimmingCharacters(in: .whitespaces)
+            if !inside { inside = text == "services = {"; continue }
+            if text == "}" { return labels }
+            if let label = text.split(whereSeparator: \.isWhitespace).last { labels.insert(String(label)) }
+        }
+        throw LeanSimError.invalid("Cannot read launchctl user/501 services.")
+    }
+
+    /// One domain query per poll, with a second query to verify removals.
+    /// A zero timeout requests a single pass when applying a profile.
     @discardableResult
     public func bootOutLateJobs(timeout: Double = 60, quiet: Double = 25) throws -> [String] {
+        try cleanLateJobs(timeout: timeout, quiet: quiet, stillCurrent: { true })
+    }
+
+    func cleanLateJobs(timeout: Double = 60, quiet: Double = 25,
+                       stillCurrent: () throws -> Bool) throws -> [String] {
         var pending = try profileValues("late")
         guard !pending.isEmpty else { return [] }
         try Profile.validate(Array(pending))
-        var done: [String] = []
-        let start = ProcessInfo.processInfo.systemUptime
-        let deadline = start + timeout
-        while true {
-            for label in pending.sorted() {
-                guard (try? xcode.simctl(["spawn", udid, "launchctl", "print", "user/501/\(label)"], timeout: 15)) != nil
-                else { continue }
-                _ = try? xcode.simctl(["spawn", udid, "launchctl", "bootout", "user/501/\(label)"], timeout: 30)
-                pending.remove(label)
-                done.append(label)
+        let now = { ProcessInfo.processInfo.systemUptime }
+        let start = now()
+        let deadline = start + (timeout > 0 ? timeout : 15)
+        var done = Set<String>()
+        func run(_ args: [String]) throws -> String {
+            guard try stillCurrent() else { throw LeanSimError.invalid("Boot generation changed.") }
+            let remaining = deadline - now()
+            guard remaining > 0 else {
+                throw LeanSimError.timedOut(tool: "late jobs", stderr: "Cleanup deadline exceeded.")
             }
-            let now = ProcessInfo.processInfo.systemUptime
-            // They come together ~15 s after boot when they come at all; most warm reboots
-            // load none, so stop early rather than spend the whole timeout on every boot.
-            if pending.isEmpty || now >= deadline || (done.isEmpty && now >= start + quiet) { return done }
-            Thread.sleep(forTimeInterval: 2)
+            return try launchctl(args, timeout: min(15, remaining))
         }
+        func loaded() throws -> Set<String> {
+            try Self.userServices(run(["print", "user/501"]))
+        }
+        repeat {
+            let targets = try pending.intersection(loaded())
+            if !targets.isEmpty {
+                for label in targets.sorted() {
+                    // A related service can disappear during bootout. Verify the end state.
+                    _ = try? run(["bootout", "user/501/\(label)"])
+                }
+                let remaining = try targets.intersection(loaded())
+                guard remaining.isEmpty else {
+                    throw LeanSimError.invalid("Late jobs still loaded: \(remaining.sorted().joined(separator: ", "))")
+                }
+                pending.subtract(targets)
+                done.formUnion(targets)
+            }
+            let end = done.isEmpty ? min(deadline, start + quiet) : deadline
+            if timeout <= 0 || pending.isEmpty || now() >= end { break }
+            Thread.sleep(forTimeInterval: max(0, min(2, end - now())))
+        } while now() < deadline
+        return done.sorted()
     }
 
     public func profileStatus() throws -> ProfileStatus {

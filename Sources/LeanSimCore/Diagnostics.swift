@@ -134,22 +134,62 @@ extension Simulator {
         } else {
             window = ["--last", "300s"]
         }
-        let raw = try xcode.simctl(["spawn", udid, "log", "show", "--style", "compact", "--info", "--debug"]
-                                   + window + ["--predicate", predicate], timeout: 60).text
-        let oslog = raw.split(separator: "\n").map(String.init)
-            .filter { !$0.hasPrefix("Timestamp") && !$0.hasPrefix("getpwuid") }
-            .filter { line in !Self.runtimeNoise.contains { line.contains($0) } }
-            .map { line in line.count > 11 ? String(line.dropFirst(11)) : line } // drop the date, keep the time
-        func tail(_ path: String?) -> [String] {
-            guard let path, let text = try? String(contentsOfFile: path, encoding: .utf8) else { return [] }
-            return text.split(separator: "\n", omittingEmptySubsequences: true).map(String.init)
-                .filter { line in !Self.runtimeNoise.contains { line.contains($0) } }
+        let output = try xcode.simctl(["spawn", udid, "log", "show", "--style", "compact", "--info", "--debug"]
+                                   + window + ["--predicate", predicate], timeout: 60).data
+        let oslog = Self.lastLines(output.suffix(Self.logWindow), more: output.count > Self.logWindow, count: lines) {
+            !$0.hasPrefix("Timestamp") && !$0.hasPrefix("getpwuid")
+        }
+        let stdout = Self.tail(record?.stdout, count: lines), stderr = Self.tail(record?.stderr, count: lines)
+        var notes: [String] = []
+        if record == nil {
+            notes.append("Not launched by leansim, so stdout and stderr were not captured; os_log from the last \(since ?? 300) s.")
+        }
+        let cut = [("stdout", stdout.cut), ("stderr", stderr.cut), ("os_log", oslog.cut)].filter { $0.1 }.map { $0.0 }
+        if !cut.isEmpty {
+            notes.append("Only the last \(Self.logWindow / 1024) KB of \(cut.joined(separator: ", ")) was read, so there are fewer lines than asked for.")
         }
         let running = record.map { kill(pid_t($0.pid), 0) == 0 }
         return AppLogs(bundle: bundle, pid: record?.pid, launched: record?.launched, running: running,
-                       stdout: Array(tail(record?.stdout).suffix(lines)), stderr: Array(tail(record?.stderr).suffix(lines)),
-                       oslog: Array(oslog.suffix(lines)),
-                       note: record == nil ? "Not launched by leansim, so stdout and stderr were not captured; os_log from the last \(since ?? 300) s." : nil)
+                       stdout: stdout.lines, stderr: stderr.lines,
+                       // Drop the date, keep the time.
+                       oslog: oslog.lines.map { $0.count > 11 ? String($0.dropFirst(11)) : $0 },
+                       note: notes.isEmpty ? nil : notes.joined(separator: " "))
+    }
+
+    /// The most of any one log that is searched for the lines asked for.
+    static let logWindow = 1 << 20
+
+    /// The last `count` lines of a file, reading at most `window` bytes from its end.
+    static func tail(_ path: String?, count: Int, window: Int = logWindow) -> (lines: [String], cut: Bool) {
+        guard let path, let file = FileHandle(forReadingAtPath: path) else { return ([], false) }
+        defer { try? file.close() }
+        guard let size = try? file.seekToEnd() else { return ([], false) }
+        let start = size > UInt64(window) ? size - UInt64(window) : 0
+        guard (try? file.seek(toOffset: start)) != nil,
+              let data = try? file.read(upToCount: window) else { return ([], false) }
+        return lastLines(data, more: start > 0, count: count) { _ in true }
+    }
+
+    /// The last `count` non-empty lines that `keep` accepts, leaving out runtime noise and
+    /// scanning back from the end. `more` says the log goes on before `data`, whose first line
+    /// may then be partial: it is dropped, unless it is all there is. `cut` says lines are missing for it.
+    static func lastLines(_ data: Data, more: Bool, count: Int,
+                          where keep: (String) -> Bool) -> (lines: [String], cut: Bool) {
+        var lines: [String] = []
+        var end = data.endIndex
+        while end > data.startIndex, lines.count < count {
+            let newline = data[data.startIndex..<end].lastIndex(of: 10)
+            let start = newline.map { $0 + 1 } ?? data.startIndex
+            if newline == nil && more {
+                return ((lines.isEmpty ? ["…" + String(decoding: data[start..<end], as: UTF8.self)] : lines.reversed()), true)
+            }
+            if start < end {
+                let line = String(decoding: data[start..<end], as: UTF8.self)
+                if keep(line), !runtimeNoise.contains(where: { line.contains($0) }) { lines.append(line) }
+            }
+            end = newline ?? data.startIndex
+        }
+        return (lines.reversed(), more && lines.count < count)
     }
 
     /// Lines every simulator app prints to stderr at launch.

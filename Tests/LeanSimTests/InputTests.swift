@@ -41,3 +41,14 @@ private final class StartingDriver: InputDriver, Sendable {
 @Test func waitDuringBoot() throws {
     try StartingDriver().waitFor(text: "Ready", timeout: 2)
 }
+
+/// Parsed trees only: asking for the raw data means the tree would be parsed twice.
+private struct ParsedDriver: InputDriver {
+    func send(_ input: Input) throws {}
+    func uiTree(timeout: Double) throws -> Data { throw LeanSimError.invalid("Raw tree read") }
+    func uiTreeObject(timeout: Double) throws -> Any { [["AXLabel": "Ready"]] }
+}
+
+@Test func waitsUseTheParsedTree() throws {
+    try ParsedDriver().waitFor(text: "Ready", timeout: 1)
+}

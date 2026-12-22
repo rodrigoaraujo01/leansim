@@ -7,13 +7,13 @@ import Foundation
 /// device made from it that keeps its UDID for life: launchd_sim's overrides are
 /// keyed by UDID outside the device's files, so a slot is stripped once (its first
 /// boot is stock; `boot()` restores the overrides and reboots) and stays lean.
-/// Acquiring an idle slot swaps its data directory for an APFS clone of the
-/// template's (`clonefile`, under a second for 4 GB) and boots it lean in ~20 s.
-/// Releasing shuts it down, resets its data and boots it once so the data's
-/// first-boot migration is out of the way before the next acquire.
+/// Acquiring a ready slot boots it without copying its data.
+/// Releasing shuts it down and swaps in the slot's own clean baseline (see `SlotReset`).
+/// Without a valid one it resets the data from the template and boots it once, so the data's
+/// first-boot migration is out of the way before the next acquire, and saves the baseline.
 ///
-/// The registry is one JSON file under an exclusive lock, held for the whole of an
-/// acquire or release so boots never overlap on a RAM-starved Mac.
+/// Slot transitions reserve a generation under the registry lock. Boots run
+/// outside that lock with a separate cross-process capacity limit.
 public struct Pool: Codable, Sendable {
     public struct Template: Codable, Sendable, Equatable {
         public let udid, name, model, runtime: String
@@ -21,6 +21,8 @@ public struct Pool: Codable, Sendable {
         public let tier: Tier
         public let enable: [String]
         public let created: Date
+        /// Superseded templates and their slots remain available for inspection and explicit deletion.
+        public var retired: Bool?
     }
 
     public struct Slot: Codable, Sendable, Equatable {
@@ -35,6 +37,14 @@ public struct Pool: Codable, Sendable {
         /// boot is lean. Data copied to another UDID carries absolute paths, and its
         /// first boot migrates them (datamigrator, installd, appstored… stay resident).
         public var ready: Bool?
+        /// A worker owns this generation until it commits or drops its file lock.
+        public internal(set) var transition: String?
+        public internal(set) var cleanup: String?
+        /// Set by release: the slot's launchd overrides were still those of its baseline, so
+        /// restoring the baseline's data is a complete reset.
+        public var overridesVerified: Bool?
+        /// Overrides after the slot's very first boot, before anyone used it.
+        public var cleanOverrides: ServiceOverrides?
     }
 
     public var templates: [Template] = []
@@ -53,15 +63,23 @@ public struct Pool: Codable, Sendable {
 
     /// The template for a model, runtime and set of enabled categories.
     public func template(model: String, runtime: String, enable: [String]) -> Template? {
-        templates.first { $0.model == model && $0.runtime == runtime && Set($0.enable) == Set(enable) }
+        templates.first { $0.retired != true && $0.model == model && $0.runtime == runtime && Set($0.enable) == Set(enable) }
     }
 
-    /// Owner of a slot that a detached `pool settle` is resetting.
-    static let settler = "leansim-settle"
+    /// Publish only if the active template has not changed during priming.
+    mutating func publish(_ next: Template, replacing old: String?) throws {
+        guard template(model: next.model, runtime: next.runtime, enable: next.enable)?.udid == old else {
+            throw LeanSimError.invalid("Active template changed while priming. Retry.")
+        }
+        if let old, let i = templates.firstIndex(where: { $0.udid == old }) {
+            templates[i].retired = true
+        }
+        templates.append(next)
+    }
 
     /// An unowned slot of `template` that `isShutdown` confirms is shut down, ready ones first.
     func idleSlot(of template: String, isShutdown: (String) -> Bool) -> Slot? {
-        let idle = slots.filter { $0.template == template && $0.owner == nil && isShutdown($0.udid) }
+        let idle = slots.filter { $0.template == template && $0.owner == nil && $0.transition == nil && isShutdown($0.udid) }
         return idle.first { $0.ready == true } ?? idle.first
     }
 
@@ -78,17 +96,22 @@ public struct Pool: Codable, Sendable {
     }
 
     static func templateName(model: String, runtime: String, enable: [String]) -> String {
-        let features = enable.isEmpty ? "lean" : enable.sorted().joined(separator: "+")
+        let features = enable.isEmpty ? "lean" : enable.sorted().map { $0.replacing("com.apple.", with: "") }.joined(separator: "+")
         return "leansim-template \(model) \(runtimeSuffix(runtime)) \(features)"
     }
 }
 
 /// Free memory as the kernel reports it to `memory_pressure`: percent available.
 public enum HostMemory {
-    public static func availablePercent() -> Int {
+    /// Preserve the integer API for callers. Unknown capacity must never admit new work.
+    public static func availablePercent() -> Int { level ?? 0 }
+    public static var level: Int? { read("kern.memorystatus_level") }
+    public static var pressure: Int? { read("kern.memorystatus_vm_pressure_level") }
+
+    private static func read(_ key: String) -> Int? {
         var level: Int32 = 0
         var size = MemoryLayout<Int32>.size
-        guard sysctlbyname("kern.memorystatus_level", &level, &size, nil, 0) == 0 else { return 100 }
+        guard sysctlbyname(key, &level, &size, nil, 0) == 0 else { return nil }
         return Int(level)
     }
 }
@@ -102,6 +125,7 @@ public struct Session: Codable, Sendable {
     public var seconds: Double?
     /// True when the slot was created by this acquire (its first boot is stock, then a reboot).
     public var created: Bool?
+    public var cleanup: String?
     public var footprintBytes: UInt64?
     public var processCount: Int?
     /// Only in the result of an acquire: pass it to release (and destructive MCP tools).
@@ -110,7 +134,7 @@ public struct Session: Codable, Sendable {
     public var summary: String {
         var parts = ["\(name)  \(udid)  \(state)", owner.map { "owner \($0)" } ?? "idle"]
         if let footprintBytes, let processCount {
-            parts.append(String(format: "%.0f MB, %d processes", Double(footprintBytes) / 1_048_576, processCount))
+            parts.append(String(format: "%.0f MiB, %d processes", Double(footprintBytes) / 1_048_576, processCount))
         }
         if let seconds { parts.append(String(format: "%.0f s%@", seconds, created == true ? " (new slot)" : "")) }
         return parts.joined(separator: "  ")
@@ -127,6 +151,11 @@ public struct PoolStore: Sendable {
     }
 
     var file: URL { directory.appendingPathComponent("pool.json") }
+
+    func claim(_ udid: String) throws -> FileLock? {
+        guard UUID(uuidString: udid) != nil else { throw LeanSimError.invalid("Invalid slot ID.") }
+        return try FileLock(trying: directory.appendingPathComponent("slot-\(udid).lock"))
+    }
 
     /// Runs `body` on the registry under an exclusive lock and saves what it leaves.
     /// The lock is on a separate, stable file because the registry is replaced atomically.
@@ -201,30 +230,11 @@ extension JSONDecoder {
     }
 }
 
-extension Simulator {
-    /// Replaces the device's data directory with an APFS clone of `source`'s. Both must be shut down.
-    func resetData(from source: Simulator) throws {
-        try replaceDirectory(dataDirectory, withCloneOf: source.dataDirectory)
-    }
-}
-
-extension Simulator {
-    /// Resets the data from `template`, then boots and shuts down once (~20 s).
-    func settle(from template: Simulator) throws {
-        try resetData(from: template)
-        do {
-            try boot()
-            try shutdown()
-        } catch {
-            try? shutdown()
-            throw error
-        }
-    }
-}
-
 public struct PoolOptions: Sendable {
     /// Refuse to boot an idle slot below this much free memory, in percent.
     public var minFreePercent = 20
+    /// For a long-lived MCP host only. Keep strict completion for CLI and research.
+    public var earlyAccess = false
     /// A new slot's first boot is stock (~9.7 GB footprint, briefly): ask for more room.
     public var minFreePercentNewSlot = 50
     public init() {}
@@ -234,7 +244,7 @@ extension Xcode {
     /// Creates a lean template: create, boot, apply, clear widgets (unless enabled),
     /// boot lean and let first-run work settle for `prime` seconds, then shut down.
     public func createTemplate(model: String, runtime: String, profile path: String, tier: Tier = .aggressive,
-                               enable: [String] = [], prime: Double = 300, store: PoolStore = PoolStore(),
+                               enable: [String] = [], prime: Double = 300, refresh: Bool = false, store: PoolStore = PoolStore(),
                                progress: (String) -> Void = { _ in }) throws -> Pool.Template {
         let profilePath = URL(fileURLWithPath: path).standardizedFileURL.path
         let profile = try Profile(path: profilePath)
@@ -243,13 +253,16 @@ extension Xcode {
         }
         _ = try profile.enabledLabels(Set(enable))
         // Priming takes minutes: hold the registry lock only to check and to record.
-        try store.update { pool in
+        let old = try store.update { pool -> String? in
             pool.prune(existing: Set(try listDevices().map(\.udid)))
-            if let existing = pool.template(model: model, runtime: runtime, enable: enable) {
-                throw LeanSimError.invalid("Template \(existing.name) (\(existing.udid)) exists. Delete it to rebuild.")
+            let existing = pool.template(model: model, runtime: runtime, enable: enable)
+            if let existing, !refresh {
+                throw LeanSimError.invalid("Template \(existing.name) (\(existing.udid)) exists. Use --refresh to prime a replacement.")
             }
+            return existing?.udid
         }
         let name = Pool.templateName(model: model, runtime: runtime, enable: enable)
+            + (old == nil ? "" : " " + String(UUID().uuidString.prefix(8)))
         progress("Creating \(name)")
         let id = try create(name: name, model: model, runtime: runtime)
         let sim = Simulator(xcode: self, udid: id)
@@ -270,12 +283,7 @@ extension Xcode {
             try sim.shutdown()
             let template = Pool.Template(udid: id, name: name, model: model, runtime: runtime, profile: profilePath,
                                          tier: tier, enable: enable.sorted(), created: Date())
-            try store.update { pool in
-                if let existing = pool.template(model: model, runtime: runtime, enable: enable) {
-                    throw LeanSimError.invalid("Template \(existing.name) was created meanwhile; discarding this one.")
-                }
-                pool.templates.append(template)
-            }
+            try store.update { try $0.publish(template, replacing: old) }
             return template
         } catch {
             try? sim.shutdown()
@@ -289,7 +297,8 @@ extension Xcode {
                         options: PoolOptions = PoolOptions(), store: PoolStore = PoolStore(),
                         reuseIdle: Bool = true) throws -> Session {
         let start = ProcessInfo.processInfo.systemUptime
-        return try store.update { pool in
+        let generation = UUID().uuidString
+        let (slot, template, created, lock) = try store.update { pool -> (Pool.Slot, Pool.Template, Bool, FileLock) in
             let devices = try listDevices()
             pool.prune(existing: Set(devices.map(\.udid)))
             guard let template = pool.template(model: model, runtime: runtime, enable: enable) else {
@@ -298,6 +307,7 @@ extension Xcode {
                     + "Create one: leansim template create --model \"\(model)\" --runtime \(runtime) --profile <path>\(flags)")
             }
             let states = Dictionary(uniqueKeysWithValues: devices.map { ($0.udid, $0.state) })
+            try BootAdmission.current().check(minimum: 0)
             let free = HostMemory.availablePercent()
             var slot: Pool.Slot
             let created: Bool
@@ -307,14 +317,13 @@ extension Xcode {
                 }
                 slot = idle
                 created = false
-                // A slot whose release was interrupted may hold an old session's data.
-                if slot.ready != true {
-                    try Simulator(xcode: self, udid: slot.udid).settle(from: Simulator(xcode: self, udid: template.udid))
-                }
             } else {
                 guard free >= options.minFreePercentNewSlot else {
                     throw LeanSimError.invalid("Only \(free)% of memory is free; a new slot's first (stock) boot needs "
                         + "\(options.minFreePercentNewSlot)%. Release a device, or run leansim pool prewarm when the Mac is idle.")
+                }
+                if reuseIdle && pool.slots.contains(where: { $0.template == template.udid && $0.transition == "Resetting" }) {
+                    throw LeanSimError.invalid("A matching slot is being reset. Retry shortly.")
                 }
                 let number = (pool.slots.filter { $0.template == template.udid }.count) + 1
                 let name = "leansim-slot \(template.model) \(Pool.runtimeSuffix(runtime)) #\(number)-\(UUID().uuidString.prefix(4))"
@@ -323,19 +332,79 @@ extension Xcode {
                 pool.slots.append(slot)
                 created = true
             }
-            let sim = Simulator(xcode: self, udid: slot.udid)
-            do { try sim.boot() } catch { try? sim.shutdown(); throw error }
-            slot.owner = owner
-            slot.acquired = Date()
-            slot.ready = false
-            slot.lease = UUID().uuidString
-            if let index = pool.slots.firstIndex(where: { $0.udid == slot.udid }) { pool.slots[index] = slot }
+            guard let lock = try store.claim(slot.udid),
+                  let i = pool.slots.firstIndex(where: { $0.udid == slot.udid }) else {
+                throw LeanSimError.invalid("Slot is busy. Retry shortly.")
+            }
+            pool.slots[i].transition = "Booting"
+            pool.slots[i].lease = generation
+            pool.slots[i].ready = false
+            return (slot, template, created, lock)
+        }
+        defer { lock.unlock() }
+        let sim = Simulator(xcode: self, udid: slot.udid)
+        do {
+            if !created && slot.ready != true {
+                try SlotReset(xcode: self, udid: slot.udid, template: template, store: store)
+                    .run(verified: slot.overridesVerified, clean: slot.cleanOverrides)
+            }
+            let permit: FileLock?
+            if options.earlyAccess {
+                permit = try BootAdmission.permit()
+                try BootAdmission.current().check(minimum: created ? options.minFreePercentNewSlot : options.minFreePercent)
+                try sim.bootAndRepair()
+                try AXe(simulator: sim).waitFor(id: "Home screen icons", timeout: 30)
+            } else {
+                permit = nil
+                try sim.boot(minimum: created ? options.minFreePercentNewSlot : options.minFreePercent)
+            }
+            let clean = created ? try sim.serviceOverrides() : slot.cleanOverrides
+            let acquired = Date()
+            try store.update { pool in
+                guard let i = pool.slots.firstIndex(where: { $0.udid == slot.udid && $0.lease == generation }) else {
+                    throw LeanSimError.invalid("Boot reservation expired.")
+                }
+                pool.slots[i].owner = owner
+                pool.slots[i].acquired = acquired
+                pool.slots[i].transition = nil
+                pool.slots[i].overridesVerified = nil
+                pool.slots[i].cleanOverrides = clean
+                pool.slots[i].cleanup = permit == nil ? nil : "pending"
+            }
             var session = Session(udid: slot.udid, name: slot.name, template: template.name, owner: owner,
-                                  acquired: slot.acquired, state: "Booted")
+                                  acquired: acquired, state: "Booted")
             session.seconds = ProcessInfo.processInfo.systemUptime - start
             session.created = created
-            session.lease = slot.lease
+            session.lease = generation
+            if let permit {
+                session.cleanup = "pending"
+                DispatchQueue.global(qos: .utility).async {
+                    defer { permit.unlock() }
+                    let status: String
+                    do {
+                        _ = try sim.cleanLateJobs {
+                            try store.read().slots.contains { $0.udid == sim.udid && $0.lease == generation && $0.cleanup == "pending" }
+                        }
+                        status = "verified"
+                    } catch { status = "degraded" }
+                    try? store.update { pool in
+                        if let i = pool.slots.firstIndex(where: { $0.udid == sim.udid && $0.lease == generation }) {
+                            pool.slots[i].cleanup = status
+                        }
+                    }
+                }
+            }
             return session
+        } catch {
+            try? sim.shutdown()
+            try? store.update { pool in
+                if let i = pool.slots.firstIndex(where: { $0.udid == slot.udid && $0.lease == generation }) {
+                    pool.slots[i].transition = nil
+                    pool.slots[i].lease = nil
+                    pool.slots[i].overridesVerified = nil
+                }
+            }
+            throw error
         }
     }
 
@@ -345,14 +414,17 @@ extension Xcode {
                         progress: (String) -> Void = { _ in }) throws -> [Session] {
         var made: [Session] = []
         while true {
-            let idle = try store.update { pool in
-                pool.slots.filter { slot in
-                    slot.owner == nil && pool.templates.contains {
-                        $0.udid == slot.template && $0.model == model && $0.runtime == runtime && Set($0.enable) == Set(enable)
-                    }
-                }.count
-            }
+            let shutDown = Set(try listDevices().filter { $0.state == "Shutdown" && $0.isAvailable }.map(\.udid))
+            let pool = try store.read()
+            let active = pool.template(model: model, runtime: runtime, enable: enable)
+            let matching = pool.slots.filter { $0.template == active?.udid && $0.owner == nil }
+            let idle = matching.filter { $0.ready == true && shutDown.contains($0.udid) }.count
             if idle >= count { return made }
+            // Prefer finishing a pending reset over paying for a new stock boot.
+            if let dirty = matching.first(where: { $0.ready != true && shutDown.contains($0.udid) }) {
+                if try settleOne(dirty.udid, store: store) { continue }
+                throw LeanSimError.invalid("A matching slot is busy. Retry prewarm shortly.")
+            }
             progress("Creating slot \(idle + 1) of \(count)")
             let session = try acquire(model: model, runtime: runtime, enable: enable, owner: "leansim-prewarm",
                                       options: options, store: store, reuseIdle: false)
@@ -368,20 +440,26 @@ extension Xcode {
     public func release(_ selector: String, lease: String? = nil, delete: Bool = false, deferSettle: Bool = false,
                         store: PoolStore = PoolStore(), checkpoints: CheckpointStore = CheckpointStore()) throws -> Session {
         let device = try listDevices(device: selector)[0]
-        return try store.update { pool in
+        let result = try store.update { pool in
             guard let index = pool.slots.firstIndex(where: { $0.udid == device.udid }) else {
                 throw LeanSimError.invalid("\(device.name) is not a pool device.")
             }
             let slot = pool.slots[index]
+            guard slot.transition == nil else { throw LeanSimError.invalid("Slot is busy. Retry shortly.") }
             if let lease, slot.lease != lease {
                 throw LeanSimError.invalid(slot.owner == nil ? "\(slot.name) is not acquired."
                     : "\(slot.name) is held by \(slot.owner ?? "another agent") under a different lease. Only its holder can release it.")
             }
             let sim = Simulator(xcode: self, udid: slot.udid)
-            if try sim.state() != "Shutdown" { try sim.shutdown() }
-            let orphan = !pool.templates.contains { $0.udid == slot.template }
+            let template = pool.templates.first { $0.udid == slot.template }
+            let orphan = template == nil
+            let reset = template.map { SlotReset(xcode: self, udid: slot.udid, template: $0, store: store) }
+            let state = try sim.state()
+            let verified = !delete && state == "Booted" && reset?.overridesVerified() == true
+            if state != "Shutdown" { try sim.shutdown() }
             // The next owner starts from the template; an old session's checkpoints would only take disk.
             try checkpoints.deleteAll(udid: slot.udid)
+            try SlotReset.clearSessionFiles(udid: slot.udid, state: store.directory)
             if delete || orphan {
                 try sim.delete()
                 pool.slots.remove(at: index)
@@ -390,52 +468,62 @@ extension Xcode {
                 pool.slots[index].acquired = nil
                 pool.slots[index].ready = false
                 pool.slots[index].lease = nil
-                if !deferSettle {
-                    try sim.settle(from: Simulator(xcode: self, udid: slot.template))
-                    pool.slots[index].ready = true
-                }
+                pool.slots[index].overridesVerified = verified
+                pool.slots[index].cleanup = nil
             }
-            let template = pool.templates.first { $0.udid == slot.template }
+            BaselineStore(state: store.directory).prune(keeping: Set(pool.slots.map(\.udid)))
             return Session(udid: slot.udid, name: slot.name, template: template?.name ?? slot.template,
                            owner: nil, acquired: nil, state: delete || orphan ? "Deleted" : "Shutdown")
         }
+        if !deferSettle && result.state == "Shutdown" {
+            _ = try settleOne(device.udid, store: store)
+        }
+        return result
     }
 
-    /// Resets and settles every idle slot that is not ready. Returns their UDIDs.
-    /// Each slot is claimed under the lock and settled outside it, so acquires of
-    /// other slots go ahead meanwhile.
+    /// Claim only the slot about to be reset. A dead process drops its flock,
+    /// allowing recovery without a timeout that could steal a slow live boot.
+    private func settleOne(_ id: String, store: PoolStore) throws -> Bool {
+        let generation = UUID().uuidString
+        let reservation = try store.update { pool -> (Pool.Slot, Pool.Template, FileLock)? in
+            guard let i = pool.slots.firstIndex(where: { $0.udid == id }) else { return nil }
+            let slot = pool.slots[i]
+            guard slot.owner == nil, slot.ready != true,
+                  let template = pool.templates.first(where: { $0.udid == slot.template }),
+                  let lock = try store.claim(id) else { return nil }
+            let state = try Simulator(xcode: self, udid: id).state()
+            guard state == "Shutdown" || slot.transition != nil else { return nil }
+            pool.slots[i].transition = "Resetting"
+            pool.slots[i].lease = generation
+            return (slot, template, lock)
+        }
+        guard let (slot, template, lock) = reservation else { return false }
+        defer { lock.unlock() }
+        let reset = SlotReset(xcode: self, udid: id, template: template, store: store)
+        let outcome = Result {
+            if slot.transition != nil, try reset.sim.state() != "Shutdown" { try reset.sim.shutdown() }
+            try reset.run(verified: slot.transition == nil ? slot.overridesVerified : false, clean: slot.cleanOverrides)
+        }
+        try store.update { pool in
+            guard let i = pool.slots.firstIndex(where: { $0.udid == id && $0.lease == generation }) else {
+                throw LeanSimError.invalid("Reset reservation expired.")
+            }
+            pool.slots[i].lease = nil
+            pool.slots[i].transition = nil
+            pool.slots[i].overridesVerified = nil
+            pool.slots[i].ready = (try? outcome.get()) != nil
+        }
+        try outcome.get()
+        return true
+    }
+
     @discardableResult
     public func settlePending(store: PoolStore = PoolStore()) throws -> [String] {
-        let claimed = try store.update { pool -> [Pool.Slot] in
-            let states = Dictionary(uniqueKeysWithValues: try listDevices().map { ($0.udid, $0.state) })
-            var picked: [Pool.Slot] = []
-            for i in pool.slots.indices {
-                let slot = pool.slots[i]
-                // A settler that died leaves its claim behind; take it over after 10 minutes.
-                let stale = slot.owner == Pool.settler && (slot.acquired ?? .distantPast) < Date(timeIntervalSinceNow: -600)
-                guard slot.owner == nil || stale, slot.ready != true, states[slot.udid] == "Shutdown",
-                      pool.templates.contains(where: { $0.udid == slot.template }) else { continue }
-                pool.slots[i].owner = Pool.settler
-                pool.slots[i].acquired = Date()
-                picked.append(pool.slots[i])
-            }
-            return picked
-        }
         var done: [String] = []
         var failure: Error?
-        for slot in claimed {
-            var ready = false
-            do {
-                try Simulator(xcode: self, udid: slot.udid).settle(from: Simulator(xcode: self, udid: slot.template))
-                ready = true
-                done.append(slot.udid)
-            } catch { failure = failure ?? error }
-            try store.update { pool in
-                guard let i = pool.slots.firstIndex(where: { $0.udid == slot.udid }) else { return }
-                pool.slots[i].owner = nil
-                pool.slots[i].acquired = nil
-                pool.slots[i].ready = ready
-            }
+        for slot in try store.read().slots where slot.owner == nil && slot.ready != true {
+            do { if try settleOne(slot.udid, store: store) { done.append(slot.udid) } }
+            catch { failure = failure ?? error }
         }
         if let failure { throw failure }
         return done
@@ -448,6 +536,9 @@ extension Xcode {
             guard pool.templates.contains(where: { $0.udid == device.udid }) else {
                 throw LeanSimError.invalid("\(device.name) is not a template.")
             }
+            guard !pool.slots.contains(where: { $0.template == device.udid && $0.transition != nil }) else {
+                throw LeanSimError.invalid("Template has busy slots. Retry after boot or reset.")
+            }
             var deleted = [device.udid]
             for slot in pool.slots where slot.template == device.udid && slot.owner == nil {
                 let sim = Simulator(xcode: self, udid: slot.udid)
@@ -458,6 +549,7 @@ extension Xcode {
             pool.slots.removeAll { deleted.contains($0.udid) }
             try Simulator(xcode: self, udid: device.udid).delete()
             pool.templates.removeAll { $0.udid == device.udid }
+            BaselineStore(state: store.directory).prune(keeping: Set(pool.slots.map(\.udid)))
             return deleted
         }
     }
@@ -466,15 +558,17 @@ extension Xcode {
     public func poolStatus(measure: Bool = false, meter: any MemoryMeasuring = FootprintMeter(),
                            store: PoolStore = PoolStore()) throws -> (templates: [Pool.Template], sessions: [Session]) {
         let devices = try listDevices()
-        let pool = try store.update { pool -> Pool in
-            pool.prune(existing: Set(devices.map(\.udid)))
-            return pool
-        }
+        // An inventory can predate a concurrent acquire. Never use it to prune a newer registry.
+        let pool = try store.read()
         let states = Dictionary(uniqueKeysWithValues: devices.map { ($0.udid, $0.state) })
         let names = Dictionary(uniqueKeysWithValues: pool.templates.map { ($0.udid, $0.name) })
         let sessions = pool.slots.map { slot -> Session in
             var session = Session(udid: slot.udid, name: slot.name, template: names[slot.template] ?? slot.template,
-                                  owner: slot.owner, acquired: slot.acquired, state: states[slot.udid] ?? "Missing")
+                                  owner: slot.owner, acquired: slot.acquired, state: slot.transition ?? states[slot.udid] ?? "Missing")
+            session.cleanup = slot.cleanup
+            if slot.cleanup == "pending", let acquired = slot.acquired, Date().timeIntervalSince(acquired) > 90 {
+                session.cleanup = "degraded"
+            }
             if measure, session.state == "Booted", let report = try? meter.measure(udid: slot.udid) {
                 session.footprintBytes = report.totalBytes
                 session.processCount = report.processCount

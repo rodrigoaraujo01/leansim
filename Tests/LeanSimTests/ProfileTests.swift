@@ -29,9 +29,10 @@ import Testing
     #expect(throws: LeanSimError.self) { try Profile(runtime: "iOS", candidates: ["system/a"]) }
 }
 
-@Test func iosProfileCategoriesCoverExactlyTheTiers() throws {
+@Test(arguments: ["ios-27.2", "ios-27.3"])
+func iosProfileCategoriesCoverExactlyTheTiers(name: String) throws {
     let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        .deletingLastPathComponent().appendingPathComponent("profiles/ios-27.2.json")
+        .deletingLastPathComponent().appendingPathComponent("profiles/\(name).json")
     let profile = try Profile(path: url.path)
     let labels = profile.categories.values.flatMap(\.labels)
     #expect(labels.sorted() == profile.labels(.aggressive).sorted())
@@ -50,6 +51,18 @@ import Testing
             #expect(profile.notes[label] != nil)
         }
     }
+}
+
+@Test func enableTakesCategoriesAndSingleServices() throws {
+    let json = """
+    {"runtime":"iOS","tiers":{"safe":["com.apple.healthd","com.apple.fitnessd"],"aggressive":["com.apple.chronod"]},
+     "categories":{"health":{"description":"Health","labels":["com.apple.healthd","com.apple.fitnessd"]},
+                   "widgets":{"description":"Widgets","labels":["com.apple.chronod"]}}}
+    """
+    let profile = try JSONDecoder().decode(Profile.self, from: Data(json.utf8))
+    #expect(try profile.enabledLabels(["com.apple.healthd"]) == ["com.apple.healthd"])
+    #expect(try profile.enabledLabels(["com.apple.healthd", "widgets"]) == ["com.apple.healthd", "com.apple.chronod"])
+    #expect(throws: LeanSimError.self) { try profile.enabledLabels(["com.apple.SpringBoard"]) }
 }
 
 @Test func invalidCategoryMembership() {
@@ -95,4 +108,23 @@ import Testing
     #expect(failures.contains(.init(label: "bad", action: "disable", code: 42)))
     let made = Set(calls.values[0])
     #expect(made == ["enable old", "disable bad", "disable com.test_A-1", "bootout com.test_A-1", "bootout loaded"])
+}
+
+@Test func userDomainIgnoresOverridesAndEndpoints() throws {
+    let listing = """
+    user/501 = {
+        services = {
+            0 - com.apple.loaded
+            123 0 com.apple.running
+        }
+        endpoints = {
+            0 M D com.apple.endpoint
+        }
+        disabled services = {
+            "com.apple.missing" => disabled
+        }
+    }
+    """
+    #expect(try Simulator.userServices(listing) == ["com.apple.loaded", "com.apple.running"])
+    #expect(throws: LeanSimError.self) { try Simulator.userServices("services = {") }
 }

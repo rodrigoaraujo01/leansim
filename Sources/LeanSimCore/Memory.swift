@@ -37,7 +37,7 @@ public struct MemoryReport: Codable, Sendable {
     }
 
     public var summary: String {
-        let mb = { (b: UInt64) in String(format: "%.0f MB", Double(b) / 1_048_576) }
+        let mb = { (b: UInt64) in String(format: "%.0f MiB", Double(b) / 1_048_576) }
         let top = processes.prefix(15).map { "  \(mb($0.bytes).leftPad(8))  \($0.name)" }
         let resident = residentBytes.map { ", \(mb($0)) resident" } ?? ""
         return (["\(udid): \(processCount) processes, \(mb(totalBytes)) footprint\(resident)"] + top).joined(separator: "\n")
@@ -55,30 +55,39 @@ public struct FootprintMeter: MemoryMeasuring {
     public init() {}
 
     public func measure(udid: String) throws -> MemoryReport {
-        let table = try ps.run(["-axo", "pid=,ppid=,command="]).text
-        let (pids, commands) = try Self.tree(of: udid, psOutput: table)
-        var sizes: [Int32: Sample] = [:]
-        // footprint takes many -p at once; batches keep the argument list sane.
-        for batch in stride(from: 0, to: pids.count, by: 40).map({ Array(pids[$0..<min($0 + 40, pids.count)]) }) {
-            // A process can exit between ps and footprint; footprint then fails for the
-            // whole batch, so fall back to one at a time.
-            if let out = try? footprint.run(["--swapped"] + batch.flatMap { ["-p", String($0)] }, timeout: 60) {
+        // An exit between ps and footprint invalidates the sum. Retry the entire
+        // tree, never aggregate different snapshots or publish a partial total.
+        let deadline = ProcessInfo.processInfo.systemUptime + 60
+        var coverage = ""
+        for _ in 0..<3 {
+            let remaining = deadline - ProcessInfo.processInfo.systemUptime
+            guard remaining > 0 else { break }
+            let table = try ps.run(["-axo", "pid=,ppid=,command="], timeout: remaining).text
+            let (pids, commands) = try Self.tree(of: udid, psOutput: table)
+            var sizes: [Int32: Sample] = [:]
+            for offset in stride(from: 0, to: pids.count, by: 40) {
+                let budget = deadline - ProcessInfo.processInfo.systemUptime
+                guard budget > 0 else { break }
+                let batch = pids[offset..<min(offset + 40, pids.count)]
+                let arguments = ["-f", "bytes", "--swapped"] + batch.flatMap { ["-p", String($0)] }
+                guard let out = try? footprint.run(arguments, timeout: budget) else { break }
                 sizes.merge(Self.parse(out.text)) { $1 }
-            } else {
-                for pid in batch {
-                    if let out = try? footprint.run(["--swapped", "-p", String(pid)], timeout: 30) {
-                        sizes.merge(Self.parse(out.text)) { $1 }
-                    }
-                }
             }
+            coverage = "\(sizes.count)/\(pids.count)"
+            guard Self.complete(pids, sizes: sizes) else { continue }
+            let rows = sizes.map { pid, value in
+                MemoryReport.Process(pid: pid, name: value.name, path: Self.relativePath(commands[pid] ?? ""),
+                                     bytes: value.footprint, residentBytes: value.resident)
+            }.sorted { $0.bytes > $1.bytes }
+            let resident = rows.allSatisfy { $0.residentBytes != nil } ? rows.reduce(0) { $0 + ($1.residentBytes ?? 0) } : nil
+            return MemoryReport(udid: udid, processCount: pids.count, totalBytes: rows.reduce(0) { $0 + $1.bytes },
+                                residentBytes: resident, processes: rows)
         }
-        let rows = sizes.map { pid, value in
-            MemoryReport.Process(pid: pid, name: value.name, path: Self.relativePath(commands[pid] ?? ""),
-                                 bytes: value.footprint, residentBytes: value.resident)
-        }.sorted { $0.bytes > $1.bytes }
-        let resident = rows.allSatisfy { $0.residentBytes != nil } ? rows.reduce(0) { $0 + ($1.residentBytes ?? 0) } : nil
-        return MemoryReport(udid: udid, processCount: pids.count, totalBytes: rows.reduce(0) { $0 + $1.bytes },
-                            residentBytes: resident, processes: rows)
+        throw LeanSimError.invalid("Incomplete footprint sample (\(coverage) processes). Retry when the device settles.")
+    }
+
+    static func complete(_ pids: [Int32], sizes: [Int32: Sample]) -> Bool {
+        !pids.isEmpty && Set(pids) == Set(sizes.keys)
     }
 
     /// The device's launchd_sim and all its descendants.

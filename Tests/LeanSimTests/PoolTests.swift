@@ -19,6 +19,8 @@ private func template(_ udid: String, enable: [String] = []) -> Pool.Template {
     #expect(pool.template(model: "iPhone SE", runtime: runtime, enable: []) == nil)
     #expect(Pool.templateName(model: "iPhone 18 Pro", runtime: runtime, enable: ["widgets", "media"])
             == "leansim-template iPhone 18 Pro iOS-27-2 media+widgets")
+    #expect(Pool.templateName(model: "iPhone SE", runtime: runtime, enable: ["widgets", "com.apple.healthd"])
+        == "leansim-template iPhone SE iOS-27-2 healthd+widgets")
     #expect(Pool.templateName(model: "iPhone SE", runtime: runtime, enable: []) == "leansim-template iPhone SE iOS-27-2 lean")
 }
 
@@ -80,4 +82,87 @@ private func template(_ udid: String, enable: [String] = []) -> Pool.Template {
     let dispatcher = Dispatcher(xcode: Xcode(developerDir: "/fake", executable: "/usr/bin/false"))
     #expect(dispatcher.call("acquire", ["model": "iPhone 18 Pro", "runtime": "x"]).isError == true)
     #expect(dispatcher.call("acquire", ["device": "x", "model": "a", "runtime": "b", "owner": "c"]).isError == true)
+}
+
+@Test func staleInventoryNeverPrunesANewLease() throws {
+    try withDirectory { dir in
+        let store = PoolStore(directory: dir)
+        let fake = dir.appendingPathComponent("simctl")
+        try Data("#!/bin/sh\necho '{\"devices\":{}}'\n".utf8).write(to: fake)
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: fake.path)
+        let xcode = Xcode(developerDir: "/fake", executable: fake.path)
+        try store.update {
+            $0.templates = [template("T")]
+            $0.slots = [Pool.Slot(udid: "S", name: "new", template: "T", owner: "agent", lease: "secret")]
+            $0.managed = ["M"]
+        }
+        let before = try store.read()
+        let result = try xcode.poolStatus(store: store)
+        #expect(result.sessions.first?.state == "Missing")
+        #expect(result.sessions.first?.lease == nil)
+        #expect(try store.read() == before)
+    }
+}
+
+@Test func bootAdmissionRejectsPressureUnknownAndLowDisk() throws {
+    let ample: Int64 = 10_000_000_000
+    try BootAdmission(available: 35, pressure: 1, diskBytes: ample).check(minimum: 20)
+    for sample in [BootAdmission(available: 35, pressure: 2, diskBytes: ample),
+                   BootAdmission(available: nil, pressure: 1, diskBytes: ample),
+                   BootAdmission(available: 90, pressure: nil, diskBytes: ample),
+                   BootAdmission(available: 90, pressure: 1, diskBytes: 1024),
+                   BootAdmission(available: 19, pressure: 1, diskBytes: ample)] {
+        #expect(throws: LeanSimError.self) { try sample.check(minimum: 20) }
+    }
+}
+
+@Test func bootPermitIsExclusiveAndReleasedAfterFailure() throws {
+    try withDirectory { dir in
+        let url = dir.appendingPathComponent("lock")
+        #expect(throws: LeanSimError.self) {
+            try BootAdmission.serialized(at: url) {
+                try BootAdmission.serialized(at: url, timeout: 0) {}
+            }
+        }
+        try BootAdmission.serialized(at: url, timeout: 0) {}
+    }
+}
+
+@Test func activeSnapshotCannotBeStolenOrReleased() throws {
+    try withDirectory { dir in
+        let id = "AA000000-0000-0000-0000-000000000001"
+        let store = PoolStore(directory: dir)
+        let fake = dir.appendingPathComponent("simctl")
+        try Data("#!/bin/sh\ncat '\(fixture.path)'\n".utf8).write(to: fake)
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: fake.path)
+        let xcode = Xcode(developerDir: "/fake", executable: fake.path)
+        let lock = try #require(try store.claim(id))
+        defer { lock.unlock() }
+        try store.update { pool in
+            pool.templates = [template("T")]
+            var slot = Pool.Slot(udid: id, name: "busy", template: "T", lease: "reservation")
+            slot.transition = "Resetting"
+            pool.slots = [slot]
+        }
+        let before = try store.read()
+        #expect(before.idleSlot(of: "T", isShutdown: { _ in true }) == nil)
+        #expect(try xcode.settlePending(store: store).isEmpty)
+        #expect(throws: LeanSimError.self) { try xcode.release(id, store: store) }
+        #expect(try xcode.poolStatus(store: store).sessions.first?.state == "Resetting")
+        #expect(try store.read() == before)
+        lock.unlock()
+        let recovered = try #require(try store.claim(id))
+        recovered.unlock()
+    }
+}
+
+@Test func refreshPublishesOnlyOneReplacementAndKeepsExistingLeases() throws {
+    var pool = Pool()
+    try pool.publish(template("A"), replacing: nil)
+    pool.slots = [Pool.Slot(udid: "S", name: "active", template: "A", owner: "user", lease: "private")]
+    try pool.publish(template("B"), replacing: "A")
+    #expect(throws: LeanSimError.self) { try pool.publish(template("C"), replacing: "A") }
+    #expect(pool.templates.count == 2 && pool.templates.first?.retired == true)
+    #expect(pool.template(model: template("A").model, runtime: template("A").runtime, enable: [])?.udid == "B")
+    #expect(pool.slots.first?.lease == "private")
 }
