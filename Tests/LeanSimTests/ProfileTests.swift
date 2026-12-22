@@ -128,3 +128,27 @@ func iosProfileCategoriesCoverExactlyTheTiers(name: String) throws {
     #expect(try Simulator.userServices(listing) == ["com.apple.loaded", "com.apple.running"])
     #expect(throws: LeanSimError.self) { try Simulator.userServices("services = {") }
 }
+
+@Test func servicesAreKnownByTheirShortNames() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    for name in ["ios-27.2", "ios-27.3"] {
+        let path = root.appendingPathComponent("profiles/\(name).json").path
+        let profile = try Profile(path: path)
+        #expect(try profile.resolve(["healthd", "com.apple.chronod", "widgets"]) == ["com.apple.healthd", "com.apple.chronod", "widgets"])
+        #expect(try profile.enabledLabels(["healthd"]) == ["com.apple.healthd"])
+        #expect(throws: LeanSimError.self) { try profile.resolve(["nonsense"]) }
+        // A category must never share a service's short name.
+        for category in profile.categories.keys {
+            #expect(!profile.labels(.aggressive).contains("com.apple." + category))
+        }
+
+        var pool = Pool()
+        pool.templates = [Pool.Template(udid: "T", name: "t", model: "m", runtime: profile.runtime, profile: path, tier: .aggressive,
+                                        enable: ["com.apple.chronod", "com.apple.healthd"], created: Date())]
+        #expect(pool.template(model: "m", runtime: profile.runtime, enable: ["healthd", "chronod"])?.udid == "T")
+        #expect(pool.template(model: "m", runtime: profile.runtime, enable: ["healthd"]) == nil)
+        let missing = pool.missingTemplate(model: "m", runtime: profile.runtime, enable: ["healthd"]).description
+        #expect(missing.contains("--enable com.apple.healthd") && missing.contains("m [com.apple.chronod, com.apple.healthd]"))
+        #expect(pool.missingTemplate(model: "m", runtime: profile.runtime, enable: ["nonsense"]).description.hasPrefix("Unknown"))
+    }
+}

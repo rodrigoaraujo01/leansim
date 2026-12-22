@@ -6,7 +6,10 @@ import Testing
 
 private struct FakeDriver: InputDriver {
     func send(_ input: Input) throws {
-        guard case .tap(.point(12, 5.5)) = input else { throw LeanSimError.invalid("Unexpected input") }
+        switch input {
+        case .tap(.point(12, 5.5)), .press(.point(12, 5.5), seconds: 1.5): return
+        default: throw LeanSimError.invalid("Unexpected input")
+        }
     }
     func uiTree(timeout: Double) throws -> Data { Data("[]".utf8) }
 }
@@ -43,11 +46,21 @@ private struct FakeDriver: InputDriver {
         #expect(result.content == [.text(text: "launched BB000000-0000-0000-0000-000000000002 a.b -test value\nUnknown app · 0×0",
                                          annotations: nil, _meta: nil)])
         #expect(dispatcher.call("tap", ["device": "Unique", "x": 12, "y": 5.5]).isError == false)
+        #expect(dispatcher.call("tap", ["device": "Unique", "x": 12, "y": 5.5, "hold": 1.5]).isError == false)
+        for hold: Value in [0, 11, "long"] {
+            #expect(dispatcher.call("tap", ["device": "Unique", "x": 12, "y": 5.5, "hold": hold]).isError == true)
+        }
         #expect(dispatcher.call("tap", ["device": "Unique", "id": "a", "label": "b"]).isError == true)
         #expect(dispatcher.call("ui_tree", ["device": "Unique"]).content == [.text(text: "[]", annotations: nil, _meta: nil)])
         #expect(dispatcher.call("delete", ["device": "Twin"]).isError == true)
         #expect(dispatcher.call("boot", [:]).isError == true)
         #expect(dispatcher.call("set_locale", ["device": "Unique"]).isError == true)
+        // Both spellings of a locale pass; what is missing is the template.
+        func acquire(_ locale: String) -> String {
+            "\(dispatcher.call("acquire", ["model": "m", "runtime": "r", "owner": "o", "locale": .string(locale)]).content)"
+        }
+        #expect(acquire("en_US") == acquire("en-US") && acquire("en-US").contains("No template"))
+        #expect(!acquire("English (US)").contains("No template"))
         #expect(dispatcher.call("launch", ["device": "Unique", "bundle": "a.b", "env": ["x": 5]]).isError == true)
         #expect(dispatcher.call("memory", ["device": "Unique"]).isError == true)
         // The same device under --allow-any-device, and an unmanaged one.
@@ -58,7 +71,9 @@ private struct FakeDriver: InputDriver {
     }
 }
 
-@Test func createProfiledDeviceAndReset() throws {
+// It boots through the real admission check, which refuses while this Mac is short of memory.
+@Test(.enabled(if: HostMemory.pressure == 1, "Needs normal host memory pressure"))
+func createProfiledDeviceAndReset() throws {
     try withDirectory { dir in
         let command = dir.appendingPathComponent("xcrun")
         let profile = dir.appendingPathComponent("profile.json")

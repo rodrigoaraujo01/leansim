@@ -22,6 +22,8 @@ public enum HardwareButton: String, Sendable, CaseIterable {
 
 public enum Input: Sendable {
     case tap(TapTarget)
+    /// A long press.
+    case press(TapTarget, seconds: Double)
     case swipe(startX: Double, startY: Double, endX: Double, endY: Double, duration: Double)
     case type(String)
     case button(HardwareButton)
@@ -54,9 +56,13 @@ public protocol InputDriver: Sendable {
     func uiTree(timeout: Double) throws -> Data
     /// The same tree, already parsed.
     func uiTreeObject(timeout: Double) throws -> Any
+    /// Runs `body` with a way to ask what is at a point. Nil when the driver has none.
+    func withHitTest<T>(_ body: (HitTest) throws -> T) throws -> T?
 }
 
 extension InputDriver {
+    public func withHitTest<T>(_ body: (HitTest) throws -> T) throws -> T? { nil }
+
     public func uiTreeObject(timeout: Double) throws -> Any {
         try JSONSerialization.jsonObject(with: uiTree(timeout: timeout))
     }
@@ -70,6 +76,10 @@ extension InputDriver {
         catch let error as LeanSimError {
             // Status -1: the tool could not be started.
             if case .command(_, -1, _) = error { throw InputError.notSent(error.description) }
+            // AXe resolves an id before it touches anything.
+            if case .command(_, _, let stderr) = error, stderr.contains("No accessibility element matched") {
+                throw InputError.notSent("Nothing on screen has that id. Call screen to see what is there.")
+            }
             throw InputError.uncertain(error.description)
         }
         catch { throw InputError.uncertain(error.localizedDescription) }
@@ -95,10 +105,10 @@ public struct AXe: InputDriver {
     public func send(_ input: Input) throws {
         let args: [String]
         switch input {
-        case .tap(.point(let x, let y)): args = ["tap", "-x", String(x), "-y", String(y)]
-        case .tap(.checkBox(let x, let y)): args = ["tap", "-x", String(x), "-y", String(y), "--hold", "0.15"]
-        case .tap(.id(let id)): args = ["tap", "--id=\(id)"]
-        case .tap(.label(let label)): args = ["tap", "--label=\(label)"]
+        case .tap(let target): args = Self.tap(target)
+        case .press(let target, let seconds):
+            guard seconds > 0, seconds <= 10 else { throw LeanSimError.invalid("A press lasts up to 10 seconds.") }
+            args = Self.tap(target, hold: seconds)
         case let .swipe(x, y, endX, endY, duration):
             guard duration.isFinite && duration > 0 else { throw LeanSimError.invalid("Duration must be positive.") }
             args = ["swipe", "--start-x", String(x), "--start-y", String(y),
@@ -109,5 +119,19 @@ public struct AXe: InputDriver {
         case .button(let button): args = ["button", button.rawValue]
         }
         _ = try command.run(args + ["--udid", udid])
+    }
+
+    static func tap(_ target: TapTarget, hold: Double? = nil) -> [String] {
+        var hold = hold
+        var args = ["tap"]
+        switch target {
+        case .point(let x, let y): args += ["-x", String(x), "-y", String(y)]
+        case .checkBox(let x, let y):
+            args += ["-x", String(x), "-y", String(y)]
+            hold = hold ?? 0.15
+        case .id(let id): args.append("--id=\(id)")
+        case .label(let label): args.append("--label=\(label)")
+        }
+        return args + (hold.map { ["--hold", String($0)] } ?? [])
     }
 }

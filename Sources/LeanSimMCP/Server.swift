@@ -80,7 +80,7 @@ struct Dispatcher: Sendable {
             options.earlyAccess = args["early_access"]?.boolValue ?? false
             let session = try xcode.acquire(model: string("model"), runtime: string("runtime"),
                                             enable: args["enable"]?.arrayValue?.compactMap(\.stringValue) ?? [],
-                                            owner: string("owner"), options: options, store: store)
+                                            locale: args["locale"]?.stringValue, owner: string("owner"), options: options, store: store)
             return try text(String(decoding: JSONEncoder.iso.encode(session), as: UTF8.self))
         }
         if name == "pool" {
@@ -235,17 +235,19 @@ struct Dispatcher: Sendable {
                                     timeout: number("timeout") ?? 10)
         case "tap":
             let agent = try loop()
+            let hold = number("hold")
+            let selectors = args.keys.filter { !$0.hasPrefix("expect_") && $0 != "hold" }.count
             if let ref = args["ref"]?.stringValue {
-                guard args.keys.filter({ !$0.hasPrefix("expect_") }).count == 2 else { throw LeanSimError.invalid("Use ref alone.") }
-                return try text(agent.observe { try agent.tap(ref: ref, expecting: expected) })
+                guard selectors == 2 else { throw LeanSimError.invalid("Use ref alone.") }
+                return try text(agent.observe { try agent.tap(ref: ref, hold: hold, expecting: expected) })
             }
             if let label = args["label"]?.stringValue {
-                guard args.keys.filter({ !$0.hasPrefix("expect_") }).count == 2 else { throw LeanSimError.invalid("Use label alone.") }
-                return try text(agent.observe { try agent.tap(label: label, expecting: expected) })
+                guard selectors == 2 else { throw LeanSimError.invalid("Use label alone.") }
+                return try text(agent.observe { try agent.tap(label: label, hold: hold, expecting: expected) })
             }
             let target = try TapTarget(x: number("x"), y: number("y"), id: args["id"]?.stringValue,
                                        label: args["label"]?.stringValue)
-            return try text(agent.observe { try agent.perform(.tap(target), expecting: expected) })
+            return try text(agent.observe { try agent.perform(hold.map { .press(target, seconds: $0) } ?? .tap(target), expecting: expected) })
         case "swipe":
             guard let x = number("start_x"), let y = number("start_y"),
                   let endX = number("end_x"), let endY = number("end_y") else {

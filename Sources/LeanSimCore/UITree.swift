@@ -32,7 +32,21 @@ extension InputDriver {
             }) { return true }
             return node.values.contains(where: matches)
         }
-        try waitForTree(timeout: timeout, matches: matches)
+        func now() -> Double { ProcessInfo.processInfo.systemUptime }
+        let deadline = now() + timeout
+        var checked = -Double.infinity
+        try waitForTree(timeout: timeout) { tree in
+            if matches(tree) { return true }
+            // Another process's view is not in the tree (see `RemoteView`). Looking for one costs
+            // more than a read, so not every time.
+            guard now() - checked >= 1, let screen = try? Screen(tree: tree) else { return false }
+            defer { checked = now() }
+            return addingRemoteView(to: screen, timeout: max(1, min(5, deadline - now()))).elements.contains { element in
+                guard element.isRemote else { return false }
+                if let id { return element.id == id }
+                return [element.label, element.value].contains { $0?.localizedCaseInsensitiveContains(text ?? "") == true }
+            }
+        }
     }
 
     func waitForTree(timeout: Double, matches: (Any) -> Bool) throws {

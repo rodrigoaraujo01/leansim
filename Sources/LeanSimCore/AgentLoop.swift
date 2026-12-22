@@ -56,6 +56,8 @@ public struct AgentLoop: Sendable {
     /// Seconds between the snapshots compared to decide the screen has settled.
     var interval = 0.3
     var settleTimeout = 4.0
+    /// How long a tap waits for a moving target, such as a row in a list still scrolling.
+    var steadyTimeout = 5.0
     /// Per-read ceiling. Settling also caps the first read by the remaining budget.
     var readTimeout = 15.0
     /// Apps this loop replaced by relaunching them: their exit is no crash.
@@ -86,6 +88,36 @@ public struct AgentLoop: Sendable {
         let budget = min(readTimeout, deadline - now)
         guard budget > 0 else { throw LeanSimError.timedOut(tool: "screen", stderr: "") }
         return try Screen(tree: driver.uiTreeObject(timeout: budget))
+    }
+
+    /// One snapshot, with any view of another process that is on it.
+    private func look() throws -> Screen { try driver.addingRemoteView(to: read()) }
+
+    /// The element `find` picks on `first`, once it stops moving: a tap sent while a list
+    /// scrolls lands where the element was, and one not there yet may be about to appear.
+    /// No wait if it is where the last settled screen had it.
+    private func steady(_ first: Screen, _ find: (Screen) throws -> Screen.Element) throws -> Screen.Element {
+        var screen = first
+        var found = Result { try find(first) }
+        if case .success(let element) = found,
+           element.isRemote || cache.load(udid)?.element(key: element.key)?.frame == element.frame { return element }
+        // Another process's view does not scroll in this tree, so there is nothing to wait for.
+        guard !first.hasRemoteView else { return try found.get() }
+        let deadline = now + steadyTimeout
+        while now < deadline {
+            pause(until: deadline)
+            let next = try read()
+            let same: Bool
+            let again = Result { try find(next) }
+            switch (found, again) {
+            case (.success(let a), .success(let b)): same = a.frame == b.frame
+            case (.failure, .failure): same = next.elements == screen.elements
+            default: same = false
+            }
+            (screen, found) = (next, again)
+            if same { break }
+        }
+        return try found.get()
     }
 
     private func pause(until deadline: Double) {
@@ -171,12 +203,22 @@ public struct AgentLoop: Sendable {
             stable = next == last
             last = next
             met = expecting?.matches(last) ?? true
+            // What is expected may be in another process's view, which the tree leaves out.
+            if stable, !met, let expecting {
+                let full = driver.addingRemoteView(to: last)
+                if expecting.matches(full) {
+                    try cache.save(full, udid: udid)
+                    return full
+                }
+            }
         }
+        last = driver.addingRemoteView(to: last)
+        if let expecting, !met { met = expecting.matches(last) }
         try cache.save(last, udid: udid)
         let seconds = String(format: "%g", budget)
         if let expecting, !met {
             last.warning = "\"\(expecting.text ?? expecting.id ?? "")\" did not appear within \(seconds) s."
-        } else if !stable {
+        } else if !stable, last.warning == nil {
             last.warning = "Not confirmed settled within \(seconds) s; this is the last screen read."
         }
         return last
@@ -207,40 +249,51 @@ public struct AgentLoop: Sendable {
         guard let wanted = previous.element(ref: ref) else {
             throw LeanSimError.invalid("\(ref) is not on the last screen (refs e1–e\(previous.elements.compactMap(\.ref).count)).")
         }
-        let now = try read()
-        guard let element = now.element(key: wanted.key) else {
-            try cache.save(now, udid: udid)
+        var current = try wanted.isRemote ? look() : read()
+        do {
+            return try steady(current) { screen in
+                current = screen
+                guard let element = screen.element(key: wanted.key) else { throw LeanSimError.invalid("Not found.") }
+                return element
+            }
+        } catch LeanSimError.invalid {
+            if !current.hasRemoteView { current = driver.addingRemoteView(to: current) }
+            try cache.save(current, udid: udid)
             throw LeanSimError.invalid("\(ref) (\(Screen.word(wanted.role)) \"\(wanted.label ?? "")\") is no longer on screen. "
-                + "Current screen:\n\(now.compact)")
+                + "Current screen:\n\(current.compact)")
         }
-        return element
     }
 
-    public func tap(ref: String, expecting: ScreenExpectation? = nil) throws -> Screen {
+    /// `hold` makes it a long press of that many seconds.
+    public func tap(ref: String, hold: Double? = nil, expecting: ScreenExpectation? = nil) throws -> Screen {
         let element = try beforeInput { try locate(ref) }
         guard element.enabled else { throw LeanSimError.invalid("\(ref) is disabled.") }
-        return try tap(element, expecting: expecting)
+        return try tap(element, hold: hold, expecting: expecting)
     }
 
     /// Taps the element labelled `label` on the current screen, resolved the way the screen
     /// lists it rather than by AXe, which also counts a control's inner text and hidden layers.
-    public func tap(label: String, expecting: ScreenExpectation? = nil) throws -> Screen {
+    public func tap(label: String, hold: Double? = nil, expecting: ScreenExpectation? = nil) throws -> Screen {
         let element = try beforeInput {
-            let current = try read()
-            try cache.save(current, udid: udid)
-            return try current.element(label: label)
+            var current = try look()
+            // Whatever happens, refs in the error or for the next call are those of this screen.
+            defer { try? cache.save(current, udid: udid) }
+            return try steady(current) { screen in
+                current = screen
+                return try screen.element(label: label)
+            }
         }
         guard element.enabled else {
             throw LeanSimError.invalid("\(element.ref ?? "\"\(label)\"") (\(Screen.word(element.role)) \"\(element.label ?? "")\") is disabled.")
         }
-        return try tap(element, expecting: expecting)
+        return try tap(element, hold: hold, expecting: expecting)
     }
 
-    func tap(_ element: Screen.Element, expecting: ScreenExpectation? = nil) throws -> Screen {
+    func tap(_ element: Screen.Element, hold: Double? = nil, expecting: ScreenExpectation? = nil) throws -> Screen {
         let (x, y) = element.frame.center
         // A brief press registers on Settings switches that ignore AXe's default tap.
         let target: TapTarget = element.role == "CheckBox" ? .checkBox(x.rounded(), y.rounded()) : .point(x.rounded(), y.rounded())
-        return try perform(.tap(target), expecting: expecting)
+        return try perform(hold.map { .press(target, seconds: $0) } ?? .tap(target), expecting: expecting)
     }
 
     /// Types into the focused field, or into `ref` after tapping it.

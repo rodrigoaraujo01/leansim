@@ -93,7 +93,7 @@ Dead ends:
 - **Templates, a pool and checkpoints.** Boot admission checks memory pressure and disk headroom, and pool admission also checks available memory.
 - **`run-app` and `capture`.** Build once, install on several devices, and take screenshots across locales, appearances and text sizes.
 - **An MCP server (36 tools).**
-  - Reads: a compact `screen` with element refs, alerts, logs (including the app's stdout and stderr) and crash reports.
+  - Reads: a compact `screen` with element refs, including views from other processes such as the Health and share sheets, alerts, logs (including the app's stdout and stderr) and crash reports.
   - Actions return the settled screen afterwards.
   - Setup tools work without the UI: settings, permissions, app container data and app reset.
 

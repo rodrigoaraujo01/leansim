@@ -345,17 +345,19 @@ struct Tap: ParsableCommand {
     @Option var y: Double?
     @Option var id: String?
     @Option var label: String?
+    @Option(help: "Seconds to keep pressing, up to 10: a long press opens context menus and Home Screen editing.") var hold: Double?
     func run() throws {
         let sim = try Xcode().simulator(target.device)
         let loop = try AgentLoop(udid: sim.udid, driver: AXe(simulator: sim))
         let screen: Screen
         if let ref {
             guard x == nil, y == nil, id == nil, label == nil else { throw ValidationError("Use --ref alone.") }
-            screen = try loop.tap(ref: ref, expecting: expected.value())
+            screen = try loop.tap(ref: ref, hold: hold, expecting: expected.value())
         } else if let label, x == nil, y == nil, id == nil {
-            screen = try loop.tap(label: label, expecting: expected.value())
+            screen = try loop.tap(label: label, hold: hold, expecting: expected.value())
         } else {
-            screen = try loop.perform(.tap(TapTarget(x: x, y: y, id: id, label: label)), expecting: expected.value())
+            let target = try TapTarget(x: x, y: y, id: id, label: label)
+            screen = try loop.perform(hold.map { .press(target, seconds: $0) } ?? .tap(target), expecting: expected.value())
         }
         try target.output.printResult(screen, human: screen.compact)
     }

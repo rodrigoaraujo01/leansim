@@ -35,7 +35,8 @@ extension Simulator {
         let domain = ".GlobalPreferences"
         let languages = try? xcode.simctl(["spawn", udid, "defaults", "read", domain, "AppleLanguages"]).text
         let locale = try? xcode.simctl(["spawn", udid, "defaults", "read", domain, "AppleLocale"]).text
-        if languages?.filter({ !$0.isWhitespace }) == "(en)", locale == "en_US" { return false }
+        // en-US is what `--locale en-US` writes; changing it to en would cost a reboot.
+        if ["(en)", "(\"en-US\")"].contains(languages?.filter { !$0.isWhitespace }), locale == "en_US" { return false }
         try writeDefault(domain, "AppleLanguages", ["-array", "en"])
         try writeDefault(domain, "AppleLocale", ["-string", "en_US"])
         return true
@@ -152,12 +153,13 @@ extension Simulator {
                 try axe.waitFor(id: "TabBarItemTitle", timeout: 30)
                 try axe.send(.tap(.id("TabBarItemTitle")))
                 // iOS 27.2 edits in a field with id URL. iOS 27.3 shows its search
-                // screen instead, and its editing field has no id.
+                // screen instead, and its editing field has no id. That can open with
+                // an address in it, and then only the cancel button tells.
                 var namedField = false
                 try axe.waitForTree(timeout: 15) { tree in
                     let ids = nodes(tree).compactMap { $0["AXUniqueId"] as? String }
                     namedField = ids.contains("URL")
-                    return namedField || ids.contains("UniversalSearchFirstTimeExperienceView") || ids.contains("VoiceSearchButton")
+                    return namedField || ["UniversalSearchFirstTimeExperienceView", "VoiceSearchButton", "CancelBarItemButton"].contains(where: ids.contains)
                 }
                 try axe.send(.type("about:blank"))
                 if namedField {

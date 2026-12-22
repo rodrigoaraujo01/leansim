@@ -65,7 +65,7 @@ struct ToolSpec: Sendable {
         let number: Value = ["type": "number"]
         let tier: Value = ["type": "string", "enum": ["safe", "aggressive"]]
         let enable: Value = ["type": "array", "items": string,
-                             "description": "Feature categories or single service labels (com.apple.healthd) to keep enabled. Use profile action categories to list them."]
+                             "description": "Feature categories or single services (com.apple.healthd or healthd) to keep enabled. Use profile action categories to list them."]
         let bundle = ["bundle": string]
         return [
             ToolSpec("list_devices", "List simulators, optionally filtering by device."),
@@ -80,6 +80,7 @@ struct ToolSpec: Sendable {
             ToolSpec("acquire", "Get a lean simulator of your own, booted from a ready slot or newly provisioned. Needs a template for the model, runtime and enabled categories (leansim template create). Returns the device's UDID and a lease; release it with that lease when done.", [
                 "model": ["type": "string", "minLength": 1, "description": "Device type name, e.g. iPhone 18 Pro"],
                 "runtime": string, "enable": enable,
+                "locale": ["type": "string", "pattern": "^[a-z]{2,3}([-_][A-Za-z0-9]{2,8})*$", "description": "Language and region for this session, e.g. en-US. Default: the template's"],
                 "early_access": ["type": "boolean", "description": "Return after the Home Screen is readable. Keep this MCP server running until pool reports cleanup verified. Default false."],
                 "owner": ["type": "string", "minLength": 1, "description": "Who holds the device, shown in pool"],
             ], required: ["model", "runtime", "owner"]),
@@ -125,7 +126,7 @@ struct ToolSpec: Sendable {
                 "appearance": ["type": "string", "enum": ["light", "dark"]],
                 "content_size": ["type": "string", "enum": .array(Simulator.contentSizes.map { .string($0) })],
                 "increase_contrast": ["type": "boolean"], "reduce_motion": ["type": "boolean"],
-                "locale": ["type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"],
+                "locale": ["type": "string", "pattern": "^[a-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"],
                 "status_bar": ["type": "string", "enum": ["clean", "clear"], "description": "clean: 9:41, full bars, charged"],
                 "location": ["type": "string", "description": "latitude,longitude, or clear"],
             ]),
@@ -150,11 +151,12 @@ struct ToolSpec: Sendable {
             ToolSpec("wait_for", "Wait for text (case-insensitive substring) or an exact accessibility id. Timeout in seconds (default 10).", [
                 "text": string, "id": string, "timeout": number,
             ]),
-            ToolSpec("screen", "The settled screen: one line per element, interactive ones with a ref (e1, e2…) to pass to tap or type. About 1 KB, against 250 KB for ui_tree. screenshot adds a PNG at 0.5 scale.", [
+            ToolSpec("screen", "The settled screen: one line per element, interactive ones with a ref (e1, e2…) to pass to tap or type. About 1 KB, against 250 KB for ui_tree. Includes views from other processes (Health and share sheets, widget settings, web pages), which ui_tree omits; small items in those can be missing. screenshot adds a PNG at 0.5 scale.", [
                 "screenshot": ["type": "boolean"],
             ]),
-            ToolSpec("tap", "Tap a ref from the last screen (preferred), or x and y in points, an accessibility id, or a label: matched on the screen as listed (exact, then ignoring case and accents, then the only element containing it). Returns the settled screen.", [
+            ToolSpec("tap", "Tap a ref from the last screen (preferred), or x and y in points, an accessibility id, or a label: matched on the screen as listed (exact, then ignoring case and accents, then the only element containing it). hold makes it a long press, e.g. 1 second to open a context menu or edit the Home Screen. Returns the settled screen.", [
                 "ref": ["type": "string", "pattern": "^e[0-9]+$"], "x": number, "y": number, "id": string, "label": string,
+                "hold": ["type": "number", "exclusiveMinimum": 0, "maximum": 10],
             ]),
             ToolSpec("swipe", "Swipe between points. Duration in seconds (default 1). Returns the settled screen.", [
                 "start_x": number, "start_y": number, "end_x": number, "end_y": number, "duration": number,

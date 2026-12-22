@@ -23,6 +23,8 @@ public struct Pool: Codable, Sendable {
         public let created: Date
         /// Superseded templates and their slots remain available for inspection and explicit deletion.
         public var retired: Bool?
+        /// The language and region it was made with; nil when it took the Mac's.
+        public var locale: String?
     }
 
     public struct Slot: Codable, Sendable, Equatable {
@@ -63,7 +65,29 @@ public struct Pool: Codable, Sendable {
 
     /// The template for a model, runtime and set of enabled categories.
     public func template(model: String, runtime: String, enable: [String]) -> Template? {
-        templates.first { $0.retired != true && $0.model == model && $0.runtime == runtime && Set($0.enable) == Set(enable) }
+        let wanted = Set(enable.map(Self.shortName))
+        return templates.first {
+            $0.retired != true && $0.model == model && $0.runtime == runtime && Set($0.enable.map(Self.shortName)) == wanted
+        }
+    }
+
+    /// A service's label without `com.apple.`, as template names show it.
+    static func shortName(_ name: String) -> String {
+        name.hasPrefix("com.apple.") ? String(name.dropFirst("com.apple.".count)) : name
+    }
+
+    /// Why nothing matched: a name no profile knows, or the templates there are.
+    func missingTemplate(model: String, runtime: String, enable: [String]) -> LeanSimError {
+        let others = templates.filter { $0.retired != true && $0.runtime == runtime }
+        var names = enable
+        for profile in others.lazy.compactMap({ try? Profile(path: $0.profile) }).prefix(1) {
+            do { names = try profile.resolve(enable) } catch { return error as? LeanSimError ?? .invalid(String(describing: error)) }
+        }
+        let available = others.map { "\($0.model) [\($0.enable.sorted().joined(separator: ", "))]" }
+        return .invalid("No template for \(model) on \(runtime) with [\(names.sorted().joined(separator: ", "))]. "
+            + "Templates on this runtime: \(available.isEmpty ? "none" : available.joined(separator: "; ")). "
+            + "Use one of those, or create this one (~6 minutes): leansim template create --model \"\(model)\" --runtime \(runtime) --profile <path>"
+            + names.map { " --enable \($0)" }.joined())
     }
 
     /// Publish only if the active template has not changed during priming.
@@ -96,7 +120,7 @@ public struct Pool: Codable, Sendable {
     }
 
     static func templateName(model: String, runtime: String, enable: [String]) -> String {
-        let features = enable.isEmpty ? "lean" : enable.sorted().map { $0.replacing("com.apple.", with: "") }.joined(separator: "+")
+        let features = enable.isEmpty ? "lean" : enable.sorted().map(shortName).joined(separator: "+")
         return "leansim-template \(model) \(runtimeSuffix(runtime)) \(features)"
     }
 }
@@ -245,23 +269,26 @@ extension Xcode {
     /// Creates a lean template: create, boot, apply, clear widgets (unless enabled),
     /// boot lean and let first-run work settle for `prime` seconds, then shut down.
     public func createTemplate(model: String, runtime: String, profile path: String, tier: Tier = .aggressive,
-                               enable: [String] = [], prime: Double = 300, refresh: Bool = false, store: PoolStore = PoolStore(),
+                               enable: [String] = [], locale: String? = nil, prime: Double = 300, refresh: Bool = false, store: PoolStore = PoolStore(),
                                progress: (String) -> Void = { _ in }) throws -> Pool.Template {
         let profilePath = URL(fileURLWithPath: path).standardizedFileURL.path
         let profile = try Profile(path: profilePath)
         guard profile.runtime == runtime else {
             throw LeanSimError.invalid("Profile is for \(profile.runtime), not \(runtime).")
         }
-        _ = try profile.enabledLabels(Set(enable))
+        let enable = try profile.resolve(enable)
+        let requested = try locale.map(DeviceLocale.init)
         // Priming takes minutes: hold the registry lock only to check and to record.
-        let old = try store.update { pool -> String? in
+        let old = try store.update { pool -> Pool.Template? in
             pool.prune(existing: Set(try listDevices().map(\.udid)))
             let existing = pool.template(model: model, runtime: runtime, enable: enable)
             if let existing, !refresh {
                 throw LeanSimError.invalid("Template \(existing.name) (\(existing.udid)) exists. Use --refresh to prime a replacement.")
             }
-            return existing?.udid
+            return existing
         }
+        // A refresh keeps the language it was made with.
+        let locale = try requested ?? old?.locale.map(DeviceLocale.init)
         let name = Pool.templateName(model: model, runtime: runtime, enable: enable)
             + (old == nil ? "" : " " + String(UUID().uuidString.prefix(8)))
         progress("Creating \(name)")
@@ -273,6 +300,7 @@ extension Xcode {
             _ = try sim.apply(profile, tier: tier, enable: enable)
             try sim.shutdown()
             if !enable.contains("widgets") { _ = try sim.removeHomeScreenWidgets() }
+            if let locale { _ = try sim.writeLocale(locale) }
             try sim.boot()
             progress("Priming for \(Int(prime)) s")
             Thread.sleep(forTimeInterval: prime)
@@ -283,8 +311,8 @@ extension Xcode {
             }
             try sim.shutdown()
             let template = Pool.Template(udid: id, name: name, model: model, runtime: runtime, profile: profilePath,
-                                         tier: tier, enable: enable.sorted(), created: Date())
-            try store.update { try $0.publish(template, replacing: old) }
+                                         tier: tier, enable: enable.sorted(), created: Date(), locale: locale?.tag)
+            try store.update { try $0.publish(template, replacing: old?.udid) }
             return template
         } catch {
             try? sim.shutdown()
@@ -294,18 +322,18 @@ extension Xcode {
     }
 
     /// Boots a lean device for `owner`: an idle slot reset from the template, or a new slot.
-    public func acquire(model: String, runtime: String, enable: [String] = [], owner: String,
+    /// `locale` applies to this session only; the slot's next reset brings back the template's.
+    public func acquire(model: String, runtime: String, enable: [String] = [], locale: String? = nil, owner: String,
                         options: PoolOptions = PoolOptions(), store: PoolStore = PoolStore(),
                         reuseIdle: Bool = true) throws -> Session {
         let start = ProcessInfo.processInfo.systemUptime
+        let locale = try locale.map(DeviceLocale.init)
         let generation = UUID().uuidString
         let (slot, template, created, minimum, lock) = try store.update { pool -> (Pool.Slot, Pool.Template, Bool, Int, FileLock) in
             let devices = try listDevices()
             pool.prune(existing: Set(devices.map(\.udid)))
             guard let template = pool.template(model: model, runtime: runtime, enable: enable) else {
-                let flags = enable.map { " --enable \($0)" }.joined()
-                throw LeanSimError.invalid("No template for \(model) on \(runtime) with [\(enable.sorted().joined(separator: ", "))]. "
-                    + "Create one: leansim template create --model \"\(model)\" --runtime \(runtime) --profile <path>\(flags)")
+                throw pool.missingTemplate(model: model, runtime: runtime, enable: enable)
             }
             let states = Dictionary(uniqueKeysWithValues: devices.map { ($0.udid, $0.state) })
             try BootAdmission.current().check(minimum: 0)
@@ -354,6 +382,7 @@ extension Xcode {
                 reset.boot = { try $0.boot(minimum: minimum) }
                 try reset.run(verified: slot.overridesVerified, clean: slot.cleanOverrides)
             }
+            if let locale { _ = try sim.writeLocale(locale) }
             let permit: FileLock?
             if options.earlyAccess {
                 permit = try BootAdmission.permit()

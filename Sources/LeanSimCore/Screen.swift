@@ -7,6 +7,7 @@ public struct Screen: Codable, Sendable, Equatable {
     public struct Frame: Codable, Sendable, Equatable {
         public let x, y, width, height: Double
         public var center: (x: Double, y: Double) { (x + width / 2, y + height / 2) }
+        func contains(_ px: Double, _ py: Double) -> Bool { px >= x && px <= x + width && py >= y && py <= y + height }
         func contains(_ other: Frame) -> Bool {
             other.x >= x - 1 && other.y >= y - 1 && other.x + other.width <= x + width + 1
                 && other.y + other.height <= y + height + 1
@@ -24,6 +25,7 @@ public struct Screen: Codable, Sendable, Equatable {
         public let enabled: Bool
         /// Identifies the element across snapshots: role, label, id and occurrence.
         public let key: String
+        var isRemote: Bool { key.hasPrefix(Screen.remotePrefix) }
     }
 
     public struct Alert: Codable, Sendable, Equatable {
@@ -42,6 +44,13 @@ public struct Screen: Codable, Sendable, Equatable {
     public let keyboard: Bool
     /// Why this may not be the final screen (still changing, or not the one expected); nil when it settled.
     public internal(set) var warning: String?
+    /// The processes whose elements the accessibility tree listed. Not part of the output.
+    private(set) var owners: Set<Int> = []
+
+    enum CodingKeys: String, CodingKey { case app, pid, width, height, elements, alerts, keyboard, warning }
+
+    /// Marks the keys of elements read from another process's view (see `RemoteView`).
+    static let remotePrefix = "remote|"
 
     static let actionable: Set<String> = [
         "Button", "RadioButton", "TextField", "SecureTextField", "SearchField", "TextArea", "Switch",
@@ -62,6 +71,12 @@ public struct Screen: Codable, Sendable, Equatable {
         guard let roots = tree as? [Node] else {
             throw LeanSimError.malformed(tool: "axe describe-ui", reason: "Expected an array", stderr: "")
         }
+        var pids = Set<Int>()
+        func collectPids(_ node: Node) {
+            if let pid = node["pid"] as? Int { pids.insert(pid) }
+            (node["children"] as? [Node] ?? []).forEach(collectPids)
+        }
+        roots.forEach(collectPids)
         func frame(_ node: Node) -> Frame? {
             guard let f = node["frame"] as? [String: Any], let x = f["x"] as? Double, let y = f["y"] as? Double,
                   let w = f["width"] as? Double, let h = f["height"] as? Double else { return nil }
@@ -222,12 +237,54 @@ public struct Screen: Codable, Sendable, Equatable {
         app = application.flatMap { text($0["AXLabel"])?.trimmingCharacters(in: .whitespaces) }
             .flatMap { $0.isEmpty ? nil : $0 } ?? (application == nil ? nil : "Home Screen")
         pid = application?["pid"] as? Int
+        owners = pids
         width = bounds.width
         height = bounds.height
         self.elements = elements
         self.alerts = alerts
         self.keyboard = keyboard
     }
+
+    /// This screen with another process's view on it: what the view covers is gone, and so is
+    /// the rest unless `keepingOutside`. Refs number the app's elements first, then the view's.
+    func adding(_ view: Screen, cover: Frame, keepingOutside: Bool) -> Screen {
+        var refs = 0
+        func numbered(_ e: Element, key: String) -> Element {
+            if e.ref != nil { refs += 1 }
+            return Element(ref: e.ref.map { _ in "e\(refs)" }, role: e.role, label: e.label, value: e.value, id: e.id,
+                           frame: e.frame, enabled: e.enabled, key: key)
+        }
+        // The samples come in pieces, so put them in reading order and join what repeats: a
+        // row and the switch in it are one control, named again by the row's own text.
+        let actions = view.elements.filter { $0.ref != nil }
+        let pieces = view.elements.filter { e in
+            !actions.contains { a in
+                a.label == e.label && a.key != e.key
+                    && (e.ref == nil ? a.frame.contains(e.frame) : a.role == e.role && a.frame != e.frame && e.frame.contains(a.frame))
+            }
+        }.sorted {
+            let a = $0.frame.center, b = $1.frame.center
+            return ((a.y / 10).rounded(), a.x) < ((b.y / 10).rounded(), b.x)
+        }
+        let kept = keepingOutside ? elements.filter { !cover.contains($0.frame.center.x, $0.frame.center.y) } : []
+        var result = Screen(self, elements: kept.map { numbered($0, key: $0.key) }
+            + pieces.map { numbered($0, key: Self.remotePrefix + $0.key) }, alerts: alerts + view.alerts)
+        result.owners = owners
+        return result
+    }
+
+    private init(_ base: Screen, elements: [Element], alerts: [Alert]) {
+        app = base.app
+        pid = base.pid
+        width = base.width
+        height = base.height
+        self.elements = elements
+        self.alerts = alerts
+        keyboard = base.keyboard
+        warning = base.warning
+    }
+
+    var hasRemoteView: Bool { elements.contains { $0.isRemote } }
 
     /// One line per element, e.g. `e3 button "General" id=com.apple.settings.general`.
     public var compact: String {
@@ -237,7 +294,12 @@ public struct Screen: Codable, Sendable, Equatable {
             "alert: " + [alert.title, alert.message].compactMap { $0.map { "\"\(Self.clip($0))\"" } }.joined(separator: " — ")
                 + (alert.buttons.isEmpty ? "" : " · answer with alert")
         }
+        var remote = false
         for element in elements {
+            if element.isRemote, !remote {
+                remote = true
+                lines.append("-- a view from another process, read point by point; small items may be missing --")
+            }
             var line = (element.ref.map { $0.padding(toLength: 4, withPad: " ", startingAt: 0) } ?? "    ")
             line += Self.word(element.role)
             if let label = element.label { line += " \"\(Self.clip(label))\"" }

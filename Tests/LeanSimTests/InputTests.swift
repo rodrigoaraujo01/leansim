@@ -1,6 +1,6 @@
 import Foundation
 import os
-import LeanSimCore
+@testable import LeanSimCore
 import Testing
 
 private struct TestDriver: InputDriver {
@@ -51,4 +51,25 @@ private struct ParsedDriver: InputDriver {
 
 @Test func waitsUseTheParsedTree() throws {
     try ParsedDriver().waitFor(text: "Ready", timeout: 1)
+}
+
+@Test func aPressIsATapThatLasts() {
+    #expect(AXe.tap(.point(1, 2)) == ["tap", "-x", "1.0", "-y", "2.0"])
+    #expect(AXe.tap(.checkBox(1, 2)).suffix(2) == ["--hold", "0.15"])
+    #expect(AXe.tap(.checkBox(1, 2), hold: 1).suffix(2) == ["--hold", "1.0"])
+    #expect(AXe.tap(.id("a"), hold: 2) == ["tap", "--id=a", "--hold", "2.0"])
+}
+
+private struct FailingDriver: InputDriver {
+    let stderr: String
+    func send(_ input: Input) throws { throw LeanSimError.command(tool: "axe tap", status: 1, stderr: stderr) }
+    func uiTree(timeout: Double) throws -> Data { Data("[]".utf8) }
+}
+
+@Test func anUnknownIdWasNotTapped() {
+    func message(_ stderr: String) -> String {
+        do { try FailingDriver(stderr: stderr).deliver(.tap(.id("nope"))); return "" } catch { return "\(error)" }
+    }
+    #expect(message("Error: No accessibility element matched --id 'nope'.").hasPrefix("Input not sent"))
+    #expect(message("Error: something else").hasPrefix("Input result uncertain"))
 }

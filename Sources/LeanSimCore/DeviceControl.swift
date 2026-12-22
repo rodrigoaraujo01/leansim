@@ -65,13 +65,9 @@ extension Simulator {
 
     /// Sets the language and region, rebooting when they change. Apps and the pool's
     /// screen cache start over.
-    func setLocale(_ locale: String) throws -> String {
-        guard locale.wholeMatch(of: /[a-z]{2,3}(-[A-Za-z0-9]{2,8})*/) != nil else {
-            throw LeanSimError.invalid("locale is a BCP-47 tag such as en-US or pt-BR.")
-        }
-        let parts = locale.split(separator: "-")
-        let region = parts.dropFirst().first { $0.count == 2 }.map { $0.uppercased() }
-        let appleLocale = region.map { "\(parts[0])_\($0)" } ?? String(parts[0])
+    func setLocale(_ value: String) throws -> String {
+        let parsed = try DeviceLocale(value)
+        let locale = parsed.tag, appleLocale = parsed.region
         let domain = ".GlobalPreferences"
         let languages = (try? xcode.simctl(["spawn", udid, "defaults", "read", domain, "AppleLanguages"]).text) ?? ""
         let current = (try? xcode.simctl(["spawn", udid, "defaults", "read", domain, "AppleLocale"]).text) ?? ""
@@ -83,6 +79,13 @@ extension Simulator {
         try shutdown()
         try boot()
         return String(format: "locale %@ (rebooted in %.0f s)", locale, ProcessInfo.processInfo.systemUptime - start)
+    }
+
+    /// Sets the language and region of a shut-down device, which its next boot picks up without
+    /// an extra reboot. Returns whether they changed.
+    func writeLocale(_ locale: DeviceLocale) throws -> Bool {
+        guard try state() == "Shutdown" else { throw LeanSimError.invalid("Shut \(udid) down before writing its locale.") }
+        return try locale.write(to: dataDirectory.appendingPathComponent("Library/Preferences/.GlobalPreferences.plist"))
     }
 
     /// Services `simctl privacy` takes, plus camera, which it accepts without listing it.
@@ -284,5 +287,33 @@ extension Simulator {
             done.append("reset the device keychain")
         }
         return done
+    }
+}
+
+/// A language and region as iOS stores them: `AppleLanguages` en-US, `AppleLocale` en_US.
+struct DeviceLocale: Equatable {
+    let tag, region: String
+
+    /// Accepts en-US and en_US.
+    init(_ text: String) throws {
+        let tag = text.replacing("_", with: "-")
+        guard tag.wholeMatch(of: /[a-z]{2,3}(-[A-Za-z0-9]{2,8})*/) != nil else {
+            throw LeanSimError.invalid("locale is a BCP-47 tag such as en-US or pt-BR.")
+        }
+        let parts = tag.split(separator: "-")
+        self.tag = tag
+        region = parts.dropFirst().first { $0.count == 2 }.map { "\(parts[0])_\($0.uppercased())" } ?? String(parts[0])
+    }
+
+    /// Changes only the two keys of a global preferences file.
+    func write(to url: URL) throws -> Bool {
+        guard var values = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil) as? [String: Any] else {
+            throw LeanSimError.invalid("Cannot read \(url.path).")
+        }
+        if (values["AppleLanguages"] as? [String])?.first == tag, values["AppleLocale"] as? String == region { return false }
+        values["AppleLanguages"] = [tag]
+        values["AppleLocale"] = region
+        try PropertyListSerialization.data(fromPropertyList: values, format: .binary, options: 0).write(to: url, options: .atomic)
+        return true
     }
 }

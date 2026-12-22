@@ -96,18 +96,20 @@ public struct Profile: Decodable, Sendable {
         return (tiers.safe + (tier == .aggressive ? tiers.aggressive : [])).filter { seen.insert($0).inserted }
     }
 
-    /// The labels to leave running. A name is a category or one label from a tier.
-    func enabledLabels(_ names: Set<String>) throws -> Set<String> {
+    /// Each name as the profile spells it: a category, or a service with or without `com.apple.`.
+    public func resolve(_ names: [String]) throws -> [String] {
         let known = Set(tiers.safe + tiers.aggressive)
-        var labels = Set<String>()
-        for name in names {
-            if known.contains(name) { labels.insert(name); continue }
-            guard let category = categories[name] else {
-                throw LeanSimError.invalid("Unknown profile category or service '\(name)'. Categories: \(categories.keys.sorted().joined(separator: ", "))")
-            }
-            labels.formUnion(category.labels)
+        return try names.map { name in
+            if known.contains(name) || categories[name] != nil { return name }
+            if known.contains("com.apple." + name) { return "com.apple." + name }
+            throw LeanSimError.invalid("Unknown profile category or service '\(name)'. Categories: \(categories.keys.sorted().joined(separator: ", ")). "
+                + "A single service is named by its launchd label, such as com.apple.healthd or healthd.")
         }
-        return labels
+    }
+
+    /// The labels to leave running. A name is a category or one service from a tier.
+    func enabledLabels(_ names: Set<String>) throws -> Set<String> {
+        Set(try resolve(Array(names)).flatMap { categories[$0]?.labels ?? [$0] })
     }
 }
 
@@ -185,7 +187,7 @@ extension Simulator {
     }
 
     public func apply(_ profile: Profile, tier: Tier = .safe, enable: [String] = []) throws -> ProfileStatus {
-        let enabled = Set(enable)
+        let enabled = Set(try profile.resolve(enable))
         let exempt = try profile.enabledLabels(enabled)
         let device = try xcode.listDevices(device: udid)[0]
         guard device.runtime == profile.runtime else {

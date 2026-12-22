@@ -70,7 +70,7 @@ private final class ScriptedDriver: InputDriver, @unchecked Sendable {
         let moved = tree([node("StaticText", "Banner", frame: (16, 60, 370, 40)),
                           node("Button", "General", frame: (16, 400, 370, 52))])
         let after = tree([node("Button", "About", frame: (16, 200, 370, 52))], app: "Other")
-        let driver = ScriptedDriver([before, before, moved, after])
+        let driver = ScriptedDriver([before, before, moved, moved, after])
         var loop = AgentLoop(udid: "U", driver: driver, cache: ScreenCache(directory: dir))
         loop.interval = 0.01
         #expect(try loop.screen().element(ref: "e1")?.label == "General")

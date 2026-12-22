@@ -8,8 +8,8 @@ private func progress(_ message: String) {
 
 struct DeviceKind: ParsableArguments {
     @Option(help: "Device type name, e.g. \"iPhone 18 Pro\".") var model: String
-    @Option(help: "Runtime identifier, e.g. com.apple.CoreSimulator.SimRuntime.iOS-27-2.") var runtime: String
-    @Option(help: "A profile category or single service kept enabled. Repeat for each.") var enable: [String] = []
+    @Option(help: "Runtime identifier, e.g. com.apple.CoreSimulator.SimRuntime.iOS-27-3.") var runtime: String
+    @Option(help: "A profile category or single service (com.apple.healthd or healthd) kept enabled. Repeat for each.") var enable: [String] = []
 }
 
 struct TemplateCommand: ParsableCommand {
@@ -24,12 +24,13 @@ struct TemplateCommand: ParsableCommand {
         @Option(help: "Path to profile JSON.") var profile: String
         @Option(help: "safe or aggressive (includes safe).") var tier = "aggressive"
         @Flag(help: "Prime a replacement and retire the current template without deleting its devices.") var refresh = false
+        @Option(help: "Language and region of the template and its slots, e.g. en-US. Default: the refreshed template's, or the Mac's.") var locale: String?
         @Option(help: "Seconds to let first-run work settle.") var prime = 300.0
         @OptionGroup var output: OutputOptions
         func run() throws {
             guard let tier = Tier(rawValue: tier) else { throw ValidationError("Expected safe or aggressive.") }
             let template = try Xcode().createTemplate(model: kind.model, runtime: kind.runtime, profile: profile,
-                                                      tier: tier, enable: kind.enable, prime: prime, refresh: refresh, progress: progress)
+                                                      tier: tier, enable: kind.enable, locale: locale, prime: prime, refresh: refresh, progress: progress)
             try output.printResult(template, human: "\(template.name)  \(template.udid)")
         }
     }
@@ -39,7 +40,7 @@ struct TemplateCommand: ParsableCommand {
         func run() throws {
             let templates = try Xcode().poolStatus().templates
             try output.printResult(templates, human: templates.isEmpty ? "No templates." : templates.map {
-                "\($0.name)  \($0.udid)  \($0.tier.rawValue)  \($0.profile)" + ($0.retired == true ? "  retired" : "")
+                "\($0.name)  \($0.udid)  \($0.tier.rawValue)  \($0.profile)" + ($0.locale.map { "  \($0)" } ?? "") + ($0.retired == true ? "  retired" : "")
             }.joined(separator: "\n"))
         }
     }
@@ -64,10 +65,11 @@ struct PoolCommand: ParsableCommand {
         static let configuration = CommandConfiguration(
             abstract: "Boot a lean device from a template: an idle slot (~20 s) or a new one (~70 s).")
         @OptionGroup var kind: DeviceKind
+        @Option(help: "Language and region for this session, e.g. en-US. Default: the template's. A change makes a device with widgets enabled hold several GB until it reboots, so prefer template create --locale.") var locale: String?
         @Option(help: "Who holds the device.") var owner = ProcessInfo.processInfo.environment["USER"] ?? "cli"
         @OptionGroup var output: OutputOptions
         func run() throws {
-            let session = try Xcode().acquire(model: kind.model, runtime: kind.runtime, enable: kind.enable, owner: owner)
+            let session = try Xcode().acquire(model: kind.model, runtime: kind.runtime, enable: kind.enable, locale: locale, owner: owner)
             try output.printResult(session, human: session.summary)
         }
     }
@@ -90,7 +92,7 @@ struct PoolCommand: ParsableCommand {
         func run() throws {
             let sessions = try Xcode().poolStatus(measure: memory).sessions
             let free = HostMemory.level.map { "\($0)% of memory available" } ?? "Memory availability unknown"
-            try output.printResult(sessions, human: (sessions.map(\.summary) + [free]).joined(separator: "\n"))
+            try output.printResult(sessions, human: ((sessions.isEmpty ? ["No slots."] : sessions.map(\.summary)) + [free]).joined(separator: "\n"))
         }
     }
 
@@ -105,7 +107,7 @@ struct PoolCommand: ParsableCommand {
 
     struct Prewarm: ParsableCommand {
         static let configuration = CommandConfiguration(
-            abstract: "Create idle slots ahead of time, one at a time (each boots stock once, ~70 s).")
+            abstract: "Create idle slots ahead of time, one at a time (~70 s each).")
         @OptionGroup var kind: DeviceKind
         @Option(help: "Idle slots to have ready.") var count = 1
         @OptionGroup var output: OutputOptions

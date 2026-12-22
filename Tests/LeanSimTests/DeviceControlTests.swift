@@ -37,7 +37,7 @@ private func rejects(_ body: () throws -> Any) -> Bool {
     }
     #expect(set { _ in })
     #expect(set { $0.locale = "EN" })
-    #expect(set { $0.locale = "en_US" })
+    #expect(set { $0.locale = "en US" })
     #expect(set { $0.statusBar = "pretty" })
     #expect(set { $0.location = "200,0" })
     #expect(set { $0.location = "lisbon" })
